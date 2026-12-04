@@ -5,10 +5,11 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="container" style="max-width:800px; padding:30px 15px;">
-        <asp:Panel ID="pnlSuccess" runat="server" CssClass="checkout-box" style="text-align:center; padding:40px 30px;">
-            <div style="font-size:60px; color:var(--green-stock); margin-bottom:15px;">🎉</div>
-            <h1 style="font-size:24px; font-weight:800; color:var(--primary-color); margin-bottom:10px; text-transform:uppercase;">
-                ĐẶT HÀNG THÀNH CÔNG!
+        <asp:Panel ID="pnlSuccess" runat="server" CssClass="checkout-box" style="background:#ffffff; border:1px solid var(--border-color); border-radius:10px; box-shadow:var(--shadow-md); text-align:center; padding:44px 32px;">
+            <div style="width:64px; height:64px; margin:0 auto 16px; border-radius:50%; background:var(--obsidian); color:var(--gold-light); border:2px solid var(--gold-color); display:flex; align-items:center; justify-content:center; font-size:28px;">&#10003;</div>
+            <span class="section-eyebrow">Order Confirmed</span>
+            <h1 style="font-family:var(--font-serif); font-size:32px; font-weight:700; color:var(--obsidian); margin-bottom:10px;">
+                ĐẶT HÀNG THÀNH CÔNG
             </h1>
             <p style="font-size:14px; color:#555555; margin-bottom:25px;">
                 Cảm ơn quý khách đã tin tưởng và mua sắm tại <b>KevLouis</b>. Chuyên viên chăm sóc khách hàng của chúng tôi sẽ liên hệ qua điện thoại để xác nhận đơn hàng trong ít phút.

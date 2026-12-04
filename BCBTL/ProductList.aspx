@@ -37,8 +37,8 @@
                 <div class="sidebar-heading">
                     <span>Bộ Lọc Sản Phẩm</span>
                     <asp:HyperLink ID="lnkClearFilters" runat="server" NavigateUrl="ProductList.aspx" Visible="false" 
-                        CssClass="filter-clear-btn" style="font-size:11px; color:#990000; text-transform:none; font-weight:600;">
-                        [Xóa lọc ✕]
+                        CssClass="filter-clear-btn" style="font-size:11px; color:var(--bordeaux); text-transform:none; font-weight:700;">
+                        [Đặt lại ✕]
                     </asp:HyperLink>
                 </div>
 
@@ -172,22 +172,18 @@
                                         </a>
                                     </h3>
 
-                                    <div class="product-rating">
-                                        ★★★★★ <span class="rating-count">(5.0)</span>
-                                    </div>
-
                                     <div class="product-price-box">
                                         <span class="price-current"><%# string.Format("{0:N0} đ", Eval("Price")) %></span>
                                         <%# Convert.ToDecimal(Eval("OriginalPrice")) > Convert.ToDecimal(Eval("Price")) ? "<span class='price-original'>" + string.Format("{0:N0} đ", Eval("OriginalPrice")) + "</span>" : "" %>
                                     </div>
 
                                     <div class='<%# "stock-status " + (Convert.ToInt32(Eval("StockQuantity")) > 0 ? "in-stock" : "out-of-stock") %>'>
-                                        <%# Convert.ToInt32(Eval("StockQuantity")) > 0 ? "✔ Còn hàng (" + Eval("StockQuantity") + " chiếc)" : "✖ Tạm hết hàng" %>
+                                        <%# Convert.ToInt32(Eval("StockQuantity")) > 0 ? "● Sẵn hàng (" + Eval("StockQuantity") + " chiếc)" : "○ Tạm hết hàng" %>
                                     </div>
 
                                     <div class="product-actions">
                                         <a href='<%# "ProductDetail.aspx?id=" + Eval("ID_P") %>' class="btn-view-detail">Chi tiết</a>
-                                        <asp:Button ID="btnAddToCart" runat="server" Text="Thêm giỏ" CssClass="btn-add-cart" 
+                                        <asp:Button ID="btnAddToCart" runat="server" Text="+ Giỏ hàng" CssClass="btn-add-cart" 
                                             CommandName="AddToCart" CommandArgument='<%# Eval("ID_P") %>' 
                                             Enabled='<%# Convert.ToInt32(Eval("StockQuantity")) > 0 %>' />
                                     </div>

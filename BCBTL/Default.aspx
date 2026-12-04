@@ -5,127 +5,334 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-        <!-- 1. HERO TRAILER CINEMATIC BANNER (CHUẨN CINEMA VỚI CHỮ & NÚT TRÊN VIDEO) -->
-        <div class="hero-trailer-container">
-            <div class="hero-trailer-wrapper">
-                <!-- Video chạy ngầm tự động lặp lại, không hiện thanh tua/điều khiển -->
-                <video id="heroTrailerVideo" class="hero-trailer-player" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" poster="Assets/images/banners/banner1.jpg">
-                    <source src="trailer/trailerdonghorollex.mp4" type="video/mp4" />
-                    Trình duyệt của bạn không hỗ trợ thẻ video HTML5.
-                </video>
+    <!-- 1. HERO 3D HAUTE HORLOGERIE STAGE (THUẦN HTML5 + CSS3 3D + SVG/JS) -->
+    <section class="hero-horology-stage">
+        <div class="container hero-horology-grid">
+            <!-- Cột trái: Thông điệp Chế tác -->
+            <div class="hero-horology-left">
+                <div class="hero-eyebrow-pill">
+                    <span class="live-dot"></span>
+                    <span>3D Superlative Chronometer &bull; Haute Horlogerie 2026</span>
+                </div>
 
-                <!-- Lớp phủ Cinematic Gradient & Chữ nội dung đè lên Video -->
-                <div class="hero-trailer-overlay">
-                    <!-- Thanh trên: Nhãn Trailer và Nút Bật/Tắt âm thanh -->
-                    <div class="hero-trailer-top-bar">
-                        <div class="hero-trailer-tag">
-                            <span class="trailer-live-dot"></span>
-                        </div>
+                <h1 class="hero-horology-title">
+                    Nghệ Thuật Chế Tác<br />
+                    <span class="gold-gradient-text">Vượt Thời Gian</span>
+                </h1>
 
+                <p class="hero-horology-desc">
+                    Đại lý ủy quyền chính thức các thương hiệu đồng hồ danh giá Thụy Sĩ &amp; Nhật Bản. Mỗi tuyệt tác tại <b>KevLouis</b> đi kèm chứng nhận xuất xứ quốc tế và đặc quyền bảo hành <b>Red Guarantee 05 Năm</b>.
+                </p>
+
+                <div class="hero-cta-row">
+                    <a href="ProductList.aspx" class="btn-gold-cta">Khám Phá Bộ Sưu Tập</a>
+                    <a href="#section-brands" id="btnScrollExplore" class="btn-ghost-gold">Thương Hiệu Ủy Quyền &darr;</a>
+                </div>
+
+                <div class="hero-stats-row">
+                    <div class="hero-stat-item">
+                        <strong>1950</strong>
+                        <span>Di sản uy tín</span>
                     </div>
-
-                    <!-- Khối chữ tiêu đề & CTA chính giữa bên trái chuẩn Cinema -->
-                    <div class="hero-trailer-content">
-                        <div class="hero-trailer-presents">
-                            <span class="presents-line"></span> KEVLOUIS PRESENTS
-                        </div>
-                        <h1 class="hero-trailer-heading">
-                            TRẢI NGHIỆM<br />
-                            ĐẲNG CẤP<br />
-                            <span class="hero-heading-highlight">ĐỈNH CAO</span>
-                        </h1>
-                        <p class="hero-trailer-desc">
-                            Khám phá những kiệt tác đồng hồ chính hãng mới nhất tại KevLouis.
-                        </p>
-                        <div class="hero-trailer-actions">
-                            <a href="ProductList.aspx" class="btn-hero-cta btn-hero-primary">
-                                XEM BỘ SƯU TẬP
-                            </a>
-                            <a href="ProductList.aspx?gender=1" class="btn-hero-cta btn-hero-secondary">
-                                ĐỒNG HỒ NAM
-                            </a>
-                        </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat-item">
+                        <strong>100%</strong>
+                        <span>Chính hãng quốc tế</span>
                     </div>
-
-                    <!-- Nút cuộn xuống khám phá sản phẩm (↓ KHÁM PHÁ) -->
-                    <div class="hero-trailer-bottom">
-                        <a href="#section-brands" class="hero-scroll-btn" id="btnScrollExplore">
-                            <span class="scroll-arrow">↓</span> KHÁM PHÁ
-                        </a>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat-item">
+                        <strong>05 Năm</strong>
+                        <span>Bảo hành chuẩn Thụy Sĩ</span>
                     </div>
                 </div>
             </div>
-        </div>
 
-            <!-- 2. TRUST COMMITMENT STRIP (4 CAM KẾT CHÍNH HÃNG) -->
+            <!-- Cột phải: Đồng hồ Cơ 3D Đa Tầng Tương Tác -->
+            <div class="hero-horology-right">
+                <div id="watch3dStage" class="watch3d-scene">
+                    <div class="watch3d-orbit-outer"></div>
+                    <div class="watch3d-orbit-inner"></div>
+
+                    <div id="watch3dRig" class="watch3d-rig" style="transform: rotateX(10deg) rotateY(-16deg);">
+
+                        <!-- Dây đeo Oyster Demi Vàng 18K & Núm vặn 3D (Z = -10px) -->
+                        <div class="watch3d-layer" style="transform: translateZ(-10px);">
+                            <svg viewBox="0 0 260 260">
+                                <defs>
+                                    <linearGradient id="steel3d" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#6B7280" />
+                                        <stop offset="35%" stop-color="#E5E7EB" />
+                                        <stop offset="70%" stop-color="#9CA3AF" />
+                                        <stop offset="100%" stop-color="#4B5563" />
+                                    </linearGradient>
+                                    <linearGradient id="gold3d" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FCEBB6" />
+                                        <stop offset="45%" stop-color="#C5A059" />
+                                        <stop offset="85%" stop-color="#7A5A1E" />
+                                        <stop offset="100%" stop-color="#D4B26A" />
+                                    </linearGradient>
+                                </defs>
+                                <rect x="90" y="2" width="80" height="44" rx="8" fill="url(#steel3d)" />
+                                <rect x="111" y="2" width="38" height="44" rx="3" fill="url(#gold3d)" />
+                                <line x1="90" y1="18" x2="170" y2="18" stroke="#1F2937" stroke-width="1.2" opacity="0.45" />
+                                <rect x="90" y="214" width="80" height="44" rx="8" fill="url(#steel3d)" />
+                                <rect x="111" y="214" width="38" height="44" rx="3" fill="url(#gold3d)" />
+                                <line x1="90" y1="242" x2="170" y2="242" stroke="#1F2937" stroke-width="1.2" opacity="0.45" />
+                                <rect x="231" y="115" width="16" height="30" rx="4" fill="url(#gold3d)" stroke="#5C4314" stroke-width="0.8" />
+                                <g stroke="#5C4314" stroke-width="1" opacity="0.65">
+                                    <line x1="234" y1="119" x2="245" y2="119" />
+                                    <line x1="234" y1="124" x2="245" y2="124" />
+                                    <line x1="234" y1="130" x2="245" y2="130" />
+                                    <line x1="234" y1="136" x2="245" y2="136" />
+                                    <line x1="234" y1="141" x2="245" y2="141" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Thân vỏ vàng khối 3D dày đa lớp (Z = -18px .. -2px) -->
+                        <div class="watch3d-case-slice" style="transform: translateZ(-18px);"></div>
+                        <div class="watch3d-case-slice" style="transform: translateZ(-14px);"></div>
+                        <div class="watch3d-case-slice" style="transform: translateZ(-10px);"></div>
+                        <div class="watch3d-case-slice" style="transform: translateZ(-6px);"></div>
+                        <div class="watch3d-case-slice" style="transform: translateZ(-2px);"></div>
+
+                        <!-- TẦNG MẶT TRƯỚC 1 (Z = +2px): Mặt số Sunburst & Lộ cơ Tourbillon góc 6h -->
+                        <div class="watch3d-layer watch3d-backface" style="transform: translateZ(2px);">
+                            <svg viewBox="0 0 260 260">
+                                <defs>
+                                    <radialGradient id="dialGradObsidian" cx="45%" cy="40%" r="60%">
+                                        <stop offset="0%" stop-color="#1A2736" />
+                                        <stop offset="65%" stop-color="#0B1017" />
+                                        <stop offset="100%" stop-color="#05070A" />
+                                    </radialGradient>
+                                    <radialGradient id="dialGradEmerald" cx="45%" cy="40%" r="60%">
+                                        <stop offset="0%" stop-color="#14533C" />
+                                        <stop offset="65%" stop-color="#08281D" />
+                                        <stop offset="100%" stop-color="#04140E" />
+                                    </radialGradient>
+                                    <radialGradient id="dialGradIce" cx="45%" cy="40%" r="60%">
+                                        <stop offset="0%" stop-color="#29527A" />
+                                        <stop offset="65%" stop-color="#11263C" />
+                                        <stop offset="100%" stop-color="#081320" />
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="130" cy="130" r="106" fill="url(#gold3d)" />
+                                <circle cx="130" cy="130" r="84" fill="#06080B" stroke="#C5A059" stroke-width="1.5" />
+                                <circle id="watch3dDialCircle" cx="130" cy="130" r="80" fill="url(#dialGradObsidian)" />
+                                <circle cx="130" cy="130" r="76" fill="none" stroke="#F5E1A4" stroke-width="0.6" stroke-dasharray="1 3.97" opacity="0.55" />
+
+                                <!-- Lồng lộ cơ Tourbillon chuyển động góc 6 giờ -->
+                                <circle cx="130" cy="162" r="16" fill="#050608" stroke="#C5A059" stroke-width="1.3" />
+                                <g class="gear-spin" stroke="#D4AF37" stroke-width="1.2" fill="none">
+                                    <circle cx="130" cy="162" r="10" />
+                                    <line x1="130" y1="149" x2="130" y2="175" />
+                                    <line x1="117" y1="162" x2="143" y2="162" />
+                                    <line x1="121" y1="153" x2="139" y2="171" />
+                                    <line x1="139" y1="153" x2="121" y2="171" />
+                                </g>
+                                <g class="balance-wheel">
+                                    <circle cx="130" cy="162" r="6.5" fill="none" stroke="#FCEBB6" stroke-width="1.3" stroke-dasharray="6 3" />
+                                </g>
+                                <line x1="112" y1="162" x2="148" y2="162" stroke="#E5E7EB" stroke-width="1.6" />
+                                <circle cx="130" cy="162" r="2.3" fill="#E11D48" stroke="#FCEBB6" stroke-width="0.7" />
+                            </svg>
+                        </div>
+
+                        <!-- TẦNG MẶT TRƯỚC 2 (Z = +8px): Cọc số vàng nổi 3D & Ô lịch ngày -->
+                        <div class="watch3d-layer watch3d-backface" style="transform: translateZ(8px);">
+                            <svg viewBox="0 0 260 260" style="filter: drop-shadow(0 2px 2px rgba(0,0,0,0.7));">
+                                <polygon points="130,57 124,68 136,68" fill="#FCEBB6" stroke="#9B7832" stroke-width="0.6" />
+                                <g stroke="#FCEBB6" stroke-width="3" stroke-linecap="round">
+                                    <line x1="130" y1="193" x2="130" y2="202" />
+                                    <line x1="58" y1="130" x2="69" y2="130" />
+                                    <line x1="166" y1="68" x2="160" y2="77" />
+                                    <line x1="192" y1="94" x2="183" y2="99" />
+                                    <line x1="192" y1="166" x2="183" y2="161" />
+                                    <line x1="166" y1="192" x2="160" y2="183" />
+                                    <line x1="94" y1="192" x2="100" y2="183" />
+                                    <line x1="68" y1="166" x2="77" y2="161" />
+                                    <line x1="68" y1="94" x2="77" y2="99" />
+                                    <line x1="94" y1="68" x2="100" y2="77" />
+                                </g>
+                                <rect x="171" y="120" width="25" height="20" rx="4" fill="#FAF8F5" stroke="#C5A059" stroke-width="1.6" />
+                                <text id="watch3dDateNum" x="183.5" y="134" text-anchor="middle" fill="#0B0D10" font-size="11.5" font-weight="bold">28</text>
+                                <text x="130" y="92" text-anchor="middle" fill="#FCEBB6" font-size="9.5" font-weight="bold" letter-spacing="2.6">KEVLOUIS</text>
+                                <text x="130" y="102" text-anchor="middle" fill="#D1D5DB" font-size="6.2" letter-spacing="1.4">OYSTER PERPETUAL</text>
+                                <text x="130" y="186" text-anchor="middle" fill="#C5A059" font-size="5.3" font-weight="bold" letter-spacing="1.1">SUPERLATIVE CHRONOMETER</text>
+                            </svg>
+                        </div>
+
+                        <!-- TẦNG MẶT TRƯỚC 3 (Z = +14px): Bộ kim cơ học trôi thời gian thực -->
+                        <div class="watch3d-layer watch3d-backface" style="transform: translateZ(14px);">
+                            <svg viewBox="0 0 260 260" style="filter: drop-shadow(0 4px 4px rgba(0,0,0,0.75));">
+                                <line id="heroHourHand" x1="130" y1="136" x2="130" y2="85" stroke="#F8F6F2" stroke-width="4.4" stroke-linecap="round" />
+                                <line id="heroMinHand" x1="130" y1="138" x2="130" y2="66" stroke="#F8F6F2" stroke-width="3" stroke-linecap="round" />
+                                <line id="heroSecHand" x1="130" y1="148" x2="130" y2="60" stroke="#E5C98B" stroke-width="1.5" stroke-linecap="round" />
+                                <circle cx="130" cy="130" r="5" fill="#D4AF37" />
+                                <circle cx="130" cy="130" r="2" fill="#0B0D10" />
+                            </svg>
+                        </div>
+
+                        <!-- TẦNG MẶT TRƯỚC 4 (Z = +18px): Vành Bezel Gốm Cerachrom & Vàng 18K -->
+                        <div class="watch3d-layer watch3d-backface" style="transform: translateZ(18px);">
+                            <svg viewBox="0 0 260 260" style="filter: drop-shadow(0 3px 6px rgba(0,0,0,0.55));">
+                                <circle cx="130" cy="130" r="99" fill="none" stroke="url(#gold3d)" stroke-width="12" />
+                                <circle cx="130" cy="130" r="93" fill="none" stroke="#0D1015" stroke-width="13" />
+                                <circle cx="130" cy="130" r="93" fill="none" stroke="#F5E1A4" stroke-width="3" stroke-dasharray="1.5 14.73" opacity="0.65" />
+                                <polygon points="130,31 123,42 137,42" fill="#FCEBB6" />
+                                <circle cx="130" cy="38" r="2.2" fill="#FFFFFF" />
+                            </svg>
+                        </div>
+
+                        <!-- TẦNG MẶT TRƯỚC 5 (Z = +24px): Kính Sapphire lồi, Lúp Cyclops & Phản quang -->
+                        <div class="watch3d-layer watch3d-backface" style="transform: translateZ(24px);">
+                            <svg viewBox="0 0 260 260">
+                                <defs>
+                                    <linearGradient id="sapphireSheen" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+                                        <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.03" />
+                                        <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0" />
+                                        <stop offset="100%" stop-color="#C5A059" stop-opacity="0.08" />
+                                    </linearGradient>
+                                </defs>
+                                <rect x="168" y="117" width="31" height="26" rx="7" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.38)" stroke-width="1" />
+                                <g id="watch3dGlare">
+                                    <circle cx="130" cy="130" r="85" fill="url(#sapphireSheen)" />
+                                    <ellipse cx="102" cy="92" rx="46" ry="18" transform="rotate(-32 102 92)" fill="#FFFFFF" opacity="0.09" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- MẶT ĐÁY LỘ CƠ SAPPHIRE (rotateY 180deg, Z = -20px) -->
+                        <div class="watch3d-layer watch3d-backface" style="transform: rotateY(180deg) translateZ(20px);">
+                            <svg viewBox="0 0 260 260">
+                                <circle cx="130" cy="130" r="105" fill="url(#gold3d)" />
+                                <circle cx="130" cy="130" r="97" fill="#D1D5DB" stroke="#6B7280" stroke-width="2" />
+                                <circle cx="130" cy="130" r="80" fill="#11151C" stroke="#C5A059" stroke-width="2.5" />
+                                <text x="130" y="45" text-anchor="middle" fill="#1F2937" font-size="6.8" font-weight="bold" letter-spacing="2">KEVLOUIS GENÈVE &bull; CALIBRE KL-3235</text>
+                                <text x="130" y="220" text-anchor="middle" fill="#1F2937" font-size="6.5" font-weight="bold" letter-spacing="1.8">SAPPHIRE CRYSTAL &bull; 100M / 330FT</text>
+                                <circle cx="130" cy="130" r="68" fill="#1E2430" stroke="#4B5563" stroke-width="1" />
+                                <g class="gear-spin" style="transform-origin: 112px 115px;">
+                                    <circle cx="112" cy="115" r="22" fill="none" stroke="#D4AF37" stroke-width="3" stroke-dasharray="4 3" />
+                                    <circle cx="112" cy="115" r="14" fill="none" stroke="#D4AF37" stroke-width="1.5" />
+                                </g>
+                                <g class="gear-spin" style="transform-origin: 152px 142px; animation-direction: reverse;">
+                                    <circle cx="152" cy="142" r="18" fill="none" stroke="#E5C98B" stroke-width="2.5" stroke-dasharray="3.5 2.5" />
+                                </g>
+                                <circle cx="112" cy="115" r="3.5" fill="#E11D48" stroke="#FDE68A" stroke-width="1" />
+                                <circle cx="152" cy="142" r="3" fill="#E11D48" stroke="#FDE68A" stroke-width="1" />
+                                <circle cx="96" cy="148" r="2.5" fill="#2563EB" />
+                                <circle cx="162" cy="105" r="2.5" fill="#2563EB" />
+                                <g class="caseback-rotor">
+                                    <path d="M 64 130 A 66 66 0 0 1 196 130 L 166 130 A 36 36 0 0 0 94 130 Z" fill="url(#gold3d)" opacity="0.92" stroke="#7A5A1E" stroke-width="1" />
+                                    <path d="M 130 64 L 130 130" stroke="#7A5A1E" stroke-width="2" />
+                                    <text x="130" y="84" text-anchor="middle" fill="#1F1605" font-size="6.2" font-weight="bold" letter-spacing="1.5">KEVLOUIS 31 JEWELS</text>
+                                    <circle cx="130" cy="130" r="11" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5" />
+                                    <circle cx="130" cy="130" r="3.5" fill="#C5A059" />
+                                </g>
+                                <circle cx="130" cy="130" r="78" fill="url(#sapphireSheen)" />
+                            </svg>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Thanh điều khiển tương tác 3D -->
+                <div class="watch3d-controls">
+                    <button type="button" id="btnFlipWatch3d" class="btn-flip-3d" onclick="toggleWatchFlip()">
+                        &#8635; Lật 180&deg; Xem Máy Cơ Lộ Đáy
+                    </button>
+                    <div class="dial-swatch-group">
+                        <span>Mặt số:</span>
+                        <button type="button" class="dial-swatch-btn active" style="background:#0F172A;" title="Đen Obsidian" onclick="setWatch3dDial('Obsidian', this)"></button>
+                        <button type="button" class="dial-swatch-btn" style="background:#0E4D36;" title="Xanh Lục Hoàng Gia" onclick="setWatch3dDial('Emerald', this)"></button>
+                        <button type="button" class="dial-swatch-btn" style="background:#244E78;" title="Xanh Băng Presage" onclick="setWatch3dDial('Ice', this)"></button>
+                    </div>
+                </div>
+                <div class="watch3d-hint">Di chuột hoặc nhấn giữ kéo trên mặt đồng hồ để xoay góc nhìn 3D đa tầng</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BỐN TRỤ CỘT BẢO CHỨNG CHÍNH HÃNG -->
     <div class="trust-strip">
         <div class="container">
             <div class="trust-grid">
                 <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg width="28" height="28" fill="currentColor" viewBox="0 0 16 16"><path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.02.515.515 0 0 0 .1-.02c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.599 4.491-.71 7.776-2.383 9.992a11.722 11.722 0 0 1-2.528 2.457 12.04 12.04 0 0 1-.986.586c-.255.132-.516.236-.78.29-.265-.054-.526-.158-.78-.29a12.041 12.041 0 0 1-.987-.586 11.722 11.722 0 0 1-2.527-2.457c-1.674-2.216-2.983-5.501-2.383-9.992A1.54 1.54 0 0 1 1.14 1.43c.658-.215 1.777-.57 2.887-.87z"/><path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/></svg>
-                    </div>
+                    <div class="trust-icon">01</div>
                     <div class="trust-text">
                         <h4>100% Chính Hãng</h4>
-                        <p>Đại lý ủy quyền chính thức</p>
+                        <p>Đại lý ủy quyền &bull; Đền gấp 10 nếu giả</p>
                     </div>
                 </div>
                 <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg width="28" height="28" fill="currentColor" viewBox="0 0 16 16"><path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-4 0H.5A.5.5 0 0 1 0 11.5v-8zm1 0v7h.08a2 2 0 0 1 3.84 0h5.16a2 2 0 0 1 3.84 0H14v-1.5a.5.5 0 0 0-.5-.5h-2a.5.5 0 0 1-.5-.5V4a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5zm11 3.5h2.368l-1.2-1.5H12V7z"/></svg>
-                    </div>
+                    <div class="trust-icon">02</div>
                     <div class="trust-text">
-                        <h4>Miễn Phí Vận Chuyển</h4>
-                        <p>Giao hàng toàn quốc - Kiểm tra hàng</p>
+                        <h4>Red Guarantee 5 Năm</h4>
+                        <p>Bảo dưỡng chuẩn Thụy Sĩ độc quyền</p>
                     </div>
                 </div>
                 <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg width="28" height="28" fill="currentColor" viewBox="0 0 16 16"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/><path d="M8 4a.5.5 0 0 1 .5.5V6H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V7H6a.5.5 0 0 1 0-1h1.5V4.5A.5.5 0 0 1 8 4z"/></svg>
-                    </div>
+                    <div class="trust-icon">03</div>
                     <div class="trust-text">
-                        <h4>Bảo Hành 5 Năm</h4>
-                        <p>Red Guarantee độc quyền KevLouis</p>
+                        <h4>Vận Chuyển Bảo Hiểm</h4>
+                        <p>Miễn phí toàn quốc &bull; Đồng kiểm hàng</p>
                     </div>
                 </div>
                 <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg width="28" height="28" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg>
-                    </div>
+                    <div class="trust-icon">04</div>
                     <div class="trust-text">
-                        <h4>Đổi Mới Trong 7 Ngày</h4>
-                        <p>Nếu có lỗi kỹ thuật từ nhà sản xuất</p>
+                        <h4>1 Đổi 1 Trong 7 Ngày</h4>
+                        <p>Đổi mới nếu có lỗi từ nhà sản xuất</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-
-
     <div class="container">
 
-        <!-- 2. BRAND BAR (THƯƠNG HIỆU HÀNG ĐẦU) -->
+        <!-- 3. THƯƠNG HIỆU ỦY QUYỀN CHÍNH HÃNG -->
         <div class="brand-bar" id="section-brands">
             <div class="brand-bar-title">
-                <span>Thương hiệu phân phối ủy quyền chính hãng</span>
-                <a href="ProductList.aspx" style="color:var(--primary-color); font-weight:700;">Xem tất cả ▶</a>
+                <div>
+                    <span class="section-eyebrow">Authorized Maisons</span>
+                    <span>Thương Hiệu Phân Phối Ủy Quyền</span>
+                </div>
+                <a href="ProductList.aspx" class="section-view-all">Xem toàn bộ bộ sưu tập &rarr;</a>
             </div>
             <div class="brand-bar-grid">
-                <a href="ProductList.aspx?idmn=7" class="brand-bar-item">CASIO NHẬT BẢN</a>
-                <a href="ProductList.aspx?idmn=8" class="brand-bar-item">SEIKO HUYỀN THOẠI</a>
-                <a href="ProductList.aspx?idmn=9" class="brand-bar-item">CITIZEN ECO-DRIVE</a>
-                <a href="ProductList.aspx?idmn=10" class="brand-bar-item">ROLEX THỤY SĨ</a>
+                <a href="ProductList.aspx?idmn=10" class="brand-bar-item maison-featured">
+                    <span class="brand-origin">Genève &bull; Swiss</span>
+                    <strong class="brand-name">ROLEX</strong>
+                    <span class="brand-tagline">Biểu tượng xa xỉ thượng lưu</span>
+                </a>
+                <a href="ProductList.aspx?idmn=8" class="brand-bar-item">
+                    <span class="brand-origin">Tokyo &bull; Since 1881</span>
+                    <strong class="brand-name">SEIKO</strong>
+                    <span class="brand-tagline">Nghệ thuật cơ khí Nhật Bản</span>
+                </a>
+                <a href="ProductList.aspx?idmn=9" class="brand-bar-item">
+                    <span class="brand-origin">Eco-Drive &bull; Sapphire</span>
+                    <strong class="brand-name">CITIZEN</strong>
+                    <span class="brand-tagline">Năng lượng ánh sáng tiên phong</span>
+                </a>
+                <a href="ProductList.aspx?idmn=7" class="brand-bar-item">
+                    <span class="brand-origin">Carbon &bull; Chronograph</span>
+                    <strong class="brand-name">CASIO</strong>
+                    <span class="brand-tagline">Edifice, G-Shock &amp; Baby-G</span>
+                </a>
             </div>
         </div>
 
-        <!-- 3. SECTION: ĐỒNG HỒ NAM NỔI BẬT (GENDER = 1) -->
+        <!-- 4. ĐỒNG HỒ NAM BÁN CHẠY NHẤT (GENDER = 1) -->
         <section class="section-wrap">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span>👑</span> ĐỒNG HỒ NAM BÁN CHẠY NHẤT
-                </h2>
-                <a href="ProductList.aspx?gender=1" class="section-view-all">Xem tất cả đồng hồ nam ▶</a>
+                <div>
+                    <span class="section-eyebrow">Gentlemen's Timepieces</span>
+                    <h2 class="section-title">Đồng Hồ Nam Tuyển Chọn</h2>
+                </div>
+                <a href="ProductList.aspx?gender=1" class="section-view-all">Xem tất cả đồng hồ nam &rarr;</a>
             </div>
 
             <div class="product-grid">
@@ -136,7 +343,7 @@
                                 <%# Convert.ToInt32(Eval("DiscountPercent")) > 0 ? "<span class='badge-discount'>-" + Eval("DiscountPercent") + "%</span>" : "" %>
                                 <span class="badge-auth-tag">Chính Hãng</span>
                                 <a href='<%# "ProductDetail.aspx?id=" + Eval("ID_P") %>'>
-                                    <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "default-watch.jpg" : Eval("Image"))) %>' 
+                                    <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "default-watch.jpg" : Eval("Image"))) %>'
                                          alt='<%# Eval("Title") %>' class="product-thumb" />
                                 </a>
                             </div>
@@ -149,23 +356,19 @@
                                     </a>
                                 </h3>
 
-                                <div class="product-rating">
-                                    ★★★★★ <span class="rating-count">(5.0)</span>
-                                </div>
-
                                 <div class="product-price-box">
                                     <span class="price-current"><%# string.Format("{0:N0} đ", Eval("Price")) %></span>
                                     <%# Convert.ToDecimal(Eval("OriginalPrice")) > Convert.ToDecimal(Eval("Price")) ? "<span class='price-original'>" + string.Format("{0:N0} đ", Eval("OriginalPrice")) + "</span>" : "" %>
                                 </div>
 
                                 <div class='<%# "stock-status " + (Convert.ToInt32(Eval("StockQuantity")) > 0 ? "in-stock" : "out-of-stock") %>'>
-                                    <%# Convert.ToInt32(Eval("StockQuantity")) > 0 ? "✔ Còn hàng (" + Eval("StockQuantity") + " chiếc)" : "✖ Tạm hết hàng" %>
+                                    <%# Convert.ToInt32(Eval("StockQuantity")) > 0 ? "● Sẵn hàng (" + Eval("StockQuantity") + " chiếc)" : "○ Tạm hết hàng" %>
                                 </div>
 
                                 <div class="product-actions">
                                     <a href='<%# "ProductDetail.aspx?id=" + Eval("ID_P") %>' class="btn-view-detail">Chi tiết</a>
-                                    <asp:Button ID="btnAddToCart" runat="server" Text="Thêm giỏ" CssClass="btn-add-cart" 
-                                        CommandName="AddToCart" CommandArgument='<%# Eval("ID_P") %>' 
+                                    <asp:Button ID="btnAddToCart" runat="server" Text="+ Giỏ hàng" CssClass="btn-add-cart"
+                                        CommandName="AddToCart" CommandArgument='<%# Eval("ID_P") %>'
                                         Enabled='<%# Convert.ToInt32(Eval("StockQuantity")) > 0 %>' />
                                 </div>
                             </div>
@@ -175,13 +378,14 @@
             </div>
         </section>
 
-        <!-- 4. SECTION: BỘ SƯU TẬP MỚI NHẤT (6 MẪU MỚI NHẤT ITEMTYPE = 1) -->
+        <!-- 5. BỘ SƯU TẬP MỚI NHẤT (ITEMTYPE = 1) -->
         <section class="section-wrap">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span>✨</span> SẢN PHẨM MỚI VỀ
-                </h2>
-                <a href="ProductList.aspx" class="section-view-all">Xem toàn bộ bộ sưu tập ▶</a>
+                <div>
+                    <span class="section-eyebrow">New Arrivals 2026</span>
+                    <h2 class="section-title">Tuyệt Tác Mới Về Boutique</h2>
+                </div>
+                <a href="ProductList.aspx" class="section-view-all">Xem toàn bộ bộ sưu tập &rarr;</a>
             </div>
 
             <div class="product-grid">
@@ -192,7 +396,7 @@
                                 <%# Convert.ToInt32(Eval("DiscountPercent")) > 0 ? "<span class='badge-discount'>-" + Eval("DiscountPercent") + "%</span>" : "" %>
                                 <span class="badge-auth-tag">New 2026</span>
                                 <a href='<%# "ProductDetail.aspx?id=" + Eval("ID_P") %>'>
-                                    <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "default-watch.jpg" : Eval("Image"))) %>' 
+                                    <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "default-watch.jpg" : Eval("Image"))) %>'
                                          alt='<%# Eval("Title") %>' class="product-thumb" />
                                 </a>
                             </div>
@@ -205,23 +409,19 @@
                                     </a>
                                 </h3>
 
-                                <div class="product-rating">
-                                    ★★★★★ <span class="rating-count">(5.0)</span>
-                                </div>
-
                                 <div class="product-price-box">
                                     <span class="price-current"><%# string.Format("{0:N0} đ", Eval("Price")) %></span>
                                     <%# Convert.ToDecimal(Eval("OriginalPrice")) > Convert.ToDecimal(Eval("Price")) ? "<span class='price-original'>" + string.Format("{0:N0} đ", Eval("OriginalPrice")) + "</span>" : "" %>
                                 </div>
 
                                 <div class='<%# "stock-status " + (Convert.ToInt32(Eval("StockQuantity")) > 0 ? "in-stock" : "out-of-stock") %>'>
-                                    <%# Convert.ToInt32(Eval("StockQuantity")) > 0 ? "✔ Còn hàng (" + Eval("StockQuantity") + " chiếc)" : "✖ Tạm hết hàng" %>
+                                    <%# Convert.ToInt32(Eval("StockQuantity")) > 0 ? "● Sẵn hàng (" + Eval("StockQuantity") + " chiếc)" : "○ Tạm hết hàng" %>
                                 </div>
 
                                 <div class="product-actions">
                                     <a href='<%# "ProductDetail.aspx?id=" + Eval("ID_P") %>' class="btn-view-detail">Chi tiết</a>
-                                    <asp:Button ID="btnAddToCart" runat="server" Text="Thêm giỏ" CssClass="btn-add-cart" 
-                                        CommandName="AddToCart" CommandArgument='<%# Eval("ID_P") %>' 
+                                    <asp:Button ID="btnAddToCart" runat="server" Text="+ Giỏ hàng" CssClass="btn-add-cart"
+                                        CommandName="AddToCart" CommandArgument='<%# Eval("ID_P") %>'
                                         Enabled='<%# Convert.ToInt32(Eval("StockQuantity")) > 0 %>' />
                                 </div>
                             </div>
@@ -231,13 +431,14 @@
             </div>
         </section>
 
-        <!-- 5. SECTION: ĐỒNG HỒ NỮ QUYẾN RŨ (GENDER = 2) -->
+        <!-- 6. ĐỒNG HỒ NỮ THANH LỊCH (GENDER = 2) -->
         <section class="section-wrap">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span>💎</span> ĐỒNG HỒ NỮ CAO CẤP & QUYẾN RŨ
-                </h2>
-                <a href="ProductList.aspx?gender=2" class="section-view-all">Xem tất cả đồng hồ nữ ▶</a>
+                <div>
+                    <span class="section-eyebrow">Ladies' Haute Elegance</span>
+                    <h2 class="section-title">Đồng Hồ Nữ Cao Cấp &amp; Tinh Xảo</h2>
+                </div>
+                <a href="ProductList.aspx?gender=2" class="section-view-all">Xem tất cả đồng hồ nữ &rarr;</a>
             </div>
 
             <div class="product-grid">
@@ -248,7 +449,7 @@
                                 <%# Convert.ToInt32(Eval("DiscountPercent")) > 0 ? "<span class='badge-discount'>-" + Eval("DiscountPercent") + "%</span>" : "" %>
                                 <span class="badge-auth-tag">Chính Hãng</span>
                                 <a href='<%# "ProductDetail.aspx?id=" + Eval("ID_P") %>'>
-                                    <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "default-watch.jpg" : Eval("Image"))) %>' 
+                                    <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "default-watch.jpg" : Eval("Image"))) %>'
                                          alt='<%# Eval("Title") %>' class="product-thumb" />
                                 </a>
                             </div>
@@ -261,23 +462,19 @@
                                     </a>
                                 </h3>
 
-                                <div class="product-rating">
-                                    ★★★★★ <span class="rating-count">(5.0)</span>
-                                </div>
-
                                 <div class="product-price-box">
                                     <span class="price-current"><%# string.Format("{0:N0} đ", Eval("Price")) %></span>
                                     <%# Convert.ToDecimal(Eval("OriginalPrice")) > Convert.ToDecimal(Eval("Price")) ? "<span class='price-original'>" + string.Format("{0:N0} đ", Eval("OriginalPrice")) + "</span>" : "" %>
                                 </div>
 
                                 <div class='<%# "stock-status " + (Convert.ToInt32(Eval("StockQuantity")) > 0 ? "in-stock" : "out-of-stock") %>'>
-                                    <%# Convert.ToInt32(Eval("StockQuantity")) > 0 ? "✔ Còn hàng (" + Eval("StockQuantity") + " chiếc)" : "✖ Tạm hết hàng" %>
+                                    <%# Convert.ToInt32(Eval("StockQuantity")) > 0 ? "● Sẵn hàng (" + Eval("StockQuantity") + " chiếc)" : "○ Tạm hết hàng" %>
                                 </div>
 
                                 <div class="product-actions">
                                     <a href='<%# "ProductDetail.aspx?id=" + Eval("ID_P") %>' class="btn-view-detail">Chi tiết</a>
-                                    <asp:Button ID="btnAddToCart" runat="server" Text="Thêm giỏ" CssClass="btn-add-cart" 
-                                        CommandName="AddToCart" CommandArgument='<%# Eval("ID_P") %>' 
+                                    <asp:Button ID="btnAddToCart" runat="server" Text="+ Giỏ hàng" CssClass="btn-add-cart"
+                                        CommandName="AddToCart" CommandArgument='<%# Eval("ID_P") %>'
                                         Enabled='<%# Convert.ToInt32(Eval("StockQuantity")) > 0 %>' />
                                 </div>
                             </div>
@@ -287,37 +484,38 @@
             </div>
         </section>
 
-        <!-- 6. SECTION: TIN TỨC & KIẾN THỨC ĐỒNG HỒ (ITEMTYPE = 2, HIDE = 0, NO PRICE) -->
+        <!-- 7. TẠP CHÍ & KIẾN THỨC CỖ MÁY THỜI GIAN (ITEMTYPE = 2) -->
         <section class="section-wrap">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span>📰</span> TIN TỨC & KIẾN THỨC ĐỒNG HỒ
-                </h2>
-                <a href="NewsList.aspx" class="section-view-all">Xem tất cả bài viết ▶</a>
+                <div>
+                    <span class="section-eyebrow">Horology Journal</span>
+                    <h2 class="section-title">Tạp Chí &amp; Kiến Thức Đồng Hồ</h2>
+                </div>
+                <a href="NewsList.aspx" class="section-view-all">Xem tất cả chuyên mục &rarr;</a>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+            <div class="journal-grid">
                 <asp:Repeater ID="rptNews" runat="server">
                     <ItemTemplate>
-                        <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:6px; overflow:hidden; display:flex; flex-direction:column;">
+                        <div class="journal-card">
                             <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>'>
-                                <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "news_phanbiet.jpg" : Eval("Image"))) %>' 
-                                     alt='<%# Eval("Title") %>' style="width:100%; height:200px; object-fit:cover;" />
+                                <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "news_phanbiet.jpg" : Eval("Image"))) %>'
+                                     alt='<%# Eval("Title") %>' style="width:100%; height:210px; object-fit:cover;" />
                             </a>
-                            <div style="padding:15px; flex:1; display:flex; flex-direction:column;">
-                                <span style="font-size:11px; color:#888888; margin-bottom:4px;">
-                                    📅 <%# string.Format("{0:dd/MM/yyyy}", Eval("CreaDate")) %> • Tác giả: <%# Eval("UserAdd") ?? "Ban Biên Tập" %>
+                            <div style="padding:20px; flex:1; display:flex; flex-direction:column;">
+                                <span style="font-size:11px; color:var(--gold-dark); font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;">
+                                    <%# string.Format("{0:dd/MM/yyyy}", Eval("CreaDate")) %> &bull; <%# Eval("UserAdd") ?? "Ban Biên Tập KevLouis" %>
                                 </span>
-                                <h3 style="font-size:14px; font-weight:700; margin-bottom:8px; line-height:1.4;">
-                                    <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>' style="color:var(--dark-color);">
+                                <h3 style="font-family:var(--font-serif); font-size:20px; font-weight:700; margin-bottom:8px; line-height:1.3;">
+                                    <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>' style="color:var(--obsidian);">
                                         <%# Eval("Title") %>
                                     </a>
                                 </h3>
-                                <p style="font-size:12px; color:#666666; line-height:1.6; margin-bottom:12px;">
+                                <p style="font-size:13px; color:var(--gray-text); line-height:1.65; margin-bottom:14px;">
                                     <%# Eval("Sumary") %>
                                 </p>
-                                <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>' style="color:var(--primary-color); font-weight:700; font-size:12px; margin-top:auto;">
-                                    Đọc tiếp bài viết ▶
+                                <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>' style="color:var(--obsidian); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin-top:auto;">
+                                    Đọc bài phân tích &rarr;
                                 </a>
                             </div>
                         </div>

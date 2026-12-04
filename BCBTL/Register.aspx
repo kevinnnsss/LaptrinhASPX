@@ -3,20 +3,20 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
         .register-container { max-width: 520px; margin: 40px auto; }
-        .register-card { background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+        .register-card { background: #fff; border-radius: 10px; border: 1px solid var(--border-color); padding: 34px; box-shadow: var(--shadow-md); }
         .register-header { text-align: center; margin-bottom: 24px; }
-        .register-header h1 { font-size: 24px; color: var(--primary-color); font-weight: 700; margin-bottom: 8px; }
-        .register-header p { color: #718096; font-size: 14px; }
+        .register-header h1 { font-family: var(--font-serif); font-size: 30px; color: var(--obsidian); font-weight: 700; margin-bottom: 6px; }
+        .register-header p { color: var(--gray-text); font-size: 13.5px; }
 
         .form-row { margin-bottom: 16px; }
-        .form-row label { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 6px; color: #2d3748; }
-        .form-input { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14.5px; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
-        .form-input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(158,11,15,0.1); }
-        .val-error { color: #e53e3e; font-size: 12.5px; margin-top: 4px; display: block; }
-        .btn-register-submit { width: 100%; background: var(--primary-color); color: #fff; padding: 12px; border: none; border-radius: 6px; font-weight: 700; font-size: 15px; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
-        .btn-register-submit:hover { background: var(--primary-dark); }
-        .register-footer { text-align: center; margin-top: 20px; font-size: 14px; color: #718096; }
-        .register-footer a { color: var(--primary-color); font-weight: 600; text-decoration: none; }
+        .form-row label { display: block; font-weight: 700; font-size: 12.5px; margin-bottom: 6px; color: var(--obsidian); }
+        .form-input { width: 100%; padding: 11px 14px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13.5px; outline: none; transition: var(--transition); box-sizing: border-box; }
+        .form-input:focus { border-color: var(--gold-color); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.14); }
+        .val-error { color: #8B1E24; font-size: 12px; margin-top: 4px; display: block; font-weight: 600; }
+        .btn-register-submit { width: 100%; background: var(--obsidian); color: var(--gold-light); padding: 13px; border: 1px solid var(--obsidian); border-radius: 6px; font-weight: 800; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: var(--transition); margin-top: 10px; }
+        .btn-register-submit:hover { background: var(--gold-color); border-color: var(--gold-color); color: var(--obsidian); }
+        .register-footer { text-align: center; margin-top: 20px; font-size: 13.5px; color: var(--gray-text); }
+        .register-footer a { color: var(--gold-dark); font-weight: 700; text-decoration: none; }
         .register-footer a:hover { text-decoration: underline; }
     </style>
 </asp:Content>
@@ -25,8 +25,9 @@
     <div class="container register-container">
         <div class="register-card">
             <div class="register-header">
+                <span class="section-eyebrow">KevLouis Privilege Club</span>
                 <h1>TẠO TÀI KHOẢN MỚI</h1>
-                <p>Trở thành thành viên để nhận ưu đãi độc quyền từ Duy Anh Watch</p>
+                <p>Trở thành thành viên để nhận đặc quyền bảo hành và ưu đãi từ KevLouis</p>
             </div>
 
             <asp:Label ID="lblMsg" runat="server" Visible="false" style="display:block; padding:10px 14px; border-radius:6px; margin-bottom:16px; font-size:13.5px; font-weight:600; background:#fff5f5; color:#c53030; border:1px solid #feb2b2;"></asp:Label>

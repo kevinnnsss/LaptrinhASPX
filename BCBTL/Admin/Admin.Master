@@ -5,8 +5,11 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%: Page.Title %> - Quản Trị Hệ Thống Duy Anh Watch</title>
-    <link href="~/Assets/css/admin.css" rel="stylesheet" runat="server" />
+    <title><%: Page.Title %> - Quản Trị Hệ Thống KevLouis Watch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="~/Assets/css/admin.css?v=20261204_horology3d" rel="stylesheet" runat="server" />
     <asp:ContentPlaceHolder ID="headAdmin" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -14,13 +17,18 @@
     <form id="formAdmin" runat="server">
         <asp:ScriptManager ID="smAdmin" runat="server"></asp:ScriptManager>
         <div class="admin-wrapper">
-            <!-- 1. SIDEBAR -->
+            <!-- 1. SIDEBAR (OBSIDIAN & CHAMPAGNE GOLD) -->
             <aside class="admin-sidebar">
                 <div class="admin-brand">
-                    <span>👑</span>
+                    <span class="admin-brand-crest" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <circle cx="12" cy="13" r="7" />
+                            <path d="M12 9v4l2.5 2M9 3h6M12 3v3" />
+                        </svg>
+                    </span>
                     <div>
-                        <h1>KEVLOUIS <span>ADMIN</span></h1>
-                        <small style="color: #a0aec0; font-size: 11px;">Hệ thống Quản trị v2.0</small>
+                        <h1>KEV<span>LOUIS</span></h1>
+                        <small>Atelier Admin v2.0</small>
                     </div>
                 </div>
 
@@ -40,7 +48,7 @@
                     <li>
                         <a href="ManageMenus.aspx">
                             <span class="nav-icon">📑</span>
-                            <span>Danh Mục & Thương Hiệu</span>
+                            <span>Danh Mục &amp; Thương Hiệu</span>
                         </a>
                     </li>
                     <li>
@@ -55,10 +63,10 @@
                             <span>Quản Lý Tài Khoản</span>
                         </a>
                     </li>
-                    <li style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                    <li class="admin-nav-divider">
                         <a href="../Default.aspx" target="_blank">
                             <span class="nav-icon">🌐</span>
-                            <span>Xem Website Khách ▶</span>
+                            <span>Xem Website Khách &rarr;</span>
                         </a>
                     </li>
                 </ul>
@@ -69,13 +77,14 @@
                 <!-- TOPBAR -->
                 <header class="admin-header">
                     <div class="admin-title-area">
+                        <span class="admin-eyebrow">KevLouis Atelier Console</span>
                         <h2><%: Page.Title %></h2>
                     </div>
                     <div class="admin-user-area">
                         <span class="admin-badge">Quản Trị Viên</span>
-                        <span>Xin chào, <asp:Literal ID="litAdminName" runat="server">Admin</asp:Literal></span>
-                        <span style="color:#cbd5e0;">|</span>
-                        <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn-logout" OnClick="btnLogout_Click">Đăng Xuất [✖]</asp:LinkButton>
+                        <span class="admin-greeting">Xin chào, <b><asp:Literal ID="litAdminName" runat="server">Admin</asp:Literal></b></span>
+                        <span class="admin-sep">|</span>
+                        <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn-logout" OnClick="btnLogout_Click">Đăng Xuất [&#10005;]</asp:LinkButton>
                     </div>
                 </header>
 

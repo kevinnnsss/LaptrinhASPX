@@ -3,31 +3,31 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
         .track-container { max-width: 860px; margin: 30px auto; }
-        .track-card { background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; padding: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 24px; }
+        .track-card { background: #fff; border-radius: 10px; border: 1px solid var(--border-color); padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
         .track-header { text-align: center; margin-bottom: 24px; }
-        .track-header h1 { font-size: 24px; color: var(--primary-color); font-weight: 700; margin-bottom: 8px; }
-        .track-header p { color: #718096; font-size: 14px; }
+        .track-header h1 { font-family: var(--font-serif); font-size: 30px; color: var(--obsidian); font-weight: 700; margin-bottom: 8px; }
+        .track-header p { color: var(--gray-text); font-size: 13.5px; }
 
-        .search-box-wrap { display: flex; gap: 12px; max-width: 550px; margin: 0 auto 10px; }
-        .track-input { flex-grow: 1; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 15px; outline: none; transition: border-color 0.2s; }
-        .track-input:focus { border-color: var(--primary-color); }
-        .btn-track { background: var(--primary-color); color: #fff; padding: 12px 24px; border: none; border-radius: 6px; font-weight: 700; font-size: 15px; cursor: pointer; transition: background 0.2s; }
-        .btn-track:hover { background: var(--primary-dark); }
+        .search-box-wrap { display: flex; gap: 10px; max-width: 560px; margin: 0 auto 10px; }
+        .track-input { flex-grow: 1; padding: 12px 16px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 14px; outline: none; transition: border-color 0.2s; }
+        .track-input:focus { border-color: var(--gold-color); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.14); }
+        .btn-track { background: var(--obsidian); color: var(--gold-light); padding: 12px 24px; border: 1px solid var(--obsidian); border-radius: 6px; font-weight: 700; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: var(--transition); }
+        .btn-track:hover { background: var(--gold-color); border-color: var(--gold-color); color: var(--obsidian); }
 
         /* STEPPER TIMELINE */
         .stepper-wrap { display: flex; justify-content: space-between; position: relative; margin: 40px 20px 30px; }
-        .stepper-wrap::before { content: ''; position: absolute; top: 18px; left: 40px; right: 40px; height: 4px; background: #e2e8f0; z-index: 1; }
-        .stepper-progress { position: absolute; top: 18px; left: 40px; height: 4px; background: var(--primary-color); z-index: 1; transition: width 0.4s ease; }
-        .step-item { position: relative; z-index: 2; text-align: center; width: 100px; }
-        .step-circle { width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; color: #718096; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: 700; font-size: 14px; transition: all 0.3s; }
-        .step-item.active .step-circle { background: var(--primary-color); color: #fff; box-shadow: 0 0 0 4px rgba(158,11,15,0.15); }
-        .step-item.completed .step-circle { background: #28a745; color: #fff; }
-        .step-title { font-size: 13px; font-weight: 600; color: #4a5568; }
-        .step-item.active .step-title { color: var(--primary-color); font-weight: 700; }
+        .stepper-wrap::before { content: ''; position: absolute; top: 18px; left: 40px; right: 40px; height: 3px; background: #E6E0D4; z-index: 1; }
+        .stepper-progress { position: absolute; top: 18px; left: 40px; height: 3px; background: var(--gold-color); z-index: 1; transition: width 0.4s ease; }
+        .step-item { position: relative; z-index: 2; text-align: center; width: 110px; }
+        .step-circle { width: 40px; height: 40px; border-radius: 50%; background: #EFECE4; color: var(--gray-text); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: 700; font-size: 14px; transition: all 0.3s; }
+        .step-item.active .step-circle { background: var(--gold-color); color: var(--obsidian); box-shadow: 0 0 0 5px rgba(197, 160, 89, 0.22); }
+        .step-item.completed .step-circle { background: var(--obsidian); color: var(--gold-light); }
+        .step-title { font-size: 12.5px; font-weight: 600; color: var(--gray-text); }
+        .step-item.active .step-title { color: var(--obsidian); font-weight: 800; }
 
-        .order-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; background: #f8fafc; padding: 16px; border-radius: 6px; margin: 20px 0; border: 1px solid #edf2f7; }
-        .order-info-item small { display: block; color: #718096; font-size: 12px; margin-bottom: 4px; text-transform: uppercase; }
-        .order-info-item strong { color: #1a202c; font-size: 14px; }
+        .order-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; background: var(--ivory-bg); padding: 18px; border-radius: 8px; margin: 20px 0; border: 1px solid var(--border-color); }
+        .order-info-item small { display: block; color: var(--gray-text); font-size: 11px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+        .order-info-item strong { color: var(--obsidian); font-size: 14px; }
     </style>
 </asp:Content>
 

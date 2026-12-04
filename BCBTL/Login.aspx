@@ -5,39 +5,68 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Đăng Nhập Tài Khoản - KevLouis</title>
-    <link rel="stylesheet" href="~/Assets/css/style.css" />
+    <title>Đăng Nhập Tài Khoản - KevLouis Haute Horlogerie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Assets/css/style.css?v=20261204_horology3d" />
     <style>
+        body.login-obsidian-body {
+            background-color: #0B0D10;
+            background-image:
+                radial-gradient(circle at 20% 25%, rgba(197, 160, 89, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(197, 160, 89, 0.1), transparent 50%);
+            min-height: 100vh;
+            margin: 0;
+        }
         .login-wrapper {
-            min-height: 80vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px 15px;
+            padding: 36px 16px;
         }
         .login-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            box-shadow: var(--shadow-md);
+            background: #12161D;
+            border: 1px solid rgba(197, 160, 89, 0.42);
+            border-radius: 10px;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
             width: 100%;
-            max-width: 420px;
-            padding: 35px 30px;
+            max-width: 440px;
+            padding: 38px 34px;
+            color: #F8F6F2;
         }
         .login-header {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 26px;
+        }
+        .login-brand {
+            font-family: var(--font-serif);
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+        .login-brand span { color: #C5A059; }
+        .login-eyebrow {
+            font-size: 10.5px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #C5A059;
+            font-weight: 700;
+            margin-bottom: 8px;
         }
         .login-header h2 {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--primary-color);
-            text-transform: uppercase;
-            margin-bottom: 6px;
+            font-family: var(--font-serif);
+            font-size: 26px;
+            font-weight: 700;
+            color: #F8F6F2;
+            margin-bottom: 4px;
         }
         .login-header p {
-            font-size: 13px;
-            color: #777777;
+            font-size: 12.5px;
+            color: #A8A398;
         }
         .form-group {
             margin-bottom: 18px;
@@ -45,74 +74,81 @@
         .form-group label {
             display: block;
             margin-bottom: 6px;
-            font-weight: 700;
-            font-size: 13px;
-            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #D8D3C8;
         }
         .form-control {
             width: 100%;
             padding: 11px 14px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 13px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 6px;
+            font-size: 13.5px;
+            color: #FFFFFF;
             outline: none;
-            transition: var(--transition);
+            transition: all 0.25s ease;
         }
         .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(158, 11, 15, 0.1);
+            border-color: #C5A059;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.16);
         }
         .btn-login {
             width: 100%;
-            padding: 12px;
-            background-color: var(--primary-color);
-            color: #ffffff;
+            padding: 13px;
+            background: linear-gradient(135deg, #D9B872 0%, #B48C3C 100%);
+            color: #0B0D10;
             border: none;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: 700;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
             cursor: pointer;
             text-transform: uppercase;
-            transition: var(--transition);
+            transition: all 0.25s ease;
         }
         .btn-login:hover {
-            background-color: var(--primary-hover);
+            background: linear-gradient(135deg, #E8CB8B 0%, #C5A059 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.28);
         }
         .error-msg {
-            color: #dc2626;
-            background-color: #fee2e2;
-            padding: 10px;
-            border-radius: 4px;
+            color: #FCA5A5;
+            background-color: rgba(185, 28, 28, 0.22);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            padding: 10px 12px;
+            border-radius: 6px;
             font-size: 13px;
             text-align: center;
-            margin-top: 15px;
+            margin-top: 16px;
             display: block;
         }
         .login-footer {
-            margin-top: 20px;
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
             font-size: 12px;
-            color: #777777;
+            color: #9E998E;
         }
         .login-footer a {
-            color: var(--primary-color);
+            color: #E5C98B;
             font-weight: 700;
         }
     </style>
 </head>
-<body style="background:#f4f6f9;">
+<body class="login-obsidian-body">
     <form id="formLogin" runat="server">
         <div class="login-wrapper">
             <div class="login-card">
                 <div class="login-header">
                     <a href="Default.aspx" style="text-decoration:none;">
-                        <h1 style="font-size:24px; font-weight:900; color:var(--primary-color); margin-bottom:5px;">
-                            KEV<span style="color:#111;">LOUIS</span>
-                        </h1>
+                        <div class="login-brand">KEV<span>LOUIS</span></div>
                     </a>
-                    <h2>ĐĂNG NHẬP</h2>
-                    <p>Hệ thống khách hàng & quản trị viên</p>
+                    <div class="login-eyebrow">Member &amp; Admin Portal</div>
+                    <h2>ĐĂNG NHẬP HỆ THỐNG</h2>
+                    <p>Bảo mật xác thực mật khẩu chuẩn SHA-256</p>
                 </div>
 
                 <div class="form-group">
@@ -127,15 +163,15 @@
 
                 <asp:Button ID="btnLogin" runat="server" Text="ĐĂNG NHẬP NGAY" CssClass="btn-login" OnClick="btnLogin_Click" />
 
-                <div style="text-align:center; margin-top:14px; font-size:13px;">
-                    Chưa có tài khoản? <a href="Register.aspx" style="color:var(--primary-color); font-weight:700;">Đăng ký thành viên ngay ▶</a>
+                <div style="text-align:center; margin-top:16px; font-size:12.5px; color:#B8B3A8;">
+                    Chưa có tài khoản? <a href="Register.aspx" style="color:#E5C98B; font-weight:700;">Đăng ký thành viên ngay &rarr;</a>
                 </div>
 
                 <asp:Label ID="lblError" runat="server" CssClass="error-msg" Visible="false"></asp:Label>
 
                 <div class="login-footer">
-                    <p>Tài khoản mẫu: <b>admin</b> (Quản trị) / <b>member</b> (Khách hàng) | Pass: <b>123456</b></p>
-                    <p style="margin-top:10px;"><a href="Default.aspx">◀ Quay về Trang chủ</a></p>
+                    <p>Tài khoản mẫu: <b style="color:#F8F6F2;">admin</b> (Quản trị) / <b style="color:#F8F6F2;">member</b> (Khách hàng) | Pass: <b style="color:#F8F6F2;">123456</b></p>
+                    <p style="margin-top:10px;"><a href="Default.aspx">&larr; Quay về Trang chủ KevLouis</a></p>
                 </div>
             </div>
         </div>

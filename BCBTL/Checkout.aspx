@@ -67,16 +67,16 @@
             gap: 12px;
         }
         .payment-method-card:hover, .payment-method-card.selected {
-            border-color: var(--primary-color);
-            background: #fffafa;
+            border-color: var(--gold-color);
+            background: var(--primary-light);
         }
         .bank-details-box {
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
+            background: var(--pedestal-bg);
+            border: 1px dashed var(--gold-color);
             border-radius: 6px;
             padding: 14px;
             margin-top: 10px;
-            font-size: 12px;
+            font-size: 12.5px;
             line-height: 1.6;
         }
     </style>
@@ -95,9 +95,12 @@
             </div>
         </div>
 
-        <h2 style="font-size:22px; font-weight:800; color:var(--dark-color); margin-bottom:20px; padding-bottom:10px; border-bottom:2px solid var(--primary-color);">
-            🛍️ THÔNG TIN GIAO HÀNG & XÁC NHẬN ĐƠN HÀNG
-        </h2>
+        <div style="margin-bottom:22px; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
+            <span class="section-eyebrow">Concierge Checkout</span>
+            <h2 style="font-family:var(--font-serif); font-size:28px; font-weight:700; color:var(--obsidian); margin:0;">
+                Thông Tin Giao Hàng &amp; Xác Nhận Đơn Hàng
+            </h2>
+        </div>
 
         <asp:ValidationSummary ID="valSummary" runat="server" CssClass="val-summary-alert" 
             HeaderText="⚠ Quý khách vui lòng hoàn thiện các thông tin hợp lệ sau:" />
@@ -108,22 +111,20 @@
         <div class="checkout-grid">
             <!-- Left: Customer Delivery Form -->
             <div class="checkout-box">
-                <h3 style="font-size:16px; font-weight:800; color:var(--primary-color); margin-bottom:18px; text-transform:uppercase;">
-                    1. Địa Chỉ Nhận Hàng & Người Nhận
+                <h3 style="font-family:var(--font-serif); font-size:22px; font-weight:700; color:var(--obsidian); margin-bottom:18px;">
+                    1. Địa Chỉ Nhận Hàng &amp; Người Nhận
                 </h3>
 
                 <div class="form-row">
                     <label>Họ và tên người nhận (*):</label>
-                    <asp:TextBox ID="txtCustomerName" runat="server" CssClass="search-input" 
-                        style="border:1px solid var(--border-color); border-radius:4px;" placeholder="Ví dụ: Nguyễn Văn An"></asp:TextBox>
+                    <asp:TextBox ID="txtCustomerName" runat="server" CssClass="lux-input" placeholder="Ví dụ: Nguyễn Văn An"></asp:TextBox>
                     <asp:RequiredFieldValidator ID="rfvName" runat="server" ControlToValidate="txtCustomerName" 
                         ErrorMessage="Họ và tên người nhận không được để trống!" CssClass="val-error" Display="Dynamic"></asp:RequiredFieldValidator>
                 </div>
 
                 <div class="form-row">
                     <label>Số điện thoại liên hệ (*):</label>
-                    <asp:TextBox ID="txtCustomerPhone" runat="server" CssClass="search-input" 
-                        style="border:1px solid var(--border-color); border-radius:4px;" placeholder="Ví dụ: 0912345678" 
+                    <asp:TextBox ID="txtCustomerPhone" runat="server" CssClass="lux-input" placeholder="Ví dụ: 0912345678" 
                         onkeypress="return event.charCode >= 48 && event.charCode <= 57"></asp:TextBox>
                     <asp:RequiredFieldValidator ID="rfvPhone" runat="server" ControlToValidate="txtCustomerPhone" 
                         ErrorMessage="Số điện thoại nhận hàng là bắt buộc!" CssClass="val-error" Display="Dynamic"></asp:RequiredFieldValidator>
@@ -133,8 +134,7 @@
 
                 <div class="form-row">
                     <label>Địa chỉ Email (Nhận thông báo cập nhật đơn hàng):</label>
-                    <asp:TextBox ID="txtCustomerEmail" runat="server" CssClass="search-input" 
-                        style="border:1px solid var(--border-color); border-radius:4px;" placeholder="example@gmail.com"></asp:TextBox>
+                    <asp:TextBox ID="txtCustomerEmail" runat="server" CssClass="lux-input" placeholder="example@gmail.com"></asp:TextBox>
                     <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtCustomerEmail" 
                         ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" ErrorMessage="Định dạng email chưa hợp lệ!" CssClass="val-error" Display="Dynamic"></asp:RegularExpressionValidator>
                 </div>
@@ -142,8 +142,7 @@
                 <div class="form-row">
                     <label>Địa chỉ giao hàng chi tiết (*):</label>
                     <asp:TextBox ID="txtDeliveryAddress" runat="server" TextMode="MultiLine" Rows="3" 
-                        CssClass="search-input" style="border:1px solid var(--border-color); border-radius:4px; height:auto;" 
-                        placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."></asp:TextBox>
+                        CssClass="lux-input" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."></asp:TextBox>
                     <asp:RequiredFieldValidator ID="rfvAddress" runat="server" ControlToValidate="txtDeliveryAddress" 
                         ErrorMessage="Địa chỉ giao hàng chi tiết là bắt buộc!" CssClass="val-error" Display="Dynamic"></asp:RequiredFieldValidator>
                 </div>
@@ -151,7 +150,7 @@
                 <div class="form-row">
                     <label>Ghi chú đơn hàng (Thời gian nhận, yêu cầu đóng hộp quà...):</label>
                     <asp:TextBox ID="txtOrderNotes" runat="server" TextMode="MultiLine" Rows="2" 
-                        CssClass="search-input" style="border:1px solid var(--border-color); border-radius:4px; height:auto;"></asp:TextBox>
+                        CssClass="lux-input"></asp:TextBox>
                 </div>
 
                 <!-- Payment Methods -->

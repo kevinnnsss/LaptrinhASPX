@@ -32,54 +32,6 @@
 
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-
-    <!-- Modal xem ảnh phóng to -->
-    <div id="photoLightboxModal" class="photo-modal-backdrop" onclick="if(event.target === this) closePhotoModal();">
-        <div class="photo-modal-content">
-            <button type="button" class="photo-modal-close" onclick="closePhotoModal()">&times;</button>
-            <img id="lightboxImg" src="" alt="Ảnh chi tiết phóng to" />
-        </div>
-    </div>
-
-    <script type="text/javascript">
-        // Đổi ảnh chính khi click thumbnail
-        function switchDetailImage(thumbEl, newSrc) {
-            var mainImg = document.getElementById('imgMainProduct') || document.querySelector('.detail-main-img');
-            if (!mainImg) return;
-            
-            mainImg.style.transition = 'opacity 0.2s ease';
-            mainImg.style.opacity = '0.3';
-            setTimeout(function() {
-                mainImg.src = newSrc;
-                mainImg.style.opacity = '1';
-            }, 150);
-
-            var allThumbs = document.querySelectorAll('#detailGalleryThumbs .thumb-item');
-            for (var i = 0; i < allThumbs.length; i++) {
-                allThumbs[i].classList.remove('active');
-            }
-            if (thumbEl) {
-                thumbEl.classList.add('active');
-            }
-        }
-
-        // Mở popup modal phóng to ảnh
-        function openPhotoModal(imgSrc) {
-            var modal = document.getElementById('photoLightboxModal');
-            var img = document.getElementById('lightboxImg');
-            if (modal && img) {
-                img.src = imgSrc;
-                modal.classList.add('show');
-            }
-        }
-
-        function closePhotoModal() {
-            var modal = document.getElementById('photoLightboxModal');
-            if (modal) {
-                modal.classList.remove('show');
-            }
-        }
-    </script>
 </asp:Content>
 
 
@@ -183,7 +135,7 @@
                     <!-- Exclusive Gifts Box -->
                     <div class="detail-gifts-box">
                         <div class="gifts-header">
-                            <span>🎁</span> Ưu Đãi & Quà Tặng Độc Quyền
+                            <span style="color:var(--gold-dark);">&#10022;</span> Đặc Quyền Thượng Lưu Đi Kèm
                         </div>
                         <ul class="gifts-list">
                             <li>• Tặng gói dịch vụ bảo dưỡng & đánh bóng miễn phí trong 5 năm</li>
@@ -337,10 +289,11 @@
         <!-- 4. RELATED PRODUCTS -->
         <section class="section-wrap" style="margin-top:40px;">
             <div class="section-header">
-                <h2 class="section-title">
-                    <span>🔥</span> SẢN PHẨM CÙNG THƯƠNG HIỆU & PHÂN KHÚC
-                </h2>
-                <asp:HyperLink ID="lnkViewMoreRelated" runat="server" CssClass="section-view-all">Xem thêm ▶</asp:HyperLink>
+                <div>
+                    <span class="section-eyebrow">Curated Recommendations</span>
+                    <h2 class="section-title">Tuyệt Tác Cùng Thương Hiệu &amp; Phân Khúc</h2>
+                </div>
+                <asp:HyperLink ID="lnkViewMoreRelated" runat="server" CssClass="section-view-all">Xem thêm &rarr;</asp:HyperLink>
             </div>
 
             <div class="product-grid">

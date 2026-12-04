@@ -14,16 +14,17 @@
             </div>
         </div>
 
-        <div class="catalog-banner" style="background: linear-gradient(rgba(158, 11, 15, 0.9), rgba(40, 5, 8, 0.9)), url('Assets/images/banners/banner2.jpg') center/cover;">
-            <h2>HỆ THỐNG SHOWROOM & LIÊN HỆ KEVLOUIS</h2>
-            <p>Khách hàng có thể đến trực tiếp hệ thống cửa hàng KevLouis tại TP. Cao Lãnh, Sa Đéc, Lai Vung và TP. Mỹ Tho để trải nghiệm và được chuyên viên tư vấn chi tiết từng dòng đồng hồ.</p>
+        <div class="catalog-banner">
+            <span class="section-eyebrow" style="color:var(--gold-light);">KevLouis Boutiques</span>
+            <h2>HỆ THỐNG BOUTIQUE &amp; LIÊN HỆ CHUYÊN GIA</h2>
+            <p>Quý khách có thể ghé thăm trực tiếp hệ thống Boutique KevLouis tại TP. Cao Lãnh, Sa Đéc, Lai Vung và TP. Mỹ Tho để lên tay trải nghiệm và nhận tư vấn chuyên sâu từng cỗ máy thời gian.</p>
         </div>
 
-        <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap: 30px; margin-bottom: 40px;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; margin-bottom: 44px;">
             <!-- Left: Showroom List -->
-            <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:6px; padding:25px; box-shadow:var(--shadow-sm);">
-                <h3 style="font-size:18px; font-weight:800; color:var(--primary-color); margin-bottom:18px; padding-bottom:10px; border-bottom:2px solid var(--primary-color);">
-                    🏢 HỆ THỐNG SHOWROOM CHÍNH THỨC
+            <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:8px; padding:28px; box-shadow:var(--shadow-sm);">
+                <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:700; color:var(--obsidian); margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid var(--border-color);">
+                    Hệ Thống Boutique Chính Thức
                 </h3>
 
                 <div style="margin-bottom:20px; padding-bottom:15px; border-bottom:1px solid #eeeeee;">
@@ -64,45 +65,45 @@
             </div>
 
             <!-- Right: Contact Form -->
-            <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:6px; padding:25px; box-shadow:var(--shadow-sm);">
+            <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:8px; padding:28px; box-shadow:var(--shadow-sm);">
                 <asp:UpdatePanel ID="upContact" runat="server">
                     <ContentTemplate>
-                        <h3 style="font-size:18px; font-weight:800; color:var(--dark-color); margin-bottom:18px; padding-bottom:10px; border-bottom:2px solid var(--primary-color);">
-                            ✉️ GỬI THÔNG ĐIỆP CHO CHÚNG TÔI
+                        <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:700; color:var(--obsidian); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--border-color);">
+                            Gửi Yêu Cầu Tư Vấn Chuyên Sâu
                         </h3>
 
-                        <p style="font-size:13px; color:#666666; margin-bottom:15px;">
-                            Nếu bạn có bất kỳ câu hỏi nào về sản phẩm, chính sách bảo hành hoặc yêu cầu đặt mẫu đồng hồ đặc biệt, xin vui lòng để lại thông tin:
+                        <p style="font-size:13px; color:var(--gray-text); margin-bottom:16px;">
+                            Nếu quý khách cần tư vấn chi tiết về bộ máy, chế độ bảo hành Red Guarantee 5 năm hoặc đặt mẫu đồng hồ phiên bản giới hạn, vui lòng để lại thông tin:
                         </p>
 
-                        <div style="margin-bottom:12px;">
-                            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Họ và tên (*):</label>
-                            <asp:TextBox ID="txtContactName" runat="server" CssClass="search-input" style="border:1px solid var(--border-color); border-radius:4px;"></asp:TextBox>
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--obsidian);">Họ và tên (*):</label>
+                            <asp:TextBox ID="txtContactName" runat="server" CssClass="lux-input" placeholder="Ví dụ: Nguyễn Văn An"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="rfvContactName" runat="server" ControlToValidate="txtContactName" 
-                                ErrorMessage="Vui lòng nhập họ và tên!" ForeColor="#dc2626" Font-Size="11px" Display="Dynamic" Font-Bold="true"></asp:RequiredFieldValidator>
+                                ErrorMessage="Vui lòng nhập họ và tên!" ForeColor="#8B1E24" Font-Size="11px" Display="Dynamic" Font-Bold="true"></asp:RequiredFieldValidator>
                         </div>
 
-                        <div style="margin-bottom:12px;">
-                            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Số điện thoại (*):</label>
-                            <asp:TextBox ID="txtContactPhone" runat="server" CssClass="search-input" style="border:1px solid var(--border-color); border-radius:4px;" 
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--obsidian);">Số điện thoại (*):</label>
+                            <asp:TextBox ID="txtContactPhone" runat="server" CssClass="lux-input" placeholder="Ví dụ: 0912345678"
                                 onkeypress="return event.charCode >= 48 && event.charCode <= 57"></asp:TextBox>
                             <asp:RequiredFieldValidator ID="rfvContactPhone" runat="server" ControlToValidate="txtContactPhone" 
-                                ErrorMessage="Vui lòng nhập số điện thoại!" ForeColor="#dc2626" Font-Size="11px" Display="Dynamic" Font-Bold="true"></asp:RequiredFieldValidator>
+                                ErrorMessage="Vui lòng nhập số điện thoại!" ForeColor="#8B1E24" Font-Size="11px" Display="Dynamic" Font-Bold="true"></asp:RequiredFieldValidator>
                             <asp:RegularExpressionValidator ID="revContactPhone" runat="server" ControlToValidate="txtContactPhone" 
-                                ValidationExpression="^(0|\+84)[0-9]{9,10}$" ErrorMessage="Số điện thoại chưa đúng định dạng (10 số)!" ForeColor="#dc2626" Font-Size="11px" Display="Dynamic" Font-Bold="true"></asp:RegularExpressionValidator>
+                                ValidationExpression="^(0|\+84)[0-9]{9,10}$" ErrorMessage="Số điện thoại chưa đúng định dạng (10 số)!" ForeColor="#8B1E24" Font-Size="11px" Display="Dynamic" Font-Bold="true"></asp:RegularExpressionValidator>
                         </div>
 
-                        <div style="margin-bottom:12px;">
-                            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Email:</label>
-                            <asp:TextBox ID="txtContactEmail" runat="server" CssClass="search-input" style="border:1px solid var(--border-color); border-radius:4px;"></asp:TextBox>
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--obsidian);">Email:</label>
+                            <asp:TextBox ID="txtContactEmail" runat="server" CssClass="lux-input" placeholder="example@gmail.com"></asp:TextBox>
                             <asp:RegularExpressionValidator ID="revContactEmail" runat="server" ControlToValidate="txtContactEmail" 
-                                ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" ErrorMessage="Định dạng email chưa chính xác!" ForeColor="#dc2626" Font-Size="11px" Display="Dynamic" Font-Bold="true"></asp:RegularExpressionValidator>
+                                ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" ErrorMessage="Định dạng email chưa chính xác!" ForeColor="#8B1E24" Font-Size="11px" Display="Dynamic" Font-Bold="true"></asp:RegularExpressionValidator>
                         </div>
 
-                        <div style="margin-bottom:15px;">
-                            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Nội dung tin nhắn:</label>
+                        <div style="margin-bottom:18px;">
+                            <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px; color:var(--obsidian);">Nội dung tin nhắn:</label>
                             <asp:TextBox ID="txtContactMessage" runat="server" TextMode="MultiLine" Rows="4" 
-                                CssClass="search-input" style="border:1px solid var(--border-color); border-radius:4px; height:auto;"></asp:TextBox>
+                                CssClass="lux-input" placeholder="Quý khách quan tâm đến mẫu đồng hồ nào..."></asp:TextBox>
                         </div>
 
                         <asp:Button ID="btnSendContact" runat="server" Text="GỬI YÊU CẦU TƯ VẤN" 

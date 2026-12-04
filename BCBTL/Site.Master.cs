@@ -48,11 +48,11 @@ namespace BCBTL
                 string adminLink = "";
                 if (Session["Permission"] != null && Convert.ToInt32(Session["Permission"]) == 1)
                 {
-                    adminLink = " | <a href='Admin/Dashboard.aspx' class='top-bar-link' style='color:#ffc107;font-weight:700;'>[Trang Quản Trị]</a>";
+                    adminLink = " | <a href='Admin/Dashboard.aspx' class='top-bar-link top-bar-gold'>[Trang Quản Trị]</a>";
                 }
 
                 litUserAuth.Text = string.Format(
-                    "<span style='color:var(--gold-color);font-weight:700;'>Xin chào, {0}</span>{1} | <a href='Logout.aspx' class='top-bar-link'>Đăng xuất</a>",
+                    "<span class='top-bar-gold'>Xin chào, {0}</span>{1} | <a href='Logout.aspx' class='top-bar-link'>Đăng xuất</a>",
                     Server.HtmlEncode(displayName),
                     adminLink
                 );

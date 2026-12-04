@@ -18,21 +18,19 @@
             </div>
         </div>
 
-        <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:6px; padding:35px; margin-bottom:40px; box-shadow:var(--shadow-sm); max-width:900px; margin-left:auto; margin-right:auto;">
+        <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:10px; padding:40px; margin-bottom:44px; box-shadow:var(--shadow-sm); max-width:900px; margin-left:auto; margin-right:auto;">
             <asp:Panel ID="pnlContent" runat="server">
-                <span style="font-size:12px; color:var(--primary-color); font-weight:700; text-transform:uppercase;">
-                    Kiến thức & Cẩm nang đồng hồ
-                </span>
-                <h1 style="font-size:26px; font-weight:800; color:var(--dark-color); line-height:1.4; margin:10px 0 15px;">
+                <span class="section-eyebrow">Horology Journal &bull; Cẩm Nang Chế Tác</span>
+                <h1 style="font-family:var(--font-serif); font-size:34px; font-weight:700; color:var(--obsidian); line-height:1.25; margin:8px 0 15px;">
                     <asp:Literal ID="litTitle" runat="server"></asp:Literal>
                 </h1>
-                <div style="font-size:12px; color:#888888; padding-bottom:15px; border-bottom:1px solid #eeeeee; margin-bottom:20px;">
-                    <span>📅 Ngày đăng: <asp:Literal ID="litDate" runat="server"></asp:Literal></span>
-                    <span style="margin:0 10px;">•</span>
+                <div style="font-size:12px; color:var(--gray-text); padding-bottom:15px; border-bottom:1px solid var(--border-color); margin-bottom:22px;">
+                    <span>Ngày đăng: <asp:Literal ID="litDate" runat="server"></asp:Literal></span>
+                    <span style="margin:0 10px;">&bull;</span>
                     <span>Tác giả: <asp:Literal ID="litAuthor" runat="server"></asp:Literal></span>
                 </div>
 
-                <div style="font-size:15px; font-weight:600; color:#444444; line-height:1.7; margin-bottom:25px; background:#f9fafb; padding:15px 20px; border-left:4px solid var(--primary-color); border-radius:0 4px 4px 0;">
+                <div style="font-size:15px; font-weight:600; color:#3F3C35; line-height:1.75; margin-bottom:25px; background:var(--primary-light); padding:16px 22px; border-left:3px solid var(--gold-color); border-radius:0 6px 6px 0;">
                     <asp:Literal ID="litSummary" runat="server"></asp:Literal>
                 </div>
 

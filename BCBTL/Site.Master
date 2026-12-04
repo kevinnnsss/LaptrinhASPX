@@ -5,71 +5,88 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%: Page.Title %> - KevLouis | Thế Giới Đồng Hồ Chính Hãng Cao Cấp</title>
-    <link rel="stylesheet" href="Assets/css/style.css?v=20261109_cinema_hd" />
+    <title><%: Page.Title %> - KevLouis | Haute Horlogerie &amp; Đồng Hồ Chính Hãng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="Assets/css/style.css?v=20261204_horology3d" />
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
 <body>
     <form id="form1" runat="server">
         <asp:ScriptManager ID="smSite" runat="server" EnablePartialRendering="true"></asp:ScriptManager>
-        <!-- 1. TOP BAR -->
+
+        <!-- 1. TOP ANNOUNCEMENT BAR (OBSIDIAN & CHAMPAGNE GOLD) -->
         <div class="top-bar">
             <div class="container top-bar-inner">
                 <div class="top-bar-left">
                     <span class="top-bar-item">
-                        <svg width="13" height="13" fill="currentColor" viewBox="0 0 16 16" style="vertical-align:-1px; margin-right:4px;"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/></svg>
-                        <span>Hotline:</span> <b>1900 2117</b>
+                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>Tư vấn Chuyên gia:</span> <b>1900 2117</b>
                     </span>
-                    <span class="top-bar-item">
-                        <svg width="13" height="13" fill="currentColor" viewBox="0 0 16 16" style="vertical-align:-1px; margin-right:4px;"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11zm1 .5v2h2V3H5zm3 0v2h2V3H8zm-3 3v2h2V6H5zm3 0v2h2V6H8zm-3 3v2h2V9H5zm3 0v2h2V9H8zm-3 3v1.5h6V12H5z"/></svg>
-                        <span>Hệ thống Showroom:</span> Cao Lãnh, Sa Đéc, Lai Vung, Mỹ Tho
+                    <span class="top-bar-sep">|</span>
+                    <span class="top-bar-item top-bar-hide-sm">
+                        <span>Boutique: Cao Lãnh &bull; Sa Đéc &bull; Lai Vung &bull; Mỹ Tho</span>
                     </span>
                 </div>
                 <div class="top-bar-right">
-                    <a href="TrackOrder.aspx" class="top-bar-link" style="color:var(--gold-color);font-weight:700;">📦 Tra cứu đơn hàng</a> |
-                    <a href="ProductList.aspx" class="top-bar-link">Tất cả đồng hồ</a> |
+                    <a href="TrackOrder.aspx" class="top-bar-link top-bar-gold">Tra cứu đơn hàng</a>
+                    <span class="top-bar-sep">|</span>
+                    <a href="ProductList.aspx" class="top-bar-link">Bộ sưu tập</a>
+                    <span class="top-bar-sep">|</span>
                     <asp:Literal ID="litUserAuth" runat="server"></asp:Literal>
                 </div>
             </div>
         </div>
 
-        <!-- 2. MAIN HEADER -->
+        <!-- 2. BOUTIQUE MAIN HEADER -->
         <header class="main-header">
             <div class="container main-header-inner">
-                <!-- Brand Logo -->
+                <!-- Brand Wordmark & Horology Emblem -->
                 <div class="logo-brand">
-                    <a href="Default.aspx">
-                        <h1>KEV<span>LOUIS</span></h1>
-                        <span class="logo-sub">Đồng Hồ Chính Hãng &bull; Từ Năm 1950</span>
+                    <a href="Default.aspx" class="logo-brand-link">
+                        <span class="logo-crest" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <circle cx="12" cy="13" r="7" />
+                                <path d="M12 9v4l2.5 2M9 3h6M12 3v3" />
+                            </svg>
+                        </span>
+                        <span class="logo-text-wrap">
+                            <h1>KEV<span>LOUIS</span></h1>
+                            <span class="logo-sub">Haute Horlogerie &bull; Est. 1950</span>
+                        </span>
                     </a>
                 </div>
 
-                <!-- Search Box -->
+                <!-- Minimalist Pill Search Box -->
                 <div class="header-search">
                     <div class="search-form">
-                        <asp:TextBox ID="txtHeaderSearch" runat="server" CssClass="search-input" placeholder="Tìm kiếm đồng hồ Casio, Seiko, Citizen, Rolex, Nam, Nữ..."></asp:TextBox>
+                        <span class="search-icon-prefix" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </span>
+                        <asp:TextBox ID="txtHeaderSearch" runat="server" CssClass="search-input" placeholder="Tìm kiếm Rolex, Seiko Presage, Citizen, Casio..."></asp:TextBox>
                         <asp:Button ID="btnHeaderSearch" runat="server" Text="TÌM KIẾM" CssClass="search-btn" OnClick="btnHeaderSearch_Click" />
                     </div>
                 </div>
 
-                <!-- Actions: Hotline & Cart -->
+                <!-- Actions: Concierge Hotline & Boutique Cart -->
                 <div class="header-actions">
                     <div class="header-hotline">
                         <div class="hotline-icon">
-                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a6 6 0 1 1 12 0v6a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h1V6a5 5 0 0 0-5-5z"/></svg>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                         </div>
                         <div class="hotline-text">
-                            <span class="hotline-label">Tư vấn miễn phí</span>
-                            <span class="hotline-number">1900 2117</span>
+                            <span class="hotline-label">Bảo hành Thụy Sĩ</span>
+                            <span class="hotline-number">05 Năm Độc Quyền</span>
                         </div>
                     </div>
 
                     <asp:UpdatePanel ID="upHeaderCart" runat="server" UpdateMode="Conditional" RenderMode="Inline">
                         <ContentTemplate>
-                            <a href="Cart.aspx" class="header-cart-btn" title="Xem giỏ hàng của bạn">
+                            <a href="Cart.aspx" class="header-cart-btn" title="Xem giỏ hàng của quý khách">
                                 <div class="cart-icon-wrapper">
-                                    <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                                    <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                                     <span class="cart-count">
                                         <asp:Literal ID="litCartCount" runat="server">0</asp:Literal>
                                     </span>
@@ -87,80 +104,80 @@
             </div>
         </header>
 
-        <!-- 3. NAVIGATION BAR (DYNAMIC MULTI-LEVEL MENU) -->
+        <!-- 3. DYNAMIC MULTI-LEVEL NAVIGATION BAR (OBSIDIAN & GOLD) -->
         <nav class="main-nav">
             <div class="container">
                 <asp:Literal ID="litNavMenu" runat="server"></asp:Literal>
             </div>
         </nav>
 
-        <!-- 5. MAIN CONTENT PLACEHOLDER -->
+        <!-- 4. MAIN CONTENT PLACEHOLDER -->
         <main>
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
         </main>
 
-        <!-- 6. FOOTER (CHUẨN DONGHODUYANH.COM) -->
+        <!-- 5. LUXURY BOUTIQUE FOOTER -->
         <footer class="main-footer">
             <div class="container">
                 <div class="footer-grid">
-                    <!-- Col 1: About -->
+                    <!-- Col 1: Heritage -->
                     <div class="footer-col footer-about">
-                        <h4>Đồng Hồ KevLouis</h4>
-                        <p>KevLouis tự hào là một trong những hệ thống phân phối đồng hồ chính hãng lâu đời và uy tín bậc nhất tại Việt Nam. Chúng tôi cam kết 100% sản phẩm là hàng chính hãng từ các thương hiệu hàng đầu Nhật Bản và Thụy Sĩ.</p>
-                        <p><b>Hotline:</b> 1900 2117 (Hỗ trợ 24/7)</p>
-                        <p><b>Email:</b> contact@kevlouis.vn</p>
-                        <p style="margin-top:10px; color:var(--gold-color); font-weight:700;">★ ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC TẠI VIỆT NAM</p>
+                        <div class="footer-brand-mark">KEV<span>LOUIS</span></div>
+                        <p>KevLouis tự hào là hệ thống phân phối đồng hồ chính hãng danh tiếng tại Việt Nam từ năm 1950. Cam kết 100% tuyệt tác nguyên bản từ các thương hiệu hàng đầu Thụy Sĩ và Nhật Bản.</p>
+                        <p><b>Hotline Chuyên gia:</b> 1900 2117 (08:00 – 21:30)</p>
+                        <p><b>Email:</b> concierge@kevlouis.vn</p>
+                        <p class="footer-auth-seal">★ ĐẠI LÝ ỦY QUYỀN CHÍNH THỨC TẠI VIỆT NAM</p>
                     </div>
 
-                    <!-- Col 2: Showroom System -->
+                    <!-- Col 2: Showrooms -->
                     <div class="footer-col">
-                        <h4>Hệ Thống Showroom</h4>
+                        <h4>Hệ Thống Boutique</h4>
                         <div class="footer-showroom-item">
-                            <b>TP. Cao Lãnh - Showroom 1:</b>
+                            <b>TP. Cao Lãnh – Boutique 1:</b>
                             <span>78 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Đồng Tháp</span>
                         </div>
                         <div class="footer-showroom-item">
-                            <b>TP. Sa Đéc - Showroom 2:</b>
+                            <b>TP. Sa Đéc – Boutique 2:</b>
                             <span>125 Hùng Vương, Phường 2, TP. Sa Đéc, Đồng Tháp</span>
                         </div>
                         <div class="footer-showroom-item">
-                            <b>Lai Vung - Showroom 3:</b>
+                            <b>Lai Vung – Boutique 3:</b>
                             <span>45 Quốc Lộ 54, TT. Lai Vung, H. Lai Vung, Đồng Tháp</span>
                         </div>
                         <div class="footer-showroom-item">
-                            <b>TP. Mỹ Tho - Showroom 4:</b>
+                            <b>TP. Mỹ Tho – Boutique 4:</b>
                             <span>186 Ấp Bắc, Phường 5, TP. Mỹ Tho, Tiền Giang</span>
                         </div>
                     </div>
 
-                    <!-- Col 3: Policies -->
+                    <!-- Col 3: Privileges & Policies -->
                     <div class="footer-col">
-                        <h4>Chính Sách &amp; Quy Định</h4>
+                        <h4>Đặc Quyền &amp; Chính Sách</h4>
                         <ul class="footer-links">
-                            <li><a href="Contact.aspx">Chính sách bảo hành 5 năm</a></li>
-                            <li><a href="Contact.aspx">Chính sách đổi trả hàng</a></li>
-                            <li><a href="Contact.aspx">Chính sách vận chuyển &amp; giao nhận</a></li>
-                            <li><a href="Contact.aspx">Chính sách bảo mật thông tin</a></li>
-                            <li><a href="Contact.aspx">Hướng dẫn mua hàng &amp; thanh toán</a></li>
+                            <li><a href="Contact.aspx">Bảo hành 05 năm Red Guarantee</a></li>
+                            <li><a href="Contact.aspx">Chính sách 1 đổi 1 trong 7 ngày</a></li>
+                            <li><a href="Contact.aspx">Vận chuyển bảo hiểm VIP miễn phí</a></li>
+                            <li><a href="TrackOrder.aspx">Tra cứu hành trình đơn hàng</a></li>
+                            <li><a href="Contact.aspx">Hướng dẫn thanh toán COD &amp; VietQR</a></li>
                         </ul>
                     </div>
 
-                    <!-- Col 4: Service & Verification -->
+                    <!-- Col 4: Swiss Service Center -->
                     <div class="footer-col">
-                        <h4>Phòng Kỹ Thuật &amp; Bảo Dưỡng</h4>
-                        <p>Phòng bảo hành tiêu chuẩn Thụy Sĩ với đội ngũ chuyên gia được đào tạo trực tiếp từ các hãng đồng hồ quốc tế.</p>
+                        <h4>Trung Tâm Bảo Dưỡng Thụy Sĩ</h4>
+                        <p>Phòng kỹ thuật đạt chuẩn quốc tế vận hành bởi đội ngũ nghệ nhân giàu kinh nghiệm.</p>
                         <p>&bull; Miễn phí thay pin trọn đời cho đồng hồ Quartz</p>
-                        <p>&bull; Đo độ chính xác máy cơ bằng máy vi tính Witschi Thụy Sĩ</p>
-                        <p>&bull; Kiểm tra chống nước bằng máy nén áp suất chân không</p>
-                        <div style="margin-top: 15px; padding: 8px 12px; background:#262626; border-radius:4px; display:inline-block;">
-                            <span style="color:#ffffff; font-weight:700;">ĐÃ THÔNG BÁO BỘ CÔNG THƯƠNG ✔</span>
+                        <p>&bull; Đo sai số cơ học bằng máy vi tính Witschi Thụy Sĩ</p>
+                        <p>&bull; Kiểm tra chống nước bằng buồng nén chân không</p>
+                        <div class="footer-bct-badge">
+                            <span>✔ ĐÃ THÔNG BÁO BỘ CÔNG THƯƠNG</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="footer-bottom">
-                    <p>&copy; 2026 KEVLOUIS - BÀI TẬP LỚN LẬP TRÌNH WEB (ASP.NET WEB FORMS &amp; LINQ TO SQL) - ĐẠI HỌC ĐỒNG THÁP</p>
+                    <p>&copy; 2026 KEVLOUIS HAUTE HORLOGERIE &bull; ĐỒ ÁN LẬP TRÌNH WEB (ASP.NET WEB FORMS &amp; LINQ TO SQL) &bull; ĐẠI HỌC ĐỒNG THÁP</p>
                 </div>
             </div>
         </footer>
@@ -169,6 +186,6 @@
         <button type="button" id="btnBackToTop" class="btn-back-to-top" title="Lên đầu trang">▲</button>
     </form>
 
-    <script src="Assets/js/main.js?v=20261109_cinema_hd"></script>
+    <script src="Assets/js/main.js?v=20261204_horology3d"></script>
 </body>
 </html>

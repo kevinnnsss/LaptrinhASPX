@@ -29,9 +29,12 @@
         <asp:UpdatePanel ID="upCart" runat="server" UpdateMode="Conditional">
             <ContentTemplate>
                 <div class="cart-wrap">
-                    <h2 style="font-size:20px; font-weight:800; color:var(--dark-color); margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--primary-color);">
-                        🛒 GIỎ HÀNG CỦA BẠN (<asp:Literal ID="litCartCountHeader" runat="server">0</asp:Literal> SẢN PHẨM)
-                    </h2>
+                    <div style="margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid var(--border-color);">
+                        <span class="section-eyebrow">Boutique Shopping Bag</span>
+                        <h2 style="font-family:var(--font-serif); font-size:28px; font-weight:700; color:var(--obsidian); margin:0;">
+                            Giỏ Hàng Của Quý Khách (<asp:Literal ID="litCartCountHeader" runat="server">0</asp:Literal> Tuyệt Tác)
+                        </h2>
+                    </div>
 
                     <asp:Label ID="lblCartMsg" runat="server" Visible="false" 
                         style="display:block; padding:10px 15px; margin-bottom:15px; border-radius:4px; font-weight:700;"></asp:Label>
@@ -111,7 +114,7 @@
                                         style="flex:1; padding:10px 12px; border:1px solid #ccc; border-radius:4px; text-transform:uppercase; font-weight:700; font-size:13px;" 
                                         placeholder="Mã ưu đãi..."></asp:TextBox>
                                     <asp:Button ID="btnApplyCoupon" runat="server" Text="ÁP DỤNG" 
-                                        style="background:var(--primary-color); color:#fff; border:none; padding:10px 18px; border-radius:4px; font-weight:700; cursor:pointer;" 
+                                        style="background:var(--obsidian); color:var(--gold-light); border:1px solid var(--obsidian); padding:10px 18px; border-radius:4px; font-weight:700; letter-spacing:0.08em; cursor:pointer;" 
                                         OnClick="btnApplyCoupon_Click" />
                                     <asp:Button ID="btnClearCoupon" runat="server" Text="HỦY" 
                                         style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; padding:10px 14px; border-radius:4px; font-weight:700; cursor:pointer;" 
@@ -122,27 +125,27 @@
                             </div>
 
                             <!-- Total Summary Box -->
-                            <div class="cart-total-bar" style="background:#ffffff; border:1px solid var(--border-color); border-radius:6px; padding:20px; box-shadow:var(--shadow-sm);">
-                                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px; color:#666;">
+                            <div class="cart-total-bar" style="background:var(--obsidian-soft); color:#F8F6F2; border:1px solid rgba(197,160,89,0.4); border-radius:8px; padding:24px; box-shadow:var(--shadow-md);">
+                                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px; color:#C8C3B8;">
                                     <span>Tạm tính tiền hàng:</span>
-                                    <b style="color:var(--dark-color);"><asp:Literal ID="litCartSubTotal" runat="server">0 đ</asp:Literal></b>
+                                    <b style="color:#FFFFFF;"><asp:Literal ID="litCartSubTotal" runat="server">0 đ</asp:Literal></b>
                                 </div>
                                 <asp:Panel ID="pnlDiscountRow" runat="server" Visible="false" 
-                                    style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px; color:#16a34a; font-weight:700;">
+                                    style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px; color:#4ADE80; font-weight:700;">
                                     <span>Voucher giảm giá (<asp:Literal ID="litDiscountPercent" runat="server">10</asp:Literal>%):</span>
                                     <span>-<asp:Literal ID="litDiscountAmount" runat="server">0 đ</asp:Literal></span>
                                 </asp:Panel>
-                                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px; color:#666;">
-                                    <span>Phí giao hàng toàn quốc:</span>
-                                    <span style="color:#16a34a; font-weight:700;">MIỄN PHÍ</span>
+                                <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px; color:#C8C3B8;">
+                                    <span>Vận chuyển bảo hiểm VIP:</span>
+                                    <span style="color:var(--gold-light); font-weight:700;">MIỄN PHÍ</span>
                                 </div>
-                                <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:12px; border-top:2px dashed var(--border-color); margin-top:10px;">
-                                    <span style="font-size:14px; font-weight:800; color:var(--dark-color); text-transform:uppercase;">Tổng thanh toán:</span>
-                                    <span class="cart-grand-total">
+                                <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; border-top:1px solid rgba(255,255,255,0.14); margin-top:12px;">
+                                    <span style="font-size:13px; font-weight:800; color:#FFFFFF; text-transform:uppercase; letter-spacing:0.1em;">Tổng thanh toán:</span>
+                                    <span class="cart-grand-total" style="color:var(--gold-bright);">
                                         <asp:Literal ID="litCartGrandTotal" runat="server">0 đ</asp:Literal>
                                     </span>
                                 </div>
-                                <div style="font-size:11px; color:#888; text-align:right; margin-top:4px;">(Giá đã bao gồm thuế VAT & bảo hiểm vận chuyển)</div>
+                                <div style="font-size:11px; color:#9E998E; text-align:right; margin-top:4px;">(Giá đã bao gồm thuế VAT &amp; bảo hiểm vận chuyển)</div>
                             </div>
                         </div>
 

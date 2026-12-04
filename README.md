@@ -57,8 +57,6 @@ Toàn bộ tài nguyên ảnh thật đã được commit và theo dõi trực t
 
 * 📁 **`BCBTL/Assets/images/products/`**: Ảnh đại diện chính của từng mẫu đồng hồ (Casio Edifice, G-Shock, Baby-G, Seiko 5 Sports, Seiko Presage, Citizen Eco-Drive, Rolex Submariner, Rolex Datejust...).
 * 📁 **`BCBTL/Assets/images/gallery/{id}/`**: Bộ sưu tập hình ảnh chụp thực tế từng góc cạnh và chi tiết máy (Gallery góc chụp 1, 2, 3...) cho từng sản phẩm `ID_P`.
-* 📁 **`BCBTL/trailer/`**: Video trailer điện ảnh chính hãng `trailerdonghorollex.mp4`.
-* 📁 **`BCBTL/Assets/images/banners/`**: Các banner khuyến mãi và poster trình chiếu.
 
 ---
 
