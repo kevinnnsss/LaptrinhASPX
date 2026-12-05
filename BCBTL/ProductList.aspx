@@ -96,27 +96,27 @@
                     <div class="filter-title">Mức Giá (VNĐ)</div>
                     <ul class="filter-list">
                         <li class="filter-item">
-                            <a href='<%# GetFilterUrl("price", "") %>' class='<%# "filter-link " + (string.IsNullOrEmpty(CurrentPriceRange) ? "active" : "") %>'>
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("price", "")) %>' class='<%= "filter-link " + (string.IsNullOrEmpty(CurrentPriceRange) ? "active" : "") %>'>
                                 <span>Tất cả mức giá</span>
                             </a>
                         </li>
                         <li class="filter-item">
-                            <a href='<%# GetFilterUrl("price", "under3") %>' class='<%# "filter-link " + (CurrentPriceRange == "under3" ? "active" : "") %>'>
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("price", "under3")) %>' class='<%= "filter-link " + (CurrentPriceRange == "under3" ? "active" : "") %>'>
                                 <span>Dưới 3.000.000 đ</span>
                             </a>
                         </li>
                         <li class="filter-item">
-                            <a href='<%# GetFilterUrl("price", "3to5") %>' class='<%# "filter-link " + (CurrentPriceRange == "3to5" ? "active" : "") %>'>
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("price", "3to5")) %>' class='<%= "filter-link " + (CurrentPriceRange == "3to5" ? "active" : "") %>'>
                                 <span>3.000.000 - 5.000.000 đ</span>
                             </a>
                         </li>
                         <li class="filter-item">
-                            <a href='<%# GetFilterUrl("price", "5to10") %>' class='<%# "filter-link " + (CurrentPriceRange == "5to10" ? "active" : "") %>'>
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("price", "5to10")) %>' class='<%= "filter-link " + (CurrentPriceRange == "5to10" ? "active" : "") %>'>
                                 <span>5.000.000 - 10.000.000 đ</span>
                             </a>
                         </li>
                         <li class="filter-item">
-                            <a href='<%# GetFilterUrl("price", "over10") %>' class='<%# "filter-link " + (CurrentPriceRange == "over10" ? "active" : "") %>'>
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("price", "over10")) %>' class='<%= "filter-link " + (CurrentPriceRange == "over10" ? "active" : "") %>'>
                                 <span>Trên 10.000.000 đ</span>
                             </a>
                         </li>

@@ -115,6 +115,11 @@
                                         <stop offset="65%" stop-color="#11263C" />
                                         <stop offset="100%" stop-color="#081320" />
                                     </radialGradient>
+                                    <radialGradient id="dialGradCustom" cx="45%" cy="40%" r="60%">
+                                        <stop id="dialGradStop0" offset="0%" stop-color="#1A2736" />
+                                        <stop id="dialGradStop1" offset="65%" stop-color="#0B1017" />
+                                        <stop id="dialGradStop2" offset="100%" stop-color="#05070A" />
+                                    </radialGradient>
                                 </defs>
                                 <circle cx="130" cy="130" r="106" fill="url(#gold3d)" />
                                 <circle cx="130" cy="130" r="84" fill="#06080B" stroke="#C5A059" stroke-width="1.5" />
@@ -141,8 +146,8 @@
                         <!-- TẦNG MẶT TRƯỚC 2 (Z = +8px): Cọc số vàng nổi 3D & Ô lịch ngày -->
                         <div class="watch3d-layer watch3d-backface" style="transform: translateZ(8px);">
                             <svg viewBox="0 0 260 260" style="filter: drop-shadow(0 2px 2px rgba(0,0,0,0.7));">
-                                <polygon points="130,57 124,68 136,68" fill="#FCEBB6" stroke="#9B7832" stroke-width="0.6" />
-                                <g stroke="#FCEBB6" stroke-width="3" stroke-linecap="round">
+                                <polygon id="watch3dDialTriangle" points="130,57 124,68 136,68" fill="#FCEBB6" stroke="#9B7832" stroke-width="0.6" />
+                                <g id="watch3dDialMarkers" stroke="#FCEBB6" stroke-width="3" stroke-linecap="round">
                                     <line x1="130" y1="193" x2="130" y2="202" />
                                     <line x1="58" y1="130" x2="69" y2="130" />
                                     <line x1="166" y1="68" x2="160" y2="77" />
@@ -156,9 +161,9 @@
                                 </g>
                                 <rect x="171" y="120" width="25" height="20" rx="4" fill="#FAF8F5" stroke="#C5A059" stroke-width="1.6" />
                                 <text id="watch3dDateNum" x="183.5" y="134" text-anchor="middle" fill="#0B0D10" font-size="11.5" font-weight="bold">28</text>
-                                <text x="130" y="92" text-anchor="middle" fill="#FCEBB6" font-size="9.5" font-weight="bold" letter-spacing="2.6">KEVLOUIS</text>
-                                <text x="130" y="102" text-anchor="middle" fill="#D1D5DB" font-size="6.2" letter-spacing="1.4">OYSTER PERPETUAL</text>
-                                <text x="130" y="186" text-anchor="middle" fill="#C5A059" font-size="5.3" font-weight="bold" letter-spacing="1.1">SUPERLATIVE CHRONOMETER</text>
+                                <text id="watch3dTextBrand" x="130" y="92" text-anchor="middle" fill="#FCEBB6" font-size="9.5" font-weight="bold" letter-spacing="2.6">KEVLOUIS</text>
+                                <text id="watch3dTextSub" x="130" y="102" text-anchor="middle" fill="#D1D5DB" font-size="6.2" letter-spacing="1.4">OYSTER PERPETUAL</text>
+                                <text id="watch3dTextBottom" x="130" y="186" text-anchor="middle" fill="#C5A059" font-size="5.3" font-weight="bold" letter-spacing="1.1">SUPERLATIVE CHRONOMETER</text>
                             </svg>
                         </div>
 
@@ -244,9 +249,43 @@
                     </button>
                     <div class="dial-swatch-group">
                         <span>Mặt số:</span>
-                        <button type="button" class="dial-swatch-btn active" style="background:#0F172A;" title="Đen Obsidian" onclick="setWatch3dDial('Obsidian', this)"></button>
-                        <button type="button" class="dial-swatch-btn" style="background:#0E4D36;" title="Xanh Lục Hoàng Gia" onclick="setWatch3dDial('Emerald', this)"></button>
-                        <button type="button" class="dial-swatch-btn" style="background:#244E78;" title="Xanh Băng Presage" onclick="setWatch3dDial('Ice', this)"></button>
+                        <button type="button" class="dial-swatch-btn active" data-dial-hex="#0F172A" style="background:#0F172A;" title="Đen Obsidian" onclick="setWatch3dDial('Obsidian', this)"></button>
+                        <button type="button" class="dial-swatch-btn" data-dial-hex="#0E4D36" style="background:#0E4D36;" title="Xanh Lục Hoàng Gia" onclick="setWatch3dDial('Emerald', this)"></button>
+                        <button type="button" class="dial-swatch-btn" data-dial-hex="#244E78" style="background:#244E78;" title="Xanh Băng Presage" onclick="setWatch3dDial('Ice', this)"></button>
+                        <button type="button" class="dial-swatch-btn" data-dial-hex="#6B1829" style="background:#6B1829;" title="Đỏ Rượu Bordeaux" onclick="setWatch3dDialColor('#6B1829', 'Đỏ Rượu Bordeaux', this)"></button>
+                        <button type="button" class="dial-swatch-btn" data-dial-hex="#8C6A2B" style="background:#8C6A2B;" title="Vàng Champagne" onclick="setWatch3dDialColor('#8C6A2B', 'Vàng Champagne', this)"></button>
+                        <button type="button" id="btnDialPaletteToggle" class="dial-palette-trigger" title="Mở bảng màu mặt số" aria-expanded="false" aria-controls="dialPalettePopover" onclick="toggleDialPalette(event)">
+                            <span class="dial-palette-wheel"></span>
+                            <span>Bảng màu</span>
+                        </button>
+
+                        <div id="dialPalettePopover" class="dial-palette-popover" role="dialog" aria-label="Bảng màu mặt số đồng hồ" onclick="event.stopPropagation()">
+                            <div class="dial-palette-header">
+                                <span class="dial-palette-title">Bảng Màu Mặt Số</span>
+                                <span id="dialActiveColorName" class="dial-palette-current">Đen Obsidian</span>
+                            </div>
+                            <div class="dial-palette-grid">
+                                <button type="button" class="dial-swatch-btn dial-palette-chip active" data-dial-hex="#0F172A" style="background:#0F172A;" title="Đen Obsidian" onclick="setWatch3dDialColor('#0F172A', 'Đen Obsidian', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#334155" style="background:#334155;" title="Xám Slate" onclick="setWatch3dDialColor('#334155', 'Xám Slate', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#0E4D36" style="background:#0E4D36;" title="Xanh Lục Hoàng Gia" onclick="setWatch3dDialColor('#0E4D36', 'Xanh Lục Hoàng Gia', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#364829" style="background:#364829;" title="Xanh Olive" onclick="setWatch3dDialColor('#364829', 'Xanh Olive', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#1E3A5F" style="background:#1E3A5F;" title="Xanh Hải Quân" onclick="setWatch3dDialColor('#1E3A5F', 'Xanh Hải Quân', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#244E78" style="background:#244E78;" title="Xanh Băng Presage" onclick="setWatch3dDialColor('#244E78', 'Xanh Băng Presage', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#1B7F79" style="background:#1B7F79;" title="Xanh Ngọc Tiffany" onclick="setWatch3dDialColor('#1B7F79', 'Xanh Ngọc Tiffany', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#6B1829" style="background:#6B1829;" title="Đỏ Rượu Bordeaux" onclick="setWatch3dDialColor('#6B1829', 'Đỏ Rượu Bordeaux', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#3B1F4E" style="background:#3B1F4E;" title="Tím Thạch Anh" onclick="setWatch3dDialColor('#3B1F4E', 'Tím Thạch Anh', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#4A2A1B" style="background:#4A2A1B;" title="Nâu Havana" onclick="setWatch3dDialColor('#4A2A1B', 'Nâu Havana', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#8C6A2B" style="background:#8C6A2B;" title="Vàng Champagne" onclick="setWatch3dDialColor('#8C6A2B', 'Vàng Champagne', this)"></button>
+                                <button type="button" class="dial-swatch-btn dial-palette-chip" data-dial-hex="#CBD5E1" style="background:#CBD5E1;" title="Bạc Ánh Trai" onclick="setWatch3dDialColor('#CBD5E1', 'Bạc Ánh Trai', this)"></button>
+                            </div>
+                            <label class="dial-palette-custom" for="dialCustomColorInput">
+                                <span>Tùy chọn màu:</span>
+                                <span class="dial-custom-picker-wrap">
+                                    <input type="color" id="dialCustomColorInput" value="#0F172A" oninput="onCustomDialColorInput(this.value)" onchange="onCustomDialColorInput(this.value)" />
+                                    <span id="dialCustomHexLabel" class="dial-custom-hex">#0F172A</span>
+                                </span>
+                            </label>
+                        </div>
                     </div>
                 </div>
                 <div class="watch3d-hint">Di chuột hoặc nhấn giữ kéo trên mặt đồng hồ để xoay góc nhìn 3D đa tầng</div>
@@ -302,7 +341,7 @@
                 <a href="ProductList.aspx" class="section-view-all">Xem toàn bộ bộ sưu tập &rarr;</a>
             </div>
             <div class="brand-bar-grid">
-                <a href="ProductList.aspx?idmn=10" class="brand-bar-item maison-featured">
+                <a href="ProductList.aspx?idmn=10" class="brand-bar-item">
                     <span class="brand-origin">Genève &bull; Swiss</span>
                     <strong class="brand-name">ROLEX</strong>
                     <span class="brand-tagline">Biểu tượng xa xỉ thượng lưu</span>
@@ -484,43 +523,62 @@
             </div>
         </section>
 
-        <!-- 7. TẠP CHÍ & KIẾN THỨC CỖ MÁY THỜI GIAN (ITEMTYPE = 2) -->
+        <!-- 7. TẠP CHÍ & KIẾN THỨC CỖ MÁY THỜI GIAN (ITEMTYPE = 2 + LIÊN KẾT BÁO CHÍ) -->
         <section class="section-wrap">
             <div class="section-header">
                 <div>
-                    <span class="section-eyebrow">Horology Journal</span>
-                    <h2 class="section-title">Tạp Chí &amp; Kiến Thức Đồng Hồ</h2>
+                    <span class="section-eyebrow">Horology Journal &amp; Global Press</span>
+                    <h2 class="section-title">Tạp Chí &amp; Tin Tức Đồng Hồ</h2>
                 </div>
-                <a href="NewsList.aspx" class="section-view-all">Xem tất cả chuyên mục &rarr;</a>
+                <a href="NewsList.aspx" class="section-view-all">Xem tất cả &amp; Báo chí thế giới &rarr;</a>
             </div>
 
-            <div class="journal-grid">
+            <div class="journal-featured-list" style="margin-bottom:18px;">
                 <asp:Repeater ID="rptNews" runat="server">
                     <ItemTemplate>
-                        <div class="journal-card">
-                            <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>'>
+                        <div class="journal-featured-card">
+                            <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>' class="journal-thumb-poster">
                                 <img src='<%# ResolveUrl("~/Assets/images/products/" + (string.IsNullOrEmpty(Eval("Image") as string) ? "news_phanbiet.jpg" : Eval("Image"))) %>'
-                                     alt='<%# Eval("Title") %>' style="width:100%; height:210px; object-fit:cover;" />
+                                     alt='<%# Eval("Title") %>' />
                             </a>
-                            <div style="padding:20px; flex:1; display:flex; flex-direction:column;">
-                                <span style="font-size:11px; color:var(--gold-dark); font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;">
+                            <div style="padding:24px 26px; display:flex; flex-direction:column; justify-content:center;">
+                                <span style="font-size:11px; color:var(--gold-dark); font-weight:800; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:6px;">
                                     <%# string.Format("{0:dd/MM/yyyy}", Eval("CreaDate")) %> &bull; <%# Eval("UserAdd") ?? "Ban Biên Tập KevLouis" %>
                                 </span>
-                                <h3 style="font-family:var(--font-serif); font-size:20px; font-weight:700; margin-bottom:8px; line-height:1.3;">
+                                <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:700; margin-bottom:8px; line-height:1.25;">
                                     <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>' style="color:var(--obsidian);">
                                         <%# Eval("Title") %>
                                     </a>
                                 </h3>
-                                <p style="font-size:13px; color:var(--gray-text); line-height:1.65; margin-bottom:14px;">
+                                <p style="font-size:13.5px; color:var(--gray-text); line-height:1.65; margin-bottom:16px;">
                                     <%# Eval("Sumary") %>
                                 </p>
-                                <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>' style="color:var(--obsidian); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin-top:auto;">
-                                    Đọc bài phân tích &rarr;
-                                </a>
+                                <div>
+                                    <a href='<%# "NewsDetail.aspx?id=" + Eval("ID_P") %>' style="color:var(--obsidian); font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">
+                                        Đọc bài phân tích &rarr;
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </ItemTemplate>
                 </asp:Repeater>
+            </div>
+
+            <!-- Cổng liên kết nhanh tới các trang tin tức đồng hồ uy tín -->
+            <div class="quick-news-strip">
+                <div style="font-size:12px; font-weight:800; color:var(--obsidian); text-transform:uppercase; letter-spacing:0.08em;">
+                    &#127760; Đọc thêm tin tức đồng hồ thế giới &amp; chính hãng:
+                </div>
+                <div class="quick-news-links">
+                    <a href="https://www.hodinkee.com/" target="_blank" rel="noopener noreferrer" class="quick-news-pill">Hodinkee &#8599;</a>
+                    <a href="https://monochrome-watches.com/" target="_blank" rel="noopener noreferrer" class="quick-news-pill">Monochrome &#8599;</a>
+                    <a href="https://www.fratellowatches.com/" target="_blank" rel="noopener noreferrer" class="quick-news-pill">Fratello &#8599;</a>
+                    <a href="https://donghohaitrieu.com/tin-tuc" target="_blank" rel="noopener noreferrer" class="quick-news-pill">Hải Triều News &#8599;</a>
+                    <a href="https://galle.vn/tin-tuc.html" target="_blank" rel="noopener noreferrer" class="quick-news-pill">Galle Watch &#8599;</a>
+                    <a href="https://www.rolex.com/vi" target="_blank" rel="noopener noreferrer" class="quick-news-pill">Rolex Official &#8599;</a>
+                    <a href="https://www.seikowatches.com/global-en/news" target="_blank" rel="noopener noreferrer" class="quick-news-pill">Seiko News &#8599;</a>
+                    <a href="https://www.watchesandwonders.com/" target="_blank" rel="noopener noreferrer" class="quick-news-pill">Watches &amp; Wonders &#8599;</a>
+                </div>
             </div>
         </section>
     </div>

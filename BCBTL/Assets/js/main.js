@@ -31,6 +31,89 @@ function toggleWatchFlip() {
     }
 }
 
+var KEV_DIAL_PRESETS = {
+    Obsidian: { hex: '#0F172A', label: 'Đen Obsidian' },
+    Emerald: { hex: '#0E4D36', label: 'Xanh Lục Hoàng Gia' },
+    Ice: { hex: '#244E78', label: 'Xanh Băng Presage' }
+};
+
+function kevParseHex(hex) {
+    var clean = (hex || '').replace('#', '').trim();
+    if (clean.length === 3) {
+        clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
+        return { r: 15, g: 23, b: 42, hex: '#0F172A' };
+    }
+    return {
+        r: parseInt(clean.slice(0, 2), 16),
+        g: parseInt(clean.slice(2, 4), 16),
+        b: parseInt(clean.slice(4, 6), 16),
+        hex: '#' + clean.toUpperCase()
+    };
+}
+
+function kevMixRgb(rgb, target, ratio) {
+    var r = Math.round(rgb.r + (target.r - rgb.r) * ratio);
+    var g = Math.round(rgb.g + (target.g - rgb.g) * ratio);
+    var b = Math.round(rgb.b + (target.b - rgb.b) * ratio);
+    return 'rgb(' + r + ', ' + g + ', ' + b + ')';
+}
+
+function kevUpdateDialContrast(rgb) {
+    var lum = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    var isLight = lum > 0.48;
+
+    var brandEl = document.getElementById('watch3dTextBrand');
+    var subEl = document.getElementById('watch3dTextSub');
+    var bottomEl = document.getElementById('watch3dTextBottom');
+    var markersEl = document.getElementById('watch3dDialMarkers');
+    var triEl = document.getElementById('watch3dDialTriangle');
+    var hourEl = document.getElementById('heroHourHand');
+    var minEl = document.getElementById('heroMinHand');
+
+    if (brandEl) brandEl.setAttribute('fill', isLight ? '#111827' : '#FCEBB6');
+    if (subEl) subEl.setAttribute('fill', isLight ? '#4B5563' : '#D1D5DB');
+    if (bottomEl) bottomEl.setAttribute('fill', isLight ? '#7A5A1E' : '#C5A059');
+    if (markersEl) markersEl.setAttribute('stroke', isLight ? '#8C6A2B' : '#FCEBB6');
+    if (triEl) triEl.setAttribute('fill', isLight ? '#8C6A2B' : '#FCEBB6');
+    if (hourEl) hourEl.setAttribute('stroke', isLight ? '#111827' : '#F8F6F2');
+    if (minEl) minEl.setAttribute('stroke', isLight ? '#1F2937' : '#F8F6F2');
+}
+
+function kevSyncDialSwatchState(normalizedHex, label) {
+    var dots = document.querySelectorAll('.dial-swatch-btn');
+    var matchedAnyQuick = false;
+    for (var i = 0; i < dots.length; i++) {
+        var dotHex = (dots[i].getAttribute('data-dial-hex') || '').toUpperCase();
+        var isMatch = dotHex === normalizedHex;
+        dots[i].classList.toggle('active', isMatch);
+        if (isMatch && !dots[i].classList.contains('dial-palette-chip')) {
+            matchedAnyQuick = true;
+        }
+    }
+
+    var toggleBtn = document.getElementById('btnDialPaletteToggle');
+    if (toggleBtn) {
+        toggleBtn.classList.toggle('active', !matchedAnyQuick);
+    }
+
+    var nameEl = document.getElementById('dialActiveColorName');
+    if (nameEl) {
+        nameEl.textContent = label || normalizedHex;
+    }
+
+    var picker = document.getElementById('dialCustomColorInput');
+    if (picker && picker.value.toUpperCase() !== normalizedHex) {
+        picker.value = normalizedHex;
+    }
+
+    var hexLabel = document.getElementById('dialCustomHexLabel');
+    if (hexLabel) {
+        hexLabel.textContent = normalizedHex;
+    }
+}
+
 function setWatch3dDial(preset, btnEl) {
     var dial = document.getElementById('watch3dDialCircle');
     if (!dial) return;
@@ -38,16 +121,84 @@ function setWatch3dDial(preset, btnEl) {
     if (kevWatchFlipped) {
         toggleWatchFlip();
     }
-    var dots = document.querySelectorAll('.dial-swatch-btn');
-    for (var i = 0; i < dots.length; i++) {
-        dots[i].classList.remove('active');
-    }
-    if (btnEl) {
+    var info = KEV_DIAL_PRESETS[preset];
+    if (info) {
+        var rgb = kevParseHex(info.hex);
+        kevUpdateDialContrast(rgb);
+        kevSyncDialSwatchState(rgb.hex, info.label);
+    } else if (btnEl) {
+        var dots = document.querySelectorAll('.dial-swatch-btn');
+        for (var i = 0; i < dots.length; i++) {
+            dots[i].classList.remove('active');
+        }
         btnEl.classList.add('active');
     }
 }
 
+function setWatch3dDialColor(hex, label, btnEl) {
+    var dial = document.getElementById('watch3dDialCircle');
+    if (!dial) return;
+
+    var rgb = kevParseHex(hex);
+    var stop0 = document.getElementById('dialGradStop0');
+    var stop1 = document.getElementById('dialGradStop1');
+    var stop2 = document.getElementById('dialGradStop2');
+
+    if (stop0 && stop1 && stop2) {
+        stop0.setAttribute('stop-color', kevMixRgb(rgb, { r: 255, g: 255, b: 255 }, 0.2));
+        stop1.setAttribute('stop-color', kevMixRgb(rgb, { r: 0, g: 0, b: 0 }, 0.14));
+        stop2.setAttribute('stop-color', kevMixRgb(rgb, { r: 0, g: 0, b: 0 }, 0.56));
+        dial.setAttribute('fill', 'url(#dialGradCustom)');
+    } else {
+        dial.setAttribute('fill', rgb.hex);
+    }
+
+    if (kevWatchFlipped) {
+        toggleWatchFlip();
+    }
+
+    kevUpdateDialContrast(rgb);
+    kevSyncDialSwatchState(rgb.hex, label || rgb.hex);
+}
+
+function onCustomDialColorInput(hex) {
+    setWatch3dDialColor(hex, 'Tùy chỉnh (' + hex.toUpperCase() + ')');
+}
+
+function toggleDialPalette(event) {
+    if (event) {
+        event.stopPropagation();
+    }
+    var popover = document.getElementById('dialPalettePopover');
+    var toggleBtn = document.getElementById('btnDialPaletteToggle');
+    if (!popover || !toggleBtn) return;
+
+    var willOpen = !popover.classList.contains('open');
+    popover.classList.toggle('open', willOpen);
+    toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+}
+
+function closeDialPalette() {
+    var popover = document.getElementById('dialPalettePopover');
+    var toggleBtn = document.getElementById('btnDialPaletteToggle');
+    if (popover) popover.classList.remove('open');
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('click', function (e) {
+        var group = document.querySelector('.dial-swatch-group');
+        if (group && !group.contains(e.target)) {
+            closeDialPalette();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeDialPalette();
+        }
+    });
+
     // 1. Back to top button
     var btnBackToTop = document.getElementById('btnBackToTop');
     if (btnBackToTop) {

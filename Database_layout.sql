@@ -1,4 +1,4 @@
-\xEF\xBB\xBF-- =========================================================================
+﻿-- =========================================================================
 -- DỰ ÁN BÀI TẬP LỚN: WEBSITE BÁN ĐỒNG HỒ (ASP.NET WEB FORMS - C# - LINQ TO SQL)
 -- MÔN HỌC: LẬP TRÌNH WEB (ĐẠI HỌC ĐỒNG THÁP)
 -- TÊN CSDL: layout          (PHIÊN BẢN 2 - ĐÃ CHỈNH SỬA)
@@ -230,12 +230,123 @@ INSERT INTO dbo.PageItems (ID_MN, Title, Sumary, Contents, CreaDate, ModiDate, O
  GETDATE(), GETDATE(), 9, 'admin', 0, 'sp_rolex_datejust_hd.jpg', 0, 1),
 
 -- Tin tức kiến thức (ID_MN = 5): ItemType = 2, không có giá
-(5, N'Hướng dẫn cách phân biệt đồng hồ thật và giả', N'Những mẹo kiểm tra kim trôi, mặt kính sapphire và logo thương hiệu sắc nét.', 
- N'<p>Bài viết chia sẻ các kiến thức bổ ích giúp người mua đồng hồ tránh khỏi việc mua phải hàng kém chất lượng trên thị trường hiện nay.</p>', 
- GETDATE(), GETDATE(), 10, 'admin', 0, 'news_phanbiet.jpg', 0, 2);
+(5, N'Hướng dẫn cách phân biệt đồng hồ thật và giả chuẩn chuyên gia', N'Cẩm nang toàn diện 6 bước kiểm định đồng hồ Thụy Sĩ & Nhật Bản: từ chuyển động kim trôi 28.800 vph, mặt kính Sapphire, khắc laser vành rehaut tới đối chiếu thẻ bảo hành quốc tế.', 
+ N'<p>Thị trường đồng hồ cao cấp hiện nay xuất hiện ngày càng nhiều sản phẩm làm giả tinh vi (từ hàng nhái phổ thông đến các phiên bản Super Fake sử dụng máy sao chép). Để bảo vệ giá trị sưu tầm và tài chính của mình, người mua cần nắm vững quy trình kiểm định 6 bước chuẩn phòng kỹ thuật Thụy Sĩ dưới đây.</p>
+
+<h2>1. Quan sát mặt số, phông chữ và độ sắc nét của cọc số</h2>
+<p>Mặt số (Dial) là nơi thể hiện trình độ chế tác rõ ràng nhất của một thương hiệu đồng hồ lâu đời. Khi soi dưới kính lúp chuyên dụng (10x):</p>
+<ul>
+    <li><strong>Phông chữ &amp; Logo thương hiệu:</strong> Đồng hồ chính hãng như Rolex, Seiko Presage hay Citizen có nét chữ in sắc gọn, mực nổi đồng đều, không lem viền và cân đối tuyệt đối theo trục tâm.</li>
+    <li><strong>Cọc số &amp; Dạ quang:</strong> Các cọc số nổi bằng thép hoặc vàng trắng được vát cạnh bắt sáng tinh tế, lớp dạ quang Super-LumiNova hoặc LumiBrite phủ phẳng mịn, phát sáng xanh/lục đều trong bóng tối.</li>
+    <li><strong>Ô lịch ngày &amp; Kính lúp Cyclops:</strong> Trên các dòng như Rolex Submariner hoặc Datejust, thấu kính Cyclops phóng đại đúng tỷ lệ <b>2.5 lần</b>, chữ số ngày nằm chính giữa ô cửa sổ và không có bóng viền xanh tím rẻ tiền.</li>
+</ul>
+
+<h2>2. Kiểm tra chuyển động kim giây &amp; tần số dao động bộ máy</h2>
+<p>Tùy theo loại máy Quartz hay Automatic mà nhịp di chuyển của kim giây sẽ bộc lộ ngay chất lượng bộ máy bên trong:</p>
+<ul>
+    <li><strong>Đồng hồ cơ Automatic (Thụy Sĩ &amp; Nhật Bản):</strong> Bộ máy chuẩn Thụy Sĩ (như Calibre 3235) dao động ở tần số <b>28.800 nhịp/giờ (8 nhịp/giây)</b> giúp kim giây trôi êm mượt gần như liên tục. Máy giả giá rẻ thường chỉ đạt 21.600 vph hoặc bị giật khựng nhẹ khi đưa sát tai nghe.</li>
+    <li><strong>Đồng hồ Quartz (Pin / Eco-Drive):</strong> Mỗi giây kim nhảy dứt khoát đúng một vạch chia phút, không rung lắc hay lệch vạch quá 0.2mm.</li>
+</ul>
+
+<h2>3. Thử nghiệm mặt kính Sapphire &amp; vành Bezel gốm</h2>
+<p>Kính Sapphire nguyên khối có độ cứng đạt <b>9/10 trên thang Mohs</b> (chỉ sau kim cương). Bạn có thể áp dụng hai mẹo kiểm tra an toàn tại nhà:</p>
+<ul>
+    <li><strong>Mẹo giọt nước:</strong> Nhỏ một giọt nước sạch lên bề mặt kính sạch; trên kính Sapphire thật, giọt nước tụ tròn gọn và giữ nguyên khối khi nghiêng nhẹ thay vì loang rộng như kính thường.</li>
+    <li><strong>Kiểm tra lớp phủ chống lóa (AR) &amp; Bezel:</strong> Vành gốm Cerachrom chính hãng có độ bóng sâu như men sứ, các chữ số khắc chìm phủ bạch kim hoặc vàng PVD đều tăm tắp, vòng xoay một chiều (Unidirectional Bezel) 120 khấc cho tiếng "tách" giòn chắc, không bị rơ lắc.</li>
+</ul>
+
+<h2>4. Trọng lượng thép 316L / Oystersteel &amp; Khắc Laser chi tiết ẩn</h2>
+<p>Khi cầm thực tế trên tay, đồng hồ chính hãng luôn cho cảm giác đầm chắc nhưng các cạnh vấu (lugs) và mắt dây lại được bo vát mịn màng, không gây cấn tay.</p>
+<ul>
+    <li><strong>Kiểm tra vành trong (Rehaut) &amp; Số Serial:</strong> Các mẫu đồng hồ Thụy Sĩ đời mới được khắc laser dòng chữ thương hiệu và mã Serial sắc nét bên trong vành sát mặt kính, thẳng hàng tuyệt đối với các cọc chỉ phút.</li>
+    <li><strong>Khóa gập &amp; Núm vặn (Crown):</strong> Khóa gập bấm chắc tay, khớp đóng khít không kêu lọc xọc; núm vặn ren (Screw-down) xoay mượt nhẹ, không bị kẹt ren.</li>
+</ul>
+
+<h2>5. Bảng đối chiếu nhanh: Chính Hãng vs Hàng Giả</h2>
+<table class="article-compare-table">
+    <thead>
+        <tr>
+            <th>Tiêu chí kiểm định</th>
+            <th>Đồng hồ Chính Hãng (Authentic)</th>
+            <th>Hàng Giả / Nhái (Fake)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><b>Độ sắc nét mặt số &amp; kim</b></td>
+            <td>Chữ khắc mảnh, sắc gọn dưới kính lúp 10x; bề mặt kim phẳng bóng không tì vết.</td>
+            <td>Chữ hơi nhòe hoặc dày bất thường; viền kim có vết cắt dập thô.</td>
+        </tr>
+        <tr>
+            <td><b>Chuyển động &amp; Âm thanh</b></td>
+            <td>Máy cơ trôi mượt (28.800 vph), tiếng tích tắc đều êm khi đo trên máy Witschi.</td>
+            <td>Kim chạy khựng nhẹ, tiếng máy kêu to và sai số lớn (+/- 30–60 giây/ngày).</td>
+        </tr>
+        <tr>
+            <td><b>Dây đeo &amp; Khóa gập</b></td>
+            <td>Thép 316L / Oystersteel nguyên khối, các mắt dây khít, khóa đóng mở chắc tay.</td>
+            <td>Nhẹ hoặc nặng bất thường, khe hở mắt dây lỏng lẻo, cạnh thép sắc gây rát tay.</td>
+        </tr>
+        <tr>
+            <td><b>Hồ sơ &amp; Bảo hành</b></td>
+            <td>Đầy đủ hộp, sổ hướng dẫn, thẻ bảo hành quốc tế trùng Serial với thân vỏ.</td>
+            <td>Thiếu thẻ, thẻ in mờ hoặc mã Serial in hàng loạt giống nhau trên nhiều chiếc.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>6. Kiểm tra hộp sổ, thẻ bảo hành &amp; lựa chọn đại lý ủy quyền</h2>
+<p>Dấu hiệu an toàn nhất vẫn là nguồn gốc phân phối. Một chiếc đồng hồ chính hãng luôn đi kèm thẻ bảo hành toàn cầu trùng khớp 100% số Serial khắc trên vỏ và hóa đơn bán hàng minh bạch.</p>
+
+<div class="article-callout">
+    <strong>Đặc quyền Kiểm định &amp; Bảo chứng tại KevLouis Watch:</strong><br />
+    100% đồng hồ phân phối tại <b>KevLouis</b> đều là hàng chính hãng ủy quyền, đền tiền gấp 10 lần nếu phát hiện hàng giả, kèm chế độ bảo hành độc quyền <b>Red Guarantee 05 Năm</b> và kiểm tra chống nước bằng buồng nén chân không chuẩn Thụy Sĩ miễn phí.
+</div>', 
+ GETDATE(), GETDATE(), 10, 'admin', 0, 'news_phanbiet.jpg', 0, 2),
+
+-- 10 sản phẩm đồng hồ bổ sung (ID_P từ 11 đến 20: từ bình dân đến siêu xa xỉ ~3 tỷ)
+(7, N'Đồng hồ Nữ Casio LTP-V007L-7B1 Tank Dây Da', N'Dáng Tank chữ nhật cổ điển thanh lịch, mặt số La Mã trắng tinh khôi, dây da đen mềm mại.',
+ N'<p>Mẫu đồng hồ nữ Casio LTP-V007L-7B1 mang cảm hứng thiết kế Tank kinh điển với vỏ thép sáng bóng và mặt số La Mã trang nhã. Phù hợp đi làm, dạo phố với mức giá dễ tiếp cận và độ bền chuẩn Nhật Bản.</p>',
+ GETDATE(), GETDATE(), 11, 'admin', 0, 'sp_casio_ltpv007_hd.jpg', 2, 1),
+
+(7, N'Đồng hồ Nam Casio MTP-1374D-1AV 6 Kim', N'Thiết kế 6 kim thể thao với 3 mặt phụ hiển thị lịch thứ, ngày và 24 giờ, chống nước 50m.',
+ N'<p>Casio MTP-1374D-1AV sở hữu mặt số đen nam tính kết hợp vỏ và dây thép không gỉ chắc chắn. Ba đồng hồ phụ cân đối giúp theo dõi lịch ngày, thứ và định dạng 24 giờ tiện lợi mỗi ngày.</p>',
+ GETDATE(), GETDATE(), 12, 'admin', 0, 'sp_casio_mtp1374_hd.jpg', 1, 1),
+
+(9, N'Đồng hồ Nam Citizen Tsuyosa Automatic NJ0150-81Z', N'Mặt số vàng nghệ rực rỡ, dây thép tích hợp dáng President, kính Sapphire kèm lúp Cyclops.',
+ N'<p>Citizen Tsuyosa NJ0150-81Z nổi bật với sắc vàng mặt trời trẻ trung và bộ máy cơ Automatic Caliber 8210 trữ cót 40 giờ. Thiết kế dây đeo liền khối thời thượng tạo điểm nhấn đẳng cấp trên cổ tay.</p>',
+ GETDATE(), GETDATE(), 13, 'admin', 0, 'sp_citizen_tsuyosa_hd.jpg', 1, 1),
+
+(8, N'Đồng hồ Nữ Seiko Lukia Solar SSVR131', N'Mặt xà cừ hồng phớt quyến rũ, cọc số La Mã vàng hồng, công nghệ năng lượng ánh sáng Solar.',
+ N'<p>Seiko Lukia SSVR131 được chế tác dành riêng cho phái đẹp với dáng vỏ Tonneau thanh thoát, kính Sapphire chống trầy và bộ máy Solar không cần thay pin định kỳ.</p>',
+ GETDATE(), GETDATE(), 14, 'admin', 0, 'sp_seiko_lukia_hd.jpg', 2, 1),
+
+(8, N'Đồng hồ Nam Seiko Prospex Alpinist SPB121J1', N'Mặt xanh lục bảo chải tia, kim Cathedral mạ vàng, bộ máy 6R35 trữ cót 70 giờ, chống nước 200m.',
+ N'<p>Huyền thoại dã ngoại Seiko Alpinist SPB121J1 sở hữu vòng la bàn nội khu xoay độc đáo, kính Sapphire phủ chống lóa kèm lúp lịch ngày và dây da bò nâu sang trọng.</p>',
+ GETDATE(), GETDATE(), 15, 'admin', 0, 'sp_seiko_alpinist_hd.jpg', 1, 1),
+
+(8, N'Đồng hồ Nam Grand Seiko Heritage Snowflake SBGA211', N'Bộ máy Spring Drive kim trôi tuyệt đối, mặt số tuyết rơi trứ danh, vỏ High-Intensity Titanium siêu nhẹ.',
+ N'<p>Kiệt tác đỉnh cao từ Nhật Bản: Grand Seiko SBGA211 Snowflake kết hợp độ hoàn thiện đánh bóng Zaratsu soi gương cùng kim giây thép nung xanh lướt êm mượt không tì vết.</p>',
+ GETDATE(), GETDATE(), 16, 'admin', 0, 'sp_grandseiko_snowflake_hd.jpg', 1, 1),
+
+(10, N'Đồng hồ Nữ Rolex Lady-Datejust 28mm M279171', N'Demi vàng hồng Everose 18K và thép Oystersteel, mặt sôcôla đính 10 viên kim cương tự nhiên.',
+ N'<p>Rolex Lady-Datejust 28mm M279171 tôn vinh nét quý phái với vành khía vàng hồng Everose, dây Jubilee 5 mắt uyển chuyển và bộ máy Calibre 2236 chuẩn Superlative Chronometer.</p>',
+ GETDATE(), GETDATE(), 17, 'admin', 0, 'sp_rolex_ladydatejust_hd.jpg', 2, 1),
+
+(10, N'Đồng hồ Rolex GMT-Master II 126715CHNR Root Beer Vàng Hồng 18K', N'Chế tác từ vàng hồng Everose nguyên khối 18K, vành gốm Cerachrom hai màu đen-nâu biểu tượng.',
+ N'<p>Phiên bản Root Beer vàng hồng nguyên khối 18K sở hữu bộ máy Calibre 3285 hỗ trợ hiển thị hai múi giờ độc lập, trữ cót 70 giờ cùng độ sang trọng bậc nhất của dòng GMT-Master II.</p>',
+ GETDATE(), GETDATE(), 18, 'admin', 0, 'sp_rolex_gmt_rootbeer_hd.jpg', 1, 1),
+
+(10, N'Đồng hồ Rolex Day-Date 40mm 228238 Vàng Khối 18K', N'Đồng hồ Tổng thống bằng vàng vàng 18K nguyên khối, mặt số xanh lục bảo cọc La Mã, dây President.',
+ N'<p>Rolex Day-Date 40mm 228238 là biểu tượng quyền lực đỉnh cao với ô hiển thị trọn vẹn thứ trong tuần tại góc 12 giờ, dây President bán nguyệt 3 mắt và bộ máy Calibre 3255.</p>',
+ GETDATE(), GETDATE(), 19, 'admin', 0, 'sp_rolex_daydate_gold_hd.jpg', 0, 1),
+
+(10, N'Đồng hồ Rolex Cosmograph Daytona Rainbow 116595RBOW Vàng Hồng 18K', N'Siêu phẩm sưu tầm gần 3 tỷ VNĐ: vàng hồng 18K, vành đính 36 viên Sapphire cầu vồng, vấu nạm 56 viên kim cương.',
+ N'<p>Tuyệt tác Haute Horlogerie hiếm bậc nhất hành tinh: Rolex Daytona Rainbow 116595RBOW trang bị vành bezel nạm 36 viên sapphire chuyển sắc cầu vồng cắt Baguette, cọc số sapphire cùng mặt số phụ tinh thể vàng hồng 18K lộng lẫy và bộ máy Chronograph Calibre 4130 huyền thoại.</p>',
+ GETDATE(), GETDATE(), 20, 'admin', 0, 'sp_rolex_daytona_rainbow_hd.jpg', 0, 1);
 GO
 
--- 5.4. Dữ liệu bảng ProductPrices (Ánh xạ 1-1 với các sản phẩm ID_P từ 1 đến 9)
+-- 5.4. Dữ liệu bảng ProductPrices (Ánh xạ 1-1 với các sản phẩm ID_P từ 1 đến 9 và 11 đến 20)
 INSERT INTO dbo.ProductPrices (ID_P, Price, OriginalPrice, StockQuantity, DiscountPercent) VALUES
 (1, 3450000, 3900000, 25, 12),
 (2, 2890000, 3200000, 40, 10),
@@ -245,7 +356,17 @@ INSERT INTO dbo.ProductPrices (ID_P, Price, OriginalPrice, StockQuantity, Discou
 (6, 6200000, 6800000, 12, 9),
 (7, 4750000, 5300000, 20, 10),
 (8, 345000000, 360000000, 2, 4),
-(9, 285000000, 299000000, 3, 5);
+(9, 285000000, 299000000, 3, 5),
+(11, 1150000, 1350000, 35, 15),
+(12, 1890000, 2200000, 30, 14),
+(13, 9450000, 10800000, 14, 13),
+(14, 8200000, 9200000, 10, 11),
+(15, 18500000, 20500000, 7, 10),
+(16, 158000000, 168000000, 4, 6),
+(17, 415000000, 435000000, 3, 5),
+(18, 1180000000, 1250000000, 2, 6),
+(19, 1450000000, 1520000000, 2, 5),
+(20, 2980000000, 3150000000, 1, 5);
 GO
 
 PRINT N'==> ĐÃ KHỞI TẠO CSDL (PHIÊN BẢN 2) VÀ CHÈN DỮ LIỆU MẪU THÀNH CÔNG!';

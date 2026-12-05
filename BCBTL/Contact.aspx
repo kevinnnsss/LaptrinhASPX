@@ -20,52 +20,74 @@
             <p>Quý khách có thể ghé thăm trực tiếp hệ thống Boutique KevLouis tại TP. Cao Lãnh, Sa Đéc, Lai Vung và TP. Mỹ Tho để lên tay trải nghiệm và nhận tư vấn chuyên sâu từng cỗ máy thời gian.</p>
         </div>
 
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; margin-bottom: 44px;">
-            <!-- Left: Showroom List -->
-            <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:8px; padding:28px; box-shadow:var(--shadow-sm);">
-                <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:700; color:var(--obsidian); margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid var(--border-color);">
+        <div class="contact-layout">
+            <!-- Left: Showroom List with HD Photos -->
+            <div class="contact-panel">
+                <h3 class="contact-panel-title">
                     Hệ Thống Boutique Chính Thức
                 </h3>
 
-                <div style="margin-bottom:20px; padding-bottom:15px; border-bottom:1px solid #eeeeee;">
-                    <h4 style="font-size:15px; font-weight:700; color:var(--dark-color); margin-bottom:6px;">
-                        1. Showroom TP. Cao Lãnh (Đồng Tháp)
-                    </h4>
-                    <p style="font-size:13px; color:#555555; margin-bottom:4px;">📍 <b>Địa chỉ:</b> 78 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Đồng Tháp</p>
-                    <p style="font-size:13px; color:#555555; margin-bottom:4px;">📞 <b>Điện thoại:</b> (0277) 385 2117 - Hotline: 1900 2117</p>
-                    <p style="font-size:13px; color:#555555;">🕒 <b>Giờ mở cửa:</b> 08:00 - 21:30 (Tất cả các ngày trong tuần)</p>
-                </div>
+                <div class="showroom-grid">
+                    <div class="showroom-card">
+                        <div class="showroom-img-wrap">
+                            <img src="<%= ResolveUrl("~/Assets/images/showrooms/showroom_caolanh.jpg") %>"
+                                 alt="Showroom KevLouis TP. Cao Lãnh" class="showroom-img" />
+                            <span class="showroom-badge">Flagship &bull; Cao Lãnh</span>
+                        </div>
+                        <div class="showroom-body">
+                            <h4 class="showroom-title">1. Showroom TP. Cao Lãnh (Đồng Tháp)</h4>
+                            <p class="showroom-meta">📍 <b>Địa chỉ:</b> 78 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Đồng Tháp</p>
+                            <p class="showroom-meta">📞 <b>Điện thoại:</b> (0277) 385 2117 - Hotline: 1900 2117</p>
+                            <p class="showroom-meta">🕒 <b>Giờ mở cửa:</b> 08:00 - 21:30 (Tất cả các ngày trong tuần)</p>
+                        </div>
+                    </div>
 
-                <div style="margin-bottom:20px; padding-bottom:15px; border-bottom:1px solid #eeeeee;">
-                    <h4 style="font-size:15px; font-weight:700; color:var(--dark-color); margin-bottom:6px;">
-                        2. Showroom TP. Sa Đéc (Đồng Tháp)
-                    </h4>
-                    <p style="font-size:13px; color:#555555; margin-bottom:4px;">📍 <b>Địa chỉ:</b> 125 Hùng Vương, Phường 2, TP. Sa Đéc, Đồng Tháp</p>
-                    <p style="font-size:13px; color:#555555; margin-bottom:4px;">📞 <b>Điện thoại:</b> (0277) 376 2117</p>
-                    <p style="font-size:13px; color:#555555;">🕒 <b>Giờ mở cửa:</b> 08:00 - 21:30</p>
-                </div>
+                    <div class="showroom-card">
+                        <div class="showroom-img-wrap">
+                            <img src="<%= ResolveUrl("~/Assets/images/showrooms/showroom_sadec.jpg") %>"
+                                 alt="Showroom KevLouis TP. Sa Đéc" class="showroom-img" />
+                            <span class="showroom-badge">Boutique &bull; Sa Đéc</span>
+                        </div>
+                        <div class="showroom-body">
+                            <h4 class="showroom-title">2. Showroom TP. Sa Đéc (Đồng Tháp)</h4>
+                            <p class="showroom-meta">📍 <b>Địa chỉ:</b> 125 Hùng Vương, Phường 2, TP. Sa Đéc, Đồng Tháp</p>
+                            <p class="showroom-meta">📞 <b>Điện thoại:</b> (0277) 376 2117</p>
+                            <p class="showroom-meta">🕒 <b>Giờ mở cửa:</b> 08:00 - 21:30</p>
+                        </div>
+                    </div>
 
-                <div style="margin-bottom:20px; padding-bottom:15px; border-bottom:1px solid #eeeeee;">
-                    <h4 style="font-size:15px; font-weight:700; color:var(--dark-color); margin-bottom:6px;">
-                        3. Showroom Lai Vung (Đồng Tháp)
-                    </h4>
-                    <p style="font-size:13px; color:#555555; margin-bottom:4px;">📍 <b>Địa chỉ:</b> 45 Quốc Lộ 54, TT. Lai Vung, Huyện Lai Vung, Đồng Tháp</p>
-                    <p style="font-size:13px; color:#555555; margin-bottom:4px;">📞 <b>Điện thoại:</b> (0277) 368 2117</p>
-                    <p style="font-size:13px; color:#555555;">🕒 <b>Giờ mở cửa:</b> 08:00 - 21:00</p>
-                </div>
+                    <div class="showroom-card">
+                        <div class="showroom-img-wrap">
+                            <img src="<%= ResolveUrl("~/Assets/images/showrooms/showroom_laivung.jpg") %>"
+                                 alt="Showroom KevLouis Lai Vung" class="showroom-img" />
+                            <span class="showroom-badge">Boutique &bull; Lai Vung</span>
+                        </div>
+                        <div class="showroom-body">
+                            <h4 class="showroom-title">3. Showroom Lai Vung (Đồng Tháp)</h4>
+                            <p class="showroom-meta">📍 <b>Địa chỉ:</b> 45 Quốc Lộ 54, TT. Lai Vung, Huyện Lai Vung, Đồng Tháp</p>
+                            <p class="showroom-meta">📞 <b>Điện thoại:</b> (0277) 368 2117</p>
+                            <p class="showroom-meta">🕒 <b>Giờ mở cửa:</b> 08:00 - 21:00</p>
+                        </div>
+                    </div>
 
-                <div>
-                    <h4 style="font-size:15px; font-weight:700; color:var(--dark-color); margin-bottom:6px;">
-                        4. Showroom TP. Mỹ Tho (Tiền Giang)
-                    </h4>
-                    <p style="font-size:13px; color:#555555; margin-bottom:4px;">📍 <b>Địa chỉ:</b> 186 Ấp Bắc, Phường 5, TP. Mỹ Tho, Tiền Giang</p>
-                    <p style="font-size:13px; color:#555555; margin-bottom:4px;">📞 <b>Điện thoại:</b> (0273) 388 2117</p>
-                    <p style="font-size:13px; color:#555555;">🕒 <b>Giờ mở cửa:</b> 08:00 - 21:30</p>
+                    <div class="showroom-card">
+                        <div class="showroom-img-wrap">
+                            <img src="<%= ResolveUrl("~/Assets/images/showrooms/showroom_mytho.jpg") %>"
+                                 alt="Showroom KevLouis TP. Mỹ Tho" class="showroom-img" />
+                            <span class="showroom-badge">Boutique &bull; Mỹ Tho</span>
+                        </div>
+                        <div class="showroom-body">
+                            <h4 class="showroom-title">4. Showroom TP. Mỹ Tho (Tiền Giang)</h4>
+                            <p class="showroom-meta">📍 <b>Địa chỉ:</b> 186 Ấp Bắc, Phường 5, TP. Mỹ Tho, Tiền Giang</p>
+                            <p class="showroom-meta">📞 <b>Điện thoại:</b> (0273) 388 2117</p>
+                            <p class="showroom-meta">🕒 <b>Giờ mở cửa:</b> 08:00 - 21:30</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Right: Contact Form -->
-            <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:8px; padding:28px; box-shadow:var(--shadow-sm);">
+            <div class="contact-panel">
                 <asp:UpdatePanel ID="upContact" runat="server">
                     <ContentTemplate>
                         <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:700; color:var(--obsidian); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--border-color);">

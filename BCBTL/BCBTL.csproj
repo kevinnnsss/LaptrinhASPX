@@ -150,6 +150,20 @@
     <Content Include="Assets\images\products\sp_seiko_5sports_hd.jpg" />
     <Content Include="Assets\images\products\sp_seiko_presage.jpg" />
     <Content Include="Assets\images\products\sp_seiko_presage_hd.jpg" />
+    <Content Include="Assets\images\products\sp_casio_ltpv007_hd.jpg" />
+    <Content Include="Assets\images\products\sp_casio_mtp1374_hd.jpg" />
+    <Content Include="Assets\images\products\sp_citizen_tsuyosa_hd.jpg" />
+    <Content Include="Assets\images\products\sp_seiko_lukia_hd.jpg" />
+    <Content Include="Assets\images\products\sp_seiko_alpinist_hd.jpg" />
+    <Content Include="Assets\images\products\sp_grandseiko_snowflake_hd.jpg" />
+    <Content Include="Assets\images\products\sp_rolex_ladydatejust_hd.jpg" />
+    <Content Include="Assets\images\products\sp_rolex_gmt_rootbeer_hd.jpg" />
+    <Content Include="Assets\images\products\sp_rolex_daydate_gold_hd.jpg" />
+    <Content Include="Assets\images\products\sp_rolex_daytona_rainbow_hd.jpg" />
+    <Content Include="Assets\images\showrooms\showroom_caolanh.jpg" />
+    <Content Include="Assets\images\showrooms\showroom_sadec.jpg" />
+    <Content Include="Assets\images\showrooms\showroom_laivung.jpg" />
+    <Content Include="Assets\images\showrooms\showroom_mytho.jpg" />
   </ItemGroup>
   <ItemGroup>
     <!-- <Compile Include="cuahangdonghokevins.designer.cs">

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="Assets/css/style.css?v=20261204_horology3d" />
+    <link rel="stylesheet" href="Assets/css/style.css?v=20261204_palette" />
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -186,6 +186,6 @@
         <button type="button" id="btnBackToTop" class="btn-back-to-top" title="Lên đầu trang">▲</button>
     </form>
 
-    <script src="Assets/js/main.js?v=20261204_horology3d"></script>
+    <script src="Assets/js/main.js?v=20261204_palette"></script>
 </body>
 </html>
