@@ -57,7 +57,7 @@
             </div>
         </div>
 
-        <div class="form-grid-2">
+        <div class="form-grid-3">
             <div class="form-group">
                 <label>Ảnh đại diện sản phẩm:</label>
                 <asp:FileUpload ID="fuProductImage" runat="server" CssClass="form-control" />
@@ -65,6 +65,11 @@
                     <asp:Image ID="imgCurrentPreview" runat="server" />
                     <span style="font-size: 12px; color: #718096;">(Để trống nếu giữ nguyên ảnh cũ)</span>
                 </asp:Panel>
+            </div>
+
+            <div class="form-group">
+                <label>Đường kính mặt đồng hồ (mm):</label>
+                <asp:TextBox ID="txtCaseDiameter" runat="server" CssClass="form-control" placeholder="VD: 40 hoặc 42.5"></asp:TextBox>
             </div>
 
             <div class="form-group">
@@ -121,6 +126,7 @@
                         <%# Convert.ToInt32(Eval("Gender")) == 1 ? "Nam" : (Convert.ToInt32(Eval("Gender")) == 2 ? "Nữ" : "Unisex") %>
                     </ItemTemplate>
                 </asp:TemplateField>
+                <asp:BoundField DataField="DiameterText" HeaderText="Đường Kính Mặt" ItemStyle-Width="120px" />
                 <asp:TemplateField HeaderText="Giá Bán">
                     <ItemTemplate>
                         <strong style="color: #9e0b0f;"><%# string.Format("{0:N0} đ", Eval("Price")) %></strong>

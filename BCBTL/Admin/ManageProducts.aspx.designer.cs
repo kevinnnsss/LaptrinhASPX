@@ -15,6 +15,7 @@ namespace BCBTL.Admin
         protected global::System.Web.UI.WebControls.FileUpload fuProductImage;
         protected global::System.Web.UI.WebControls.Panel pnlCurrentImg;
         protected global::System.Web.UI.WebControls.Image imgCurrentPreview;
+        protected global::System.Web.UI.WebControls.TextBox txtCaseDiameter;
         protected global::System.Web.UI.WebControls.TextBox txtDiscountPercent;
         protected global::System.Web.UI.WebControls.TextBox txtSummary;
         protected global::System.Web.UI.WebControls.TextBox txtContents;

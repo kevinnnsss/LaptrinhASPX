@@ -66,6 +66,11 @@
         return document.getElementById(id);
     }
 
+    function formatMm(val) {
+        var r = Math.round(val * 10) / 10;
+        return (r % 1 === 0) ? r.toFixed(0) : r.toFixed(1);
+    }
+
     function getConfig() {
         var cfg = window.KEVLOUIS_TRYON_CONFIG || {};
         var mainImg = byId('imgMainProduct');
@@ -188,7 +193,7 @@
             byId('tryonWristReadout').textContent = state.wristCm.toFixed(1) + ' cm (~' + Math.round(m.wristWidthMm) + ' mm)';
         }
         if (byId('tryonWatchReadout')) {
-            byId('tryonWatchReadout').textContent = state.watchMm + ' mm (càng ~' + Math.round(m.lugToLugMm) + ' mm)';
+            byId('tryonWatchReadout').textContent = formatMm(state.watchMm) + ' mm (càng ~' + Math.round(m.lugToLugMm) + ' mm)';
         }
         if (byId('tryonZoomReadout')) {
             byId('tryonZoomReadout').textContent = state.zoomPct + '%';
@@ -212,8 +217,8 @@
 
         bar.style.width = Math.min(100, Math.max(14, m.pct)) + '%';
 
-        var idealMin = Math.max(28, Math.round((m.wristWidthMm * 0.72) / 1.18));
-        var idealMax = Math.min(46, Math.round((m.wristWidthMm * 0.85) / 1.18));
+        var idealMin = Math.max(22, Math.round((m.wristWidthMm * 0.72) / 1.18));
+        var idealMax = Math.min(50, Math.round((m.wristWidthMm * 0.85) / 1.18));
         suggest.textContent = 'Gợi ý cho cổ tay ' + state.wristCm.toFixed(1) + ' cm: đẹp nhất từ ' + idealMin + ' mm – ' + idealMax + ' mm.';
 
         if (m.ratio > 0.95) {
@@ -300,7 +305,7 @@
         }
         if (watchSlider) {
             watchSlider.addEventListener('input', function (e) {
-                state.watchMm = parseInt(e.target.value, 10);
+                state.watchMm = parseFloat(e.target.value);
                 renderScene();
             });
         }
@@ -364,7 +369,7 @@
 
         // Thiết lập thông số mặc định của sản phẩm lần đầu mở
         if (cfg.defaultSizeMm && !modal.dataset.userEdited) {
-            state.watchMm = Math.max(28, Math.min(46, parseInt(cfg.defaultSizeMm, 10) || 40));
+            state.watchMm = Math.max(22, Math.min(50, parseFloat(cfg.defaultSizeMm) || 40));
             if (byId('tryonWatchSlider')) byId('tryonWatchSlider').value = state.watchMm;
         }
         if (cfg.defaultStrap && !modal.dataset.userEdited) {
@@ -558,7 +563,7 @@
         ctx.font = 'bold 14px Arial, sans-serif';
         ctx.fillText(
             'Co tay: ' + state.wristCm.toFixed(1) + ' cm (~' + Math.round(m.wristWidthMm) + ' mm)   |   ' +
-            'Mat: ' + state.watchMm + ' mm (Lug-to-Lug ~' + Math.round(m.lugToLugMm) + ' mm)   |   ' +
+            'Mat: ' + formatMm(state.watchMm) + ' mm (Lug-to-Lug ~' + Math.round(m.lugToLugMm) + ' mm)   |   ' +
             'Do phu: ' + m.pct + '% — ' + fitLabel,
             34,
             canvas.height - 34

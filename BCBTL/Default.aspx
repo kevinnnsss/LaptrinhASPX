@@ -395,6 +395,10 @@
                                     </a>
                                 </h3>
 
+                                <div class="product-spec-meta">
+                                    <span class="spec-chip-diameter" title="Đường kính mặt đồng hồ">&#8960; Đường kính mặt: <b><%# Eval("DiameterText") %></b></span>
+                                </div>
+
                                 <div class="product-price-box">
                                     <span class="price-current"><%# string.Format("{0:N0} đ", Eval("Price")) %></span>
                                     <%# Convert.ToDecimal(Eval("OriginalPrice")) > Convert.ToDecimal(Eval("Price")) ? "<span class='price-original'>" + string.Format("{0:N0} đ", Eval("OriginalPrice")) + "</span>" : "" %>
@@ -448,6 +452,10 @@
                                     </a>
                                 </h3>
 
+                                <div class="product-spec-meta">
+                                    <span class="spec-chip-diameter" title="Đường kính mặt đồng hồ">&#8960; Đường kính mặt: <b><%# Eval("DiameterText") %></b></span>
+                                </div>
+
                                 <div class="product-price-box">
                                     <span class="price-current"><%# string.Format("{0:N0} đ", Eval("Price")) %></span>
                                     <%# Convert.ToDecimal(Eval("OriginalPrice")) > Convert.ToDecimal(Eval("Price")) ? "<span class='price-original'>" + string.Format("{0:N0} đ", Eval("OriginalPrice")) + "</span>" : "" %>
@@ -500,6 +508,10 @@
                                         <%# Eval("Title") %>
                                     </a>
                                 </h3>
+
+                                <div class="product-spec-meta">
+                                    <span class="spec-chip-diameter" title="Đường kính mặt đồng hồ">&#8960; Đường kính mặt: <b><%# Eval("DiameterText") %></b></span>
+                                </div>
 
                                 <div class="product-price-box">
                                     <span class="price-current"><%# string.Format("{0:N0} đ", Eval("Price")) %></span>

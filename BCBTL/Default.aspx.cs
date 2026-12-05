@@ -30,6 +30,8 @@ namespace BCBTL
                                  {
                                      p.ID_P,
                                      p.Title,
+                                     p.Sumary,
+                                     p.Contents,
                                      p.Image,
                                      p.Gender,
                                      p.OrderKey,
@@ -41,7 +43,25 @@ namespace BCBTL
                                      pr.DiscountPercent
                                  };
 
-                var watchList = watchQuery.ToList();
+                var watchList = watchQuery
+                    .ToList()
+                    .Select(w => new
+                    {
+                        w.ID_P,
+                        w.Title,
+                        w.Image,
+                        w.Gender,
+                        w.OrderKey,
+                        w.CreaDate,
+                        w.BrandName,
+                        w.Price,
+                        w.OriginalPrice,
+                        w.StockQuantity,
+                        w.DiscountPercent,
+                        DiameterText = WatchSpecHelper.FormatDiameter(
+                            WatchSpecHelper.ExtractDiameterMm(w.Title, w.Sumary, w.Contents, w.Gender))
+                    })
+                    .ToList();
 
                 // 1. Men watches (Gender == 1)
                 rptMenWatches.DataSource = watchList.Where(w => w.Gender == 1).Take(4).ToList();

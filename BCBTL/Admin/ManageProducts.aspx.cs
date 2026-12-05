@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Web.UI;
@@ -49,6 +50,8 @@ namespace BCBTL.Admin
                             {
                                 p.ID_P,
                                 p.Title,
+                                p.Sumary,
+                                p.Contents,
                                 p.Image,
                                 p.Gender,
                                 CategoryId = m.ID_MN,
@@ -71,7 +74,24 @@ namespace BCBTL.Admin
                     query = query.Where(p => p.CategoryId == brandId);
                 }
 
-                var list = query.OrderByDescending(p => p.ID_P).ToList();
+                var list = query
+                    .OrderByDescending(p => p.ID_P)
+                    .ToList()
+                    .Select(p => new
+                    {
+                        p.ID_P,
+                        p.Title,
+                        p.Image,
+                        p.Gender,
+                        p.CategoryId,
+                        p.CategoryName,
+                        p.Price,
+                        p.StockQuantity,
+                        p.CreaDate,
+                        DiameterText = WatchSpecHelper.FormatDiameter(
+                            WatchSpecHelper.ExtractDiameterMm(p.Title, p.Sumary, p.Contents, p.Gender))
+                    })
+                    .ToList();
                 litProductCount.Text = list.Count.ToString("N0");
 
                 gvProducts.DataSource = list;
@@ -104,6 +124,18 @@ namespace BCBTL.Admin
             int idmn = int.Parse(ddlCategory.SelectedValue);
             int gender = int.Parse(ddlGender.SelectedValue);
 
+            string summaryVal = txtSummary.Text.Trim();
+            string rawDiameter = txtCaseDiameter.Text.Trim();
+            if (!string.IsNullOrEmpty(rawDiameter))
+            {
+                if (!WatchSpecHelper.TryParseDiameterInput(rawDiameter, out double diameterMm))
+                {
+                    ShowMsg("Đường kính mặt đồng hồ hợp lệ phải từ 18 đến 55 mm (VD: 40 hoặc 42.5)!", true);
+                    return;
+                }
+                summaryVal = WatchSpecHelper.UpsertDiameterInSummary(summaryVal, diameterMm);
+            }
+
             using (var db = DbContextHelper.GetContext())
             {
                 if (string.IsNullOrEmpty(hfEditProductId.Value))
@@ -126,7 +158,7 @@ namespace BCBTL.Admin
                     {
                         ID_MN = idmn,
                         Title = title,
-                        Sumary = txtSummary.Text.Trim(),
+                        Sumary = summaryVal,
                         Contents = txtContents.Text,
                         Image = imageName,
                         CreaDate = DateTime.Now,
@@ -164,7 +196,7 @@ namespace BCBTL.Admin
                         watch.Title = title;
                         watch.ID_MN = idmn;
                         watch.Gender = gender;
-                        watch.Sumary = txtSummary.Text.Trim();
+                        watch.Sumary = summaryVal;
                         watch.Contents = txtContents.Text;
                         watch.ModiDate = DateTime.Now;
 
@@ -232,6 +264,9 @@ namespace BCBTL.Admin
                         txtTitle.Text = product.p.Title;
                         txtSummary.Text = product.p.Sumary;
                         txtContents.Text = product.p.Contents;
+                        txtCaseDiameter.Text = WatchSpecHelper
+                            .ExtractDiameterMm(product.p.Title, product.p.Sumary, product.p.Contents, product.p.Gender)
+                            .ToString("0.#", CultureInfo.InvariantCulture);
 
                         if (ddlCategory.Items.FindByValue(product.p.ID_MN.ToString()) != null)
                         {
@@ -291,6 +326,7 @@ namespace BCBTL.Admin
             txtTitle.Text = "";
             txtPrice.Text = "0";
             txtOriginalPrice.Text = "0";
+            txtCaseDiameter.Text = "";
             txtDiscountPercent.Text = "0";
             txtStockQuantity.Text = "20";
             txtSummary.Text = "";

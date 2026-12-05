@@ -14,6 +14,7 @@ namespace BCBTL
         public int? CurrentBrandId { get; private set; }
         public string CurrentSearch { get; private set; }
         public string CurrentPriceRange { get; private set; }
+        public string CurrentSizeRange { get; private set; }
         public string CurrentSort { get; private set; }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -50,6 +51,7 @@ namespace BCBTL
 
             CurrentSearch = Request.QueryString["q"]?.Trim();
             CurrentPriceRange = Request.QueryString["price"]?.Trim().ToLower();
+            CurrentSizeRange = Request.QueryString["size"]?.Trim().ToLower();
             CurrentSort = Request.QueryString["sort"]?.Trim().ToLower();
             if (string.IsNullOrEmpty(CurrentSort))
             {
@@ -114,6 +116,8 @@ namespace BCBTL
                             {
                                 p.ID_P,
                                 p.Title,
+                                p.Sumary,
+                                p.Contents,
                                 p.Image,
                                 p.Gender,
                                 p.ID_MN,
@@ -182,21 +186,62 @@ namespace BCBTL
                         break;
                 }
 
-                var list = query.ToList();
-                litResultCount.Text = list.Count.ToString();
+                var list = query
+                    .ToList()
+                    .Select(w =>
+                    {
+                        double mm = WatchSpecHelper.ExtractDiameterMm(w.Title, w.Sumary, w.Contents, w.Gender);
+                        return new
+                        {
+                            w.ID_P,
+                            w.Title,
+                            w.Image,
+                            w.Gender,
+                            w.ID_MN,
+                            w.OrderKey,
+                            w.CreaDate,
+                            w.BrandName,
+                            w.Price,
+                            w.OriginalPrice,
+                            w.StockQuantity,
+                            w.DiscountPercent,
+                            DiameterMm = mm,
+                            DiameterText = WatchSpecHelper.FormatDiameter(mm)
+                        };
+                    });
+
+                // 6. Filter by Watch Face Diameter (mm)
+                if (!string.IsNullOrEmpty(CurrentSizeRange))
+                {
+                    switch (CurrentSizeRange)
+                    {
+                        case "under36":
+                            list = list.Where(w => w.DiameterMm < 36.0);
+                            break;
+                        case "36to40":
+                            list = list.Where(w => w.DiameterMm >= 36.0 && w.DiameterMm <= 40.0);
+                            break;
+                        case "over40":
+                            list = list.Where(w => w.DiameterMm > 40.0);
+                            break;
+                    }
+                }
+
+                var finalList = list.ToList();
+                litResultCount.Text = finalList.Count.ToString();
 
                 // Setup Category Header Banner & Breadcrumb
-                SetupCategoryHeader(db, list.Count);
+                SetupCategoryHeader(db, finalList.Count);
 
                 // Show Clear Filter button if filters are active
-                bool hasFilters = CurrentGender.HasValue || CurrentBrandId.HasValue || !string.IsNullOrEmpty(CurrentPriceRange) || !string.IsNullOrEmpty(CurrentSearch);
+                bool hasFilters = CurrentGender.HasValue || CurrentBrandId.HasValue || !string.IsNullOrEmpty(CurrentPriceRange) || !string.IsNullOrEmpty(CurrentSizeRange) || !string.IsNullOrEmpty(CurrentSearch);
                 lnkClearFilters.Visible = hasFilters;
 
-                if (list.Count > 0)
+                if (finalList.Count > 0)
                 {
                     pnlProductGrid.Visible = true;
                     pnlEmpty.Visible = false;
-                    rptProducts.DataSource = list;
+                    rptProducts.DataSource = finalList;
                     rptProducts.DataBind();
                 }
                 else

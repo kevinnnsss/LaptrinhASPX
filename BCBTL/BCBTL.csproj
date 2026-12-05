@@ -94,6 +94,10 @@
     <Content Include="Admin\ManageAccounts.aspx" />
     <Content Include="Assets\js\main.js" />
     <Content Include="Assets\js\wrist-tryon-3d.js" />
+    <Content Include="Assets\js\watch-3d-catalog.js" />
+    <Content Include="Assets\js\watch-3d-viewer.js" />
+    <Content Include="Assets\js\vendor\three.min.js" />
+    <Content Include="Assets\js\vendor\OrbitControls.js" />
     <Content Include="Assets\images\gallery\1\thumb_1.jpg" />
     <Content Include="Assets\images\gallery\1\thumb_2.jpg" />
     <Content Include="Assets\images\gallery\1\thumb_3.jpg" />
@@ -161,6 +165,25 @@
     <Content Include="Assets\images\products\sp_rolex_gmt_rootbeer_hd.jpg" />
     <Content Include="Assets\images\products\sp_rolex_daydate_gold_hd.jpg" />
     <Content Include="Assets\images\products\sp_rolex_daytona_rainbow_hd.jpg" />
+    <Content Include="Assets\images\products\clean\dial_1.jpg" />
+    <Content Include="Assets\images\products\clean\dial_2.jpg" />
+    <Content Include="Assets\images\products\clean\dial_3.jpg" />
+    <Content Include="Assets\images\products\clean\dial_4.jpg" />
+    <Content Include="Assets\images\products\clean\dial_5.jpg" />
+    <Content Include="Assets\images\products\clean\dial_6.jpg" />
+    <Content Include="Assets\images\products\clean\dial_7.jpg" />
+    <Content Include="Assets\images\products\clean\dial_8.jpg" />
+    <Content Include="Assets\images\products\clean\dial_9.jpg" />
+    <Content Include="Assets\images\products\clean\dial_11.jpg" />
+    <Content Include="Assets\images\products\clean\dial_12.jpg" />
+    <Content Include="Assets\images\products\clean\dial_13.jpg" />
+    <Content Include="Assets\images\products\clean\dial_14.jpg" />
+    <Content Include="Assets\images\products\clean\dial_15.jpg" />
+    <Content Include="Assets\images\products\clean\dial_16.jpg" />
+    <Content Include="Assets\images\products\clean\dial_17.jpg" />
+    <Content Include="Assets\images\products\clean\dial_18.jpg" />
+    <Content Include="Assets\images\products\clean\dial_19.jpg" />
+    <Content Include="Assets\images\products\clean\dial_20.jpg" />
     <Content Include="Assets\images\showrooms\showroom_caolanh.jpg" />
     <Content Include="Assets\images\showrooms\showroom_sadec.jpg" />
     <Content Include="Assets\images\showrooms\showroom_laivung.jpg" />
@@ -181,6 +204,7 @@
     <Compile Include="App_Code\DbContextHelper.cs" />
     <Compile Include="App_Code\SecurityHelper.cs" />
     <Compile Include="App_Code\CartItem.cs" />
+    <Compile Include="Helpers\WatchSpecHelper.cs" />
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

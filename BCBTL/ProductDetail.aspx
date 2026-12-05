@@ -55,16 +55,52 @@
         <!-- 2. PRODUCT DETAIL MAIN CARD -->
         <asp:Panel ID="pnlProductDetail" runat="server" CssClass="product-detail-wrap">
             <div class="detail-main-grid">
-                <!-- CỘT TRÁI: HÌNH ẢNH & CAM KẾT -->
+                <!-- CỘT TRÁI: TRÌNH XEM 3D & HÌNH ẢNH THỰC TẾ -->
                 <div class="detail-gallery">
+                    <div class="detail-view-switcher" role="tablist" aria-label="Chế độ xem sản phẩm">
+                        <button type="button" id="btnMode3D" class="view-switch-btn active" onclick="Watch3DViewer.setMode('3d')">
+                            <span class="view-switch-dot"></span>
+                            <span>Mô Hình 3D (360&deg;)</span>
+                        </button>
+                        <button type="button" id="btnModePhoto" class="view-switch-btn" onclick="Watch3DViewer.setMode('photo')">
+                            <span>&#128444; Ảnh Thực Tế</span>
+                        </button>
+                    </div>
+
                     <div class="detail-main-img-wrap">
                         <asp:Literal ID="litBadgeDiscount" runat="server"></asp:Literal>
                         <span class="badge-auth-tag">Chính Hãng 100%</span>
-                        <asp:Image ID="imgMainProduct" runat="server" CssClass="detail-main-img" ClientIDMode="Static" />
+
+                        <!-- Sân khấu 3D WebGL 360 độ chuẩn theo từng mẫu đồng hồ -->
+                        <div id="watch3dStageBox" class="watch3d-product-stage">
+                            <canvas id="watch3dProductCanvas"></canvas>
+                            <div id="watch3dLoadingBadge" class="w3d-loading-badge">Đang dựng mô hình 3D...</div>
+                            <div class="w3d-drag-badge">Kéo xoay 360&deg; &bull; Cuộn zoom</div>
+                            <div id="w3dLiveClock" class="w3d-live-clock">&#9201; --:--:--</div>
+                            <div class="w3d-face-switch" role="group" aria-label="Chế độ mặt đồng hồ 3D">
+                                <button type="button" class="w3d-face-btn active" data-facemode="realtime" onclick="Watch3DViewer.setFaceMode('realtime', this)">Giờ Thực</button>
+                                <button type="button" class="w3d-face-btn" data-facemode="photo" onclick="Watch3DViewer.setFaceMode('photo', this)">10:10 Gốc</button>
+                            </div>
+                            <div class="w3d-toolbar">
+                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('front', this)">Chính diện</button>
+                                <button type="button" class="w3d-cam-btn active" onclick="Watch3DViewer.snap('hero', this)">Nghiêng 3D</button>
+                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('side', this)">Cạnh núm</button>
+                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('back', this)">Mặt đáy</button>
+                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('clasp', this)">Dây &amp; Khóa</button>
+                                <button type="button" class="w3d-tool-btn" title="Tự động xoay" onclick="Watch3DViewer.toggleRotate(this)">&#10227;</button>
+                                <button type="button" class="w3d-tool-btn" title="Toàn màn hình" onclick="Watch3DViewer.toggleFullscreen()">&#9974;</button>
+                            </div>
+                        </div>
+
+                        <asp:Image ID="imgMainProduct" runat="server" CssClass="detail-main-img" ClientIDMode="Static" style="display:none;" />
                     </div>
 
-                    <!-- GALLERY THUMBNAILS (BỘ SƯU TẬP ẢNH CÁC GÓC CHỤP) -->
+                    <!-- GALLERY THUMBNAILS (3D 360° + BỘ SƯU TẬP ẢNH CÁC GÓC CHỤP) -->
                     <div class="detail-gallery-thumbs" id="detailGalleryThumbs">
+                        <div id="thumb3dItem" class="thumb-item thumb-3d-badge active" title="Xem mô hình 3D 360 độ" onclick="Watch3DViewer.setMode('3d')">
+                            <span class="thumb-3d-cube">&#9672;</span>
+                            <span class="thumb-3d-text">3D 360&deg;</span>
+                        </div>
                         <% 
                             var galleryImgs = GetGalleryImages();
                             if (galleryImgs != null && galleryImgs.Count > 0)
@@ -72,9 +108,8 @@
                                 for (int i = 0; i < galleryImgs.Count; i++)
                                 {
                                     string imgUrl = ResolveUrl(galleryImgs[i]);
-                                    string activeClass = (i == 0) ? "thumb-item active" : "thumb-item";
                         %>
-                                    <div class="<%= activeClass %>" onclick="switchDetailImage(this, '<%= imgUrl %>')">
+                                    <div class="thumb-item" onclick="switchDetailImage(this, '<%= imgUrl %>')">
                                         <img src="<%= imgUrl %>" alt="Góc chụp <%= i + 1 %>" loading="lazy" />
                                     </div>
                         <% 
@@ -129,6 +164,8 @@
                         <span>Mã SP: <b><asp:Literal ID="litProductSku" runat="server"></asp:Literal></b></span>
                         <span>•</span>
                         <span>Giới tính: <b><asp:Literal ID="litProductGender" runat="server"></asp:Literal></b></span>
+                        <span>•</span>
+                        <span>Đường kính mặt: <b class="detail-diameter-highlight"><asp:Literal ID="litProductDiameter" runat="server"></asp:Literal></b></span>
                         <span>•</span>
                         <span>Tình trạng: <asp:Literal ID="litProductStock" runat="server"></asp:Literal></span>
                     </div>
@@ -260,6 +297,10 @@
                                 <td><asp:Literal ID="litSpecGender" runat="server"></asp:Literal></td>
                             </tr>
                             <tr>
+                                <td class="spec-name">Đường kính mặt đồng hồ:</td>
+                                <td><b><asp:Literal ID="litSpecDiameter" runat="server"></asp:Literal></b></td>
+                            </tr>
+                            <tr>
                                 <td class="spec-name">Loại máy:</td>
                                 <td>Máy Quartz / Automatic chính hãng</td>
                             </tr>
@@ -333,6 +374,10 @@
                                         <%# Eval("Title") %>
                                     </a>
                                 </h3>
+
+                                <div class="product-spec-meta">
+                                    <span class="spec-chip-diameter" title="Đường kính mặt đồng hồ">&#8960; Đường kính mặt: <b><%# Eval("DiameterText") %></b></span>
+                                </div>
 
                                 <div class="product-rating">
                                     ★★★★★ <span class="rating-count">(5.0)</span>
@@ -495,11 +540,11 @@
                             <label for="tryonWatchSlider">2. Đường kính mặt đồng hồ</label>
                             <span id="tryonWatchReadout" class="tryon-readout">41 mm (càng ~48 mm)</span>
                         </div>
-                        <input id="tryonWatchSlider" type="range" min="28" max="46" step="1" value="41" class="tryon-slider" />
+                        <input id="tryonWatchSlider" type="range" min="22" max="50" step="0.5" value="41" class="tryon-slider" />
                         <div class="tryon-range-hints">
-                            <span>28 mm (Nữ nhỏ)</span>
+                            <span>22 mm (Nhỏ)</span>
                             <span>38 mm</span>
-                            <span>46 mm (Lớn)</span>
+                            <span>50 mm (Lớn)</span>
                         </div>
                     </div>
 
@@ -563,11 +608,19 @@
         </div>
     </div>
 
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/wrist-tryon-3d.js?v=20261205") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/vendor/three.min.js") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/vendor/OrbitControls.js") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-catalog.js?v=20261206d") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-viewer.js?v=20261206d") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/wrist-tryon-3d.js?v=20261206") %>"></script>
 
     <script type="text/javascript">
-        // Đổi ảnh chính khi click thumbnail
+        // Đổi sang chế độ Ảnh thực tế và hiển thị ảnh khi click thumbnail
         function switchDetailImage(thumbEl, newSrc) {
+            if (window.Watch3DViewer) {
+                Watch3DViewer.setMode('photo');
+            }
+
             var mainImg = document.getElementById('imgMainProduct') || document.querySelector('.detail-main-img');
             if (!mainImg) return;
             

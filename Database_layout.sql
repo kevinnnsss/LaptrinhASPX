@@ -190,43 +190,43 @@ GO
 -- (2) Gender: 0 Unisex, 1 Nam, 2 Nữ      (3) ItemType: 1 Sản phẩm, 2 Tin tức
 INSERT INTO dbo.PageItems (ID_MN, Title, Sumary, Contents, CreaDate, ModiDate, OrderKey, UserAdd, Hide, Image, Gender, ItemType) VALUES
 -- Casio (ID_MN = 7)
-(7, N'Đồng hồ Nam Casio Edifice EFR-539D', N'Thiết kế Chronograph thể thao mạnh mẽ, kính khoáng chịu lực, chống nước 100m.', 
- N'<p>Đồng hồ Casio Edifice EFR-539D với mặt số nhiều lớp ấn tượng mang đến vẻ đẹp cá tính, phong trần cho phái mạnh. Vỏ và dây hoàn thiện từ thép không gỉ 316L sáng bóng theo thời gian.</p>', 
+(7, N'Đồng hồ Nam Casio Edifice EFR-539D', N'Thiết kế Chronograph thể thao mạnh mẽ, đường kính mặt 49.5 mm, kính khoáng chịu lực, chống nước 100m.', 
+ N'<p>Đồng hồ Casio Edifice EFR-539D với mặt số nhiều lớp ấn tượng mang đến vẻ đẹp cá tính, phong trần cho phái mạnh. Đường kính mặt đồng hồ <b>49.5 mm</b> bề thế, vỏ và dây hoàn thiện từ thép không gỉ 316L sáng bóng theo thời gian.</p>', 
  GETDATE(), GETDATE(), 1, 'admin', 0, 'sp_casio_edifice_hd.jpg', 1, 1),
 
-(7, N'Đồng hồ Casio G-Shock GA-2100-1A1', N'Dòng CasiOak vỏ Carbon siêu bền, kiểu dáng bát giác góc cạnh thời thượng.', 
- N'<p>Mẫu đồng hồ G-Shock GA-2100 có thiết kế vỏ mỏng nhẹ được gia cố bằng sợi Carbon bảo vệ bộ máy tối đa trước mọi va đập mạnh. Chống nước vượt trội ở độ sâu 200m.</p>', 
+(7, N'Đồng hồ Casio G-Shock GA-2100-1A1', N'Dòng CasiOak vỏ Carbon siêu bền, đường kính mặt 45.4 mm, kiểu dáng bát giác góc cạnh thời thượng.', 
+ N'<p>Mẫu đồng hồ G-Shock GA-2100 có thiết kế vỏ mỏng nhẹ (đường kính mặt đồng hồ <b>45.4 mm</b>, độ dày 11.8 mm) được gia cố bằng sợi Carbon bảo vệ bộ máy tối đa trước mọi va đập mạnh. Chống nước vượt trội ở độ sâu 200m.</p>', 
  GETDATE(), GETDATE(), 2, 'admin', 0, 'sp_casio_gshock_hd.jpg', 1, 1),
 
-(7, N'Đồng hồ Nữ Casio Baby-G BGA-280', N'Phong cách trẻ trung ngọt ngào, đa chức năng bấm giờ và đèn LED.', 
- N'<p>Sự kết hợp hoàn hảo giữa độ bền của G-Shock và nét duyên dáng, nữ tính dành riêng cho các bạn nữ năng động.</p>', 
+(7, N'Đồng hồ Nữ Casio Baby-G BGA-280', N'Phong cách trẻ trung ngọt ngào, đường kính mặt 43.4 mm năng động, đa chức năng bấm giờ và đèn LED.', 
+ N'<p>Sự kết hợp hoàn hảo giữa độ bền của G-Shock và nét duyên dáng, nữ tính dành riêng cho các bạn nữ năng động với đường kính mặt đồng hồ <b>43.4 mm</b> cá tính và khả năng chống va đập vượt trội.</p>', 
  GETDATE(), GETDATE(), 3, 'admin', 0, 'sp_casio_babyg_hd.jpg', 2, 1),
 
 -- Seiko (ID_MN = 8)
-(8, N'Đồng hồ Nam Seiko 5 Sports SRPD55K1', N'Máy cơ Automatic Caliber 4R36, trữ cót 41 giờ, lộ đáy quyến rũ.', 
- N'<p>Dòng Seiko 5 Sports tái sinh với diện mạo thợ lặn kinh điển. Vành bezel xoay một chiều, dạ quang LumiBrite phát sáng rực rỡ trong bóng tối.</p>', 
+(8, N'Đồng hồ Nam Seiko 5 Sports SRPD55K1', N'Máy cơ Automatic Caliber 4R36, đường kính mặt 42.5 mm, trữ cót 41 giờ, lộ đáy quyến rũ.', 
+ N'<p>Dòng Seiko 5 Sports tái sinh với diện mạo thợ lặn kinh điển, đường kính mặt đồng hồ <b>42.5 mm</b> khỏe khoắn. Vành bezel xoay một chiều, dạ quang LumiBrite phát sáng rực rỡ trong bóng tối.</p>', 
  GETDATE(), GETDATE(), 4, 'admin', 0, 'sp_seiko_5sports_hd.jpg', 1, 1),
 
-(8, N'Đồng hồ Nam Seiko Presage Cocktail Time', N'Mặt vân Guilloche tỏa sáng như ly cocktail thượng hạng, kính vòm cong.', 
- N'<p>Kiệt tác đồng hồ cổ điển chuẩn doanh nhân. Trang bị bộ máy cơ Automatic có hỗ trợ lên cót tay và dừng kim giây khi chỉnh giờ.</p>', 
+(8, N'Đồng hồ Nam Seiko Presage Cocktail Time', N'Mặt vân Guilloche tỏa sáng như ly cocktail thượng hạng, đường kính mặt 40.5 mm, kính vòm cong.', 
+ N'<p>Kiệt tác đồng hồ cổ điển chuẩn doanh nhân với đường kính mặt đồng hồ <b>40.5 mm</b> thanh lịch dễ lên tay. Trang bị bộ máy cơ Automatic có hỗ trợ lên cót tay và dừng kim giây khi chỉnh giờ.</p>', 
  GETDATE(), GETDATE(), 5, 'admin', 0, 'sp_seiko_presage_hd.jpg', 1, 1),
 
 -- Citizen (ID_MN = 9)
-(9, N'Đồng hồ Citizen Eco-Drive BM7100-59E', N'Công nghệ năng lượng ánh sáng độc quyền Eco-Drive, kính Sapphire nguyên khối.', 
- N'<p>Không cần thay pin trong suốt quá trình sử dụng nhờ khả năng hấp thụ bất kỳ nguồn ánh sáng nào để sạc pin. Mặt kính Sapphire chống trầy xước tuyệt đối.</p>', 
+(9, N'Đồng hồ Citizen Eco-Drive BM7100-59E', N'Công nghệ năng lượng ánh sáng độc quyền Eco-Drive, đường kính mặt 40 mm, kính Sapphire nguyên khối.', 
+ N'<p>Không cần thay pin trong suốt quá trình sử dụng nhờ khả năng hấp thụ bất kỳ nguồn ánh sáng nào để sạc pin. Đường kính mặt đồng hồ <b>40 mm</b> chuẩn mực đi cùng mặt kính Sapphire chống trầy xước tuyệt đối.</p>', 
  GETDATE(), GETDATE(), 6, 'admin', 0, 'sp_citizen_bm7100_hd.jpg', 1, 1),
 
-(9, N'Đồng hồ Nữ Citizen Eco-Drive EM0500', N'Họa tiết xà cừ tinh xảo, đính pha lê lấp lánh sang trọng.', 
- N'<p>Món trang sức đẳng cấp trên cổ tay phái đẹp với nét thanh mảnh và độ chính xác vượt trội.</p>', 
+(9, N'Đồng hồ Nữ Citizen Eco-Drive EM0500', N'Họa tiết xà cừ tinh xảo, đường kính mặt 32 mm thanh mảnh, đính pha lê lấp lánh sang trọng.', 
+ N'<p>Món trang sức đẳng cấp trên cổ tay phái đẹp với đường kính mặt đồng hồ <b>32 mm</b> duyên dáng, nét thiết kế thanh mảnh và độ chính xác vượt trội từ bộ máy Eco-Drive.</p>', 
  GETDATE(), GETDATE(), 7, 'admin', 0, 'sp_citizen_em0500_hd.jpg', 2, 1),
 
 -- Rolex (ID_MN = 10)
-(10, N'Đồng hồ Rolex Submariner Date 126610LN', N'Biểu tượng đồng hồ lặn thế giới, gốm Cerachrom, thép Oystersteel siêu bền.', 
- N'<p>Đỉnh cao của nghệ thuật chế tác đồng hồ Thụy Sĩ. Bộ máy Calibre 3235 đạt chuẩn Superlative Chronometer chuẩn xác đến kinh ngạc.</p>', 
+(10, N'Đồng hồ Rolex Submariner Date 126610LN', N'Biểu tượng đồng hồ lặn thế giới, đường kính mặt 41 mm, gốm Cerachrom, thép Oystersteel siêu bền.', 
+ N'<p>Đỉnh cao của nghệ thuật chế tác đồng hồ Thụy Sĩ với vỏ Oyster đường kính mặt đồng hồ <b>41 mm</b> cân đối hoàn mỹ. Bộ máy Calibre 3235 đạt chuẩn Superlative Chronometer chuẩn xác đến kinh ngạc.</p>', 
  GETDATE(), GETDATE(), 8, 'admin', 0, 'sp_rolex_submariner_hd.jpg', 1, 1),
 
-(10, N'Đồng hồ Rolex Datejust 36mm M126234', N'Vành khía vàng trắng, dây Jubilee 5 mắt truyền thống quý tộc.', 
- N'<p>Mẫu đồng hồ cổ điển trường tồn với thời gian, khẳng định vị thế và đẳng cấp của chủ nhân sở hữu.</p>', 
+(10, N'Đồng hồ Rolex Datejust 36mm M126234', N'Đường kính mặt 36 mm kinh điển, vành khía vàng trắng, dây Jubilee 5 mắt truyền thống quý tộc.', 
+ N'<p>Mẫu đồng hồ cổ điển trường tồn với thời gian sở hữu đường kính mặt đồng hồ <b>36 mm</b> chuẩn tỷ lệ vàng Unisex, khẳng định vị thế và đẳng cấp của chủ nhân sở hữu.</p>', 
  GETDATE(), GETDATE(), 9, 'admin', 0, 'sp_rolex_datejust_hd.jpg', 0, 1),
 
 -- Tin tức kiến thức (ID_MN = 5): ItemType = 2, không có giá
@@ -305,44 +305,44 @@ INSERT INTO dbo.PageItems (ID_MN, Title, Sumary, Contents, CreaDate, ModiDate, O
  GETDATE(), GETDATE(), 10, 'admin', 0, 'news_phanbiet.jpg', 0, 2),
 
 -- 10 sản phẩm đồng hồ bổ sung (ID_P từ 11 đến 20: từ bình dân đến siêu xa xỉ ~3 tỷ)
-(7, N'Đồng hồ Nữ Casio LTP-V007L-7B1 Tank Dây Da', N'Dáng Tank chữ nhật cổ điển thanh lịch, mặt số La Mã trắng tinh khôi, dây da đen mềm mại.',
- N'<p>Mẫu đồng hồ nữ Casio LTP-V007L-7B1 mang cảm hứng thiết kế Tank kinh điển với vỏ thép sáng bóng và mặt số La Mã trang nhã. Phù hợp đi làm, dạo phố với mức giá dễ tiếp cận và độ bền chuẩn Nhật Bản.</p>',
+(7, N'Đồng hồ Nữ Casio LTP-V007L-7B1 Tank Dây Da', N'Dáng Tank chữ nhật cổ điển thanh lịch, đường kính mặt 22 mm nhỏ gọn, mặt số La Mã trắng tinh khôi, dây da đen mềm mại.',
+ N'<p>Mẫu đồng hồ nữ Casio LTP-V007L-7B1 mang cảm hứng thiết kế Tank kinh điển (kích thước 31 × 22 mm, đường kính mặt đồng hồ <b>22 mm</b>) với vỏ thép sáng bóng và mặt số La Mã trang nhã. Phù hợp đi làm, dạo phố với mức giá dễ tiếp cận và độ bền chuẩn Nhật Bản.</p>',
  GETDATE(), GETDATE(), 11, 'admin', 0, 'sp_casio_ltpv007_hd.jpg', 2, 1),
 
-(7, N'Đồng hồ Nam Casio MTP-1374D-1AV 6 Kim', N'Thiết kế 6 kim thể thao với 3 mặt phụ hiển thị lịch thứ, ngày và 24 giờ, chống nước 50m.',
- N'<p>Casio MTP-1374D-1AV sở hữu mặt số đen nam tính kết hợp vỏ và dây thép không gỉ chắc chắn. Ba đồng hồ phụ cân đối giúp theo dõi lịch ngày, thứ và định dạng 24 giờ tiện lợi mỗi ngày.</p>',
+(7, N'Đồng hồ Nam Casio MTP-1374D-1AV 6 Kim', N'Thiết kế 6 kim thể thao, đường kính mặt 43.5 mm, 3 mặt phụ hiển thị lịch thứ, ngày và 24 giờ, chống nước 50m.',
+ N'<p>Casio MTP-1374D-1AV sở hữu đường kính mặt đồng hồ <b>43.5 mm</b> cùng mặt số đen nam tính kết hợp vỏ và dây thép không gỉ chắc chắn. Ba đồng hồ phụ cân đối giúp theo dõi lịch ngày, thứ và định dạng 24 giờ tiện lợi mỗi ngày.</p>',
  GETDATE(), GETDATE(), 12, 'admin', 0, 'sp_casio_mtp1374_hd.jpg', 1, 1),
 
-(9, N'Đồng hồ Nam Citizen Tsuyosa Automatic NJ0150-81Z', N'Mặt số vàng nghệ rực rỡ, dây thép tích hợp dáng President, kính Sapphire kèm lúp Cyclops.',
- N'<p>Citizen Tsuyosa NJ0150-81Z nổi bật với sắc vàng mặt trời trẻ trung và bộ máy cơ Automatic Caliber 8210 trữ cót 40 giờ. Thiết kế dây đeo liền khối thời thượng tạo điểm nhấn đẳng cấp trên cổ tay.</p>',
+(9, N'Đồng hồ Nam Citizen Tsuyosa Automatic NJ0150-81Z', N'Mặt số vàng nghệ rực rỡ, đường kính mặt 40 mm, dây thép tích hợp dáng President, kính Sapphire kèm lúp Cyclops.',
+ N'<p>Citizen Tsuyosa NJ0150-81Z nổi bật với sắc vàng mặt trời trẻ trung, đường kính mặt đồng hồ <b>40 mm</b> vừa vặn cổ tay châu Á và bộ máy cơ Automatic Caliber 8210 trữ cót 40 giờ. Thiết kế dây đeo liền khối thời thượng tạo điểm nhấn đẳng cấp trên cổ tay.</p>',
  GETDATE(), GETDATE(), 13, 'admin', 0, 'sp_citizen_tsuyosa_hd.jpg', 1, 1),
 
-(8, N'Đồng hồ Nữ Seiko Lukia Solar SSVR131', N'Mặt xà cừ hồng phớt quyến rũ, cọc số La Mã vàng hồng, công nghệ năng lượng ánh sáng Solar.',
- N'<p>Seiko Lukia SSVR131 được chế tác dành riêng cho phái đẹp với dáng vỏ Tonneau thanh thoát, kính Sapphire chống trầy và bộ máy Solar không cần thay pin định kỳ.</p>',
+(8, N'Đồng hồ Nữ Seiko Lukia Solar SSVR131', N'Mặt xà cừ hồng phớt quyến rũ, đường kính mặt 28 mm, cọc số La Mã vàng hồng, công nghệ năng lượng ánh sáng Solar.',
+ N'<p>Seiko Lukia SSVR131 được chế tác dành riêng cho phái đẹp với dáng vỏ Tonneau thanh thoát (đường kính mặt đồng hồ <b>28 mm</b>), kính Sapphire chống trầy và bộ máy Solar không cần thay pin định kỳ.</p>',
  GETDATE(), GETDATE(), 14, 'admin', 0, 'sp_seiko_lukia_hd.jpg', 2, 1),
 
-(8, N'Đồng hồ Nam Seiko Prospex Alpinist SPB121J1', N'Mặt xanh lục bảo chải tia, kim Cathedral mạ vàng, bộ máy 6R35 trữ cót 70 giờ, chống nước 200m.',
- N'<p>Huyền thoại dã ngoại Seiko Alpinist SPB121J1 sở hữu vòng la bàn nội khu xoay độc đáo, kính Sapphire phủ chống lóa kèm lúp lịch ngày và dây da bò nâu sang trọng.</p>',
+(8, N'Đồng hồ Nam Seiko Prospex Alpinist SPB121J1', N'Mặt xanh lục bảo chải tia, đường kính mặt 39.5 mm, kim Cathedral mạ vàng, bộ máy 6R35 trữ cót 70 giờ, chống nước 200m.',
+ N'<p>Huyền thoại dã ngoại Seiko Alpinist SPB121J1 sở hữu đường kính mặt đồng hồ <b>39.5 mm</b> gọn gàng cổ điển, vòng la bàn nội khu xoay độc đáo, kính Sapphire phủ chống lóa kèm lúp lịch ngày và dây da bò nâu sang trọng.</p>',
  GETDATE(), GETDATE(), 15, 'admin', 0, 'sp_seiko_alpinist_hd.jpg', 1, 1),
 
-(8, N'Đồng hồ Nam Grand Seiko Heritage Snowflake SBGA211', N'Bộ máy Spring Drive kim trôi tuyệt đối, mặt số tuyết rơi trứ danh, vỏ High-Intensity Titanium siêu nhẹ.',
- N'<p>Kiệt tác đỉnh cao từ Nhật Bản: Grand Seiko SBGA211 Snowflake kết hợp độ hoàn thiện đánh bóng Zaratsu soi gương cùng kim giây thép nung xanh lướt êm mượt không tì vết.</p>',
+(8, N'Đồng hồ Nam Grand Seiko Heritage Snowflake SBGA211', N'Bộ máy Spring Drive kim trôi tuyệt đối, đường kính mặt 41 mm, mặt số tuyết rơi trứ danh, vỏ High-Intensity Titanium siêu nhẹ.',
+ N'<p>Kiệt tác đỉnh cao từ Nhật Bản: Grand Seiko SBGA211 Snowflake sở hữu đường kính mặt đồng hồ <b>41 mm</b> bằng Titanium siêu nhẹ, kết hợp độ hoàn thiện đánh bóng Zaratsu soi gương cùng kim giây thép nung xanh lướt êm mượt không tì vết.</p>',
  GETDATE(), GETDATE(), 16, 'admin', 0, 'sp_grandseiko_snowflake_hd.jpg', 1, 1),
 
-(10, N'Đồng hồ Nữ Rolex Lady-Datejust 28mm M279171', N'Demi vàng hồng Everose 18K và thép Oystersteel, mặt sôcôla đính 10 viên kim cương tự nhiên.',
- N'<p>Rolex Lady-Datejust 28mm M279171 tôn vinh nét quý phái với vành khía vàng hồng Everose, dây Jubilee 5 mắt uyển chuyển và bộ máy Calibre 2236 chuẩn Superlative Chronometer.</p>',
+(10, N'Đồng hồ Nữ Rolex Lady-Datejust 28mm M279171', N'Đường kính mặt 28 mm quý phái, Demi vàng hồng Everose 18K và thép Oystersteel, mặt sôcôla đính 10 viên kim cương tự nhiên.',
+ N'<p>Rolex Lady-Datejust 28mm M279171 tôn vinh nét quý phái với đường kính mặt đồng hồ <b>28 mm</b> nhỏ nhắn tinh tế, vành khía vàng hồng Everose, dây Jubilee 5 mắt uyển chuyển và bộ máy Calibre 2236 chuẩn Superlative Chronometer.</p>',
  GETDATE(), GETDATE(), 17, 'admin', 0, 'sp_rolex_ladydatejust_hd.jpg', 2, 1),
 
-(10, N'Đồng hồ Rolex GMT-Master II 126715CHNR Root Beer Vàng Hồng 18K', N'Chế tác từ vàng hồng Everose nguyên khối 18K, vành gốm Cerachrom hai màu đen-nâu biểu tượng.',
- N'<p>Phiên bản Root Beer vàng hồng nguyên khối 18K sở hữu bộ máy Calibre 3285 hỗ trợ hiển thị hai múi giờ độc lập, trữ cót 70 giờ cùng độ sang trọng bậc nhất của dòng GMT-Master II.</p>',
+(10, N'Đồng hồ Rolex GMT-Master II 126715CHNR Root Beer Vàng Hồng 18K', N'Chế tác từ vàng hồng Everose nguyên khối 18K, đường kính mặt 40 mm, vành gốm Cerachrom hai màu đen-nâu biểu tượng.',
+ N'<p>Phiên bản Root Beer vàng hồng nguyên khối 18K sở hữu đường kính mặt đồng hồ <b>40 mm</b> chuẩn mực, trang bị bộ máy Calibre 3285 hỗ trợ hiển thị hai múi giờ độc lập, trữ cót 70 giờ cùng độ sang trọng bậc nhất của dòng GMT-Master II.</p>',
  GETDATE(), GETDATE(), 18, 'admin', 0, 'sp_rolex_gmt_rootbeer_hd.jpg', 1, 1),
 
-(10, N'Đồng hồ Rolex Day-Date 40mm 228238 Vàng Khối 18K', N'Đồng hồ Tổng thống bằng vàng vàng 18K nguyên khối, mặt số xanh lục bảo cọc La Mã, dây President.',
- N'<p>Rolex Day-Date 40mm 228238 là biểu tượng quyền lực đỉnh cao với ô hiển thị trọn vẹn thứ trong tuần tại góc 12 giờ, dây President bán nguyệt 3 mắt và bộ máy Calibre 3255.</p>',
+(10, N'Đồng hồ Rolex Day-Date 40mm 228238 Vàng Khối 18K', N'Đồng hồ Tổng thống bằng vàng vàng 18K nguyên khối, đường kính mặt 40 mm, mặt số xanh lục bảo cọc La Mã, dây President.',
+ N'<p>Rolex Day-Date 40mm 228238 là biểu tượng quyền lực đỉnh cao với đường kính mặt đồng hồ <b>40 mm</b> uy nghi, ô hiển thị trọn vẹn thứ trong tuần tại góc 12 giờ, dây President bán nguyệt 3 mắt và bộ máy Calibre 3255.</p>',
  GETDATE(), GETDATE(), 19, 'admin', 0, 'sp_rolex_daydate_gold_hd.jpg', 0, 1),
 
-(10, N'Đồng hồ Rolex Cosmograph Daytona Rainbow 116595RBOW Vàng Hồng 18K', N'Siêu phẩm sưu tầm gần 3 tỷ VNĐ: vàng hồng 18K, vành đính 36 viên Sapphire cầu vồng, vấu nạm 56 viên kim cương.',
- N'<p>Tuyệt tác Haute Horlogerie hiếm bậc nhất hành tinh: Rolex Daytona Rainbow 116595RBOW trang bị vành bezel nạm 36 viên sapphire chuyển sắc cầu vồng cắt Baguette, cọc số sapphire cùng mặt số phụ tinh thể vàng hồng 18K lộng lẫy và bộ máy Chronograph Calibre 4130 huyền thoại.</p>',
+(10, N'Đồng hồ Rolex Cosmograph Daytona Rainbow 116595RBOW Vàng Hồng 18K', N'Siêu phẩm sưu tầm gần 3 tỷ VNĐ: vàng hồng 18K, đường kính mặt 40 mm, vành đính 36 viên Sapphire cầu vồng, vấu nạm 56 viên kim cương.',
+ N'<p>Tuyệt tác Haute Horlogerie hiếm bậc nhất hành tinh: Rolex Daytona Rainbow 116595RBOW sở hữu đường kính mặt đồng hồ <b>40 mm</b> cân đối, trang bị vành bezel nạm 36 viên sapphire chuyển sắc cầu vồng cắt Baguette, cọc số sapphire cùng mặt số phụ tinh thể vàng hồng 18K lộng lẫy và bộ máy Chronograph Calibre 4130 huyền thoại.</p>',
  GETDATE(), GETDATE(), 20, 'admin', 0, 'sp_rolex_daytona_rainbow_hd.jpg', 0, 1);
 GO
 

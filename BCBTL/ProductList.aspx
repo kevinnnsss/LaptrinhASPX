@@ -91,6 +91,33 @@
                     </ul>
                 </div>
 
+                <!-- Lọc theo Đường kính mặt đồng hồ -->
+                <div class="filter-group">
+                    <div class="filter-title">Đường Kính Mặt</div>
+                    <ul class="filter-list">
+                        <li class="filter-item">
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("size", "")) %>' class='<%= "filter-link " + (string.IsNullOrEmpty(CurrentSizeRange) ? "active" : "") %>'>
+                                <span>Tất cả kích cỡ</span>
+                            </a>
+                        </li>
+                        <li class="filter-item">
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("size", "under36")) %>' class='<%= "filter-link " + (CurrentSizeRange == "under36" ? "active" : "") %>'>
+                                <span>Dưới 36 mm (Nhỏ gọn)</span>
+                            </a>
+                        </li>
+                        <li class="filter-item">
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("size", "36to40")) %>' class='<%= "filter-link " + (CurrentSizeRange == "36to40" ? "active" : "") %>'>
+                                <span>36 mm - 40 mm (Tiêu chuẩn)</span>
+                            </a>
+                        </li>
+                        <li class="filter-item">
+                            <a href='<%= HttpUtility.HtmlAttributeEncode(GetFilterUrl("size", "over40")) %>' class='<%= "filter-link " + (CurrentSizeRange == "over40" ? "active" : "") %>'>
+                                <span>Trên 40 mm (Thể thao)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
                 <!-- Lọc theo Mức giá -->
                 <div class="filter-group">
                     <div class="filter-title">Mức Giá (VNĐ)</div>
@@ -171,6 +198,10 @@
                                             <%# Eval("Title") %>
                                         </a>
                                     </h3>
+
+                                    <div class="product-spec-meta">
+                                        <span class="spec-chip-diameter" title="Đường kính mặt đồng hồ">&#8960; Đường kính mặt: <b><%# Eval("DiameterText") %></b></span>
+                                    </div>
 
                                     <div class="product-price-box">
                                         <span class="price-current"><%# string.Format("{0:N0} đ", Eval("Price")) %></span>

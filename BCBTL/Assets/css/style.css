@@ -1249,6 +1249,32 @@ img {
     color: var(--gold-dark);
 }
 
+.product-spec-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.spec-chip-diameter {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    color: var(--gray-text);
+    background: var(--ivory-bg);
+    border: 1px solid #EAE4D7;
+    border-radius: 4px;
+    padding: 2px 8px;
+    line-height: 1.45;
+}
+
+.spec-chip-diameter b {
+    color: var(--obsidian);
+    font-weight: 700;
+}
+
 .product-rating {
     font-size: 11px;
     color: var(--gold-color);
@@ -1706,10 +1732,20 @@ img {
 .detail-meta-row {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
     font-size: 12.5px;
     color: var(--gray-text);
     margin-bottom: 18px;
+}
+
+.detail-diameter-highlight {
+    color: var(--obsidian);
+    background: var(--primary-light);
+    border: 1px solid #E5D4B0;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-weight: 800;
 }
 
 .detail-price-box {
@@ -3667,5 +3703,226 @@ img {
     .tryon-stage-3d {
         height: 290px;
     }
+}
+
+/* ==========================================================================
+   TRÌNH XEM ĐỒNG HỒ 3D 360° & CHUYỂN ĐỔI ẢNH (PRODUCTDETAIL.ASPX)
+   ========================================================================== */
+.detail-view-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--pedestal-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+.view-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--gray-text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.view-switch-btn:hover {
+    color: var(--obsidian);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.view-switch-btn.active {
+    background: var(--obsidian);
+    color: var(--gold-light);
+    box-shadow: 0 3px 10px rgba(11, 13, 16, 0.16);
+}
+
+.view-switch-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+}
+
+.watch3d-product-stage {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #EFF2F6 0%, #D9DFE7 65%, #C4CCD6 100%);
+}
+
+.watch3d-product-stage:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+}
+
+#watch3dProductCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+}
+
+#watch3dProductCanvas:active {
+    cursor: grabbing;
+}
+
+.w3d-loading-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(15, 19, 26, 0.84);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.w3d-drag-badge {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 19, 26, 0.65);
+    color: #F3F4F6;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.w3d-toolbar {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: rgba(15, 19, 26, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    border-radius: 999px;
+    padding: 5px 8px;
+}
+
+.w3d-cam-btn,
+.w3d-tool-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #E5E7EB;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.w3d-cam-btn:hover,
+.w3d-tool-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+}
+
+.w3d-cam-btn.active,
+.w3d-tool-btn.active {
+    background: var(--gold-color);
+    color: var(--obsidian);
+    font-weight: 800;
+}
+
+.thumb-3d-badge {
+    flex-direction: column;
+    gap: 2px;
+    background: var(--obsidian) !important;
+    color: var(--gold-light);
+    border-color: rgba(197, 160, 89, 0.45) !important;
+}
+
+.thumb-3d-cube {
+    font-size: 18px;
+    line-height: 1;
+    color: var(--gold-bright);
+}
+
+.thumb-3d-text {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.detail-main-img-wrap:has(#watch3dStageBox[style*="display: block"]),
+.detail-main-img-wrap:has(#watch3dStageBox:not([style*="display: none"])) {
+    padding: 0;
+}
+
+.w3d-live-clock {
+    position: absolute;
+    top: 40px;
+    left: 12px;
+    background: rgba(15, 19, 26, 0.80);
+    border: 1px solid rgba(134, 239, 172, 0.42);
+    color: #86EFAC;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 3px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.w3d-face-switch {
+    position: absolute;
+    top: 40px;
+    right: 12px;
+    display: flex;
+    gap: 3px;
+    background: rgba(15, 19, 26, 0.80);
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    border-radius: 999px;
+    padding: 2px;
+    z-index: 4;
+}
+
+.w3d-face-btn {
+    background: transparent;
+    border: none;
+    color: #E5E7EB;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.w3d-face-btn.active {
+    background: var(--gold-color);
+    color: var(--obsidian);
 }
 

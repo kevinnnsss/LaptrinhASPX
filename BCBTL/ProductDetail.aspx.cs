@@ -77,13 +77,17 @@ namespace BCBTL
                 litProductTitle.Text = Server.HtmlEncode(watch.Title);
                 litProductSku.Text = "W" + watch.ID_P.ToString("D5");
 
-                // Gender display
+                // Gender & Watch Face Diameter display
                 string genderText = "Unisex / Cặp đôi";
                 if (watch.Gender == 1) genderText = "Nam (Men)";
                 if (watch.Gender == 2) genderText = "Nữ (Women)";
                 litProductGender.Text = genderText;
                 litSpecGender.Text = genderText;
                 litSpecBrand.Text = Server.HtmlEncode(watch.BrandName);
+
+                double defaultSizeMm = WatchSpecHelper.ExtractDiameterMm(watch.Title, watch.Sumary, watch.Contents, watch.Gender);
+                litProductDiameter.Text = Server.HtmlEncode(WatchSpecHelper.FormatDiameter(defaultSizeMm));
+                litSpecDiameter.Text = Server.HtmlEncode(WatchSpecHelper.FormatDiameterDetailed(defaultSizeMm));
 
                 // Image
                 string imgFile = string.IsNullOrEmpty(watch.Image) ? "default-watch.jpg" : watch.Image;
@@ -92,14 +96,13 @@ namespace BCBTL
                 imgMainProduct.AlternateText = watch.Title;
 
                 // 3D Wrist Try-On initial configuration
-                int defaultSizeMm = ExtractWatchSizeMm(watch.Title, watch.Sumary, watch.Contents, watch.Gender);
                 string defaultStrap = InferDefaultStrap(watch.Title, watch.BrandName);
                 string priceDisplay = string.Format("{0:N0} đ", watch.Price);
                 litTryOnConfig.Text = string.Format(
                     CultureInfo.InvariantCulture,
                     "<script type=\"text/javascript\">window.KEVLOUIS_TRYON_CONFIG = {{" +
                     "productId: {0}, title: \"{1}\", brand: \"{2}\", gender: {3}, " +
-                    "imageUrl: \"{4}\", defaultSizeMm: {5}, defaultStrap: \"{6}\", " +
+                    "imageUrl: \"{4}\", defaultSizeMm: {5:0.#}, defaultStrap: \"{6}\", " +
                     "priceText: \"{7}\", inStock: {8}" +
                     "}};</script>",
                     watch.ID_P,
@@ -181,13 +184,32 @@ namespace BCBTL
                            {
                                p.ID_P,
                                p.Title,
+                               p.Sumary,
+                               p.Contents,
+                               p.Gender,
                                p.Image,
                                BrandName = m.Lable,
                                pr.Price,
                                pr.OriginalPrice,
                                pr.DiscountPercent,
                                pr.StockQuantity
-                           }).Take(4).ToList();
+                           })
+                           .Take(4)
+                           .ToList()
+                           .Select(w => new
+                           {
+                               w.ID_P,
+                               w.Title,
+                               w.Image,
+                               w.BrandName,
+                               w.Price,
+                               w.OriginalPrice,
+                               w.DiscountPercent,
+                               w.StockQuantity,
+                               DiameterText = WatchSpecHelper.FormatDiameter(
+                                   WatchSpecHelper.ExtractDiameterMm(w.Title, w.Sumary, w.Contents, w.Gender))
+                           })
+                           .ToList();
 
             rptRelatedProducts.DataSource = related;
             rptRelatedProducts.DataBind();
@@ -205,30 +227,9 @@ namespace BCBTL
         /// <summary>
         /// Extracts watch case diameter in mm from product metadata or falls back by gender/model.
         /// </summary>
-        private static int ExtractWatchSizeMm(string title, string summary, string contents, int gender)
+        private static double ExtractWatchSizeMm(string title, string summary, string contents, int gender)
         {
-            string[] sources = new[] { title ?? "", summary ?? "", contents ?? "" };
-            foreach (string src in sources)
-            {
-                Match m = Regex.Match(src, @"\b(\d{2}(?:\.\d+)?)\s*mm\b", RegexOptions.IgnoreCase);
-                if (m.Success && double.TryParse(m.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double parsed))
-                {
-                    int rounded = (int)Math.Round(parsed);
-                    if (rounded >= 26 && rounded <= 50)
-                    {
-                        return rounded;
-                    }
-                }
-            }
-
-            string lowerTitle = (title ?? "").ToLowerInvariant();
-            if (lowerTitle.Contains("g-shock") || lowerTitle.Contains("edifice")) return 44;
-            if (lowerTitle.Contains("baby-g")) return 40;
-            if (lowerTitle.Contains("tank") || lowerTitle.Contains("lady")) return 28;
-
-            if (gender == 2) return 34;
-            if (gender == 0) return 38;
-            return 41;
+            return WatchSpecHelper.ExtractDiameterMm(title, summary, contents, gender);
         }
 
         /// <summary>
