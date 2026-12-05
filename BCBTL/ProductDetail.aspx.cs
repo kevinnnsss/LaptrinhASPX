@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
+using System.Web;
 using System.Web.UI;
 
 namespace BCBTL
@@ -84,8 +87,31 @@ namespace BCBTL
 
                 // Image
                 string imgFile = string.IsNullOrEmpty(watch.Image) ? "default-watch.jpg" : watch.Image;
+                string resolvedImgUrl = ResolveUrl("~/Assets/images/products/" + imgFile);
                 imgMainProduct.ImageUrl = "~/Assets/images/products/" + imgFile;
                 imgMainProduct.AlternateText = watch.Title;
+
+                // 3D Wrist Try-On initial configuration
+                int defaultSizeMm = ExtractWatchSizeMm(watch.Title, watch.Sumary, watch.Contents, watch.Gender);
+                string defaultStrap = InferDefaultStrap(watch.Title, watch.BrandName);
+                string priceDisplay = string.Format("{0:N0} đ", watch.Price);
+                litTryOnConfig.Text = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "<script type=\"text/javascript\">window.KEVLOUIS_TRYON_CONFIG = {{" +
+                    "productId: {0}, title: \"{1}\", brand: \"{2}\", gender: {3}, " +
+                    "imageUrl: \"{4}\", defaultSizeMm: {5}, defaultStrap: \"{6}\", " +
+                    "priceText: \"{7}\", inStock: {8}" +
+                    "}};</script>",
+                    watch.ID_P,
+                    HttpUtility.JavaScriptStringEncode(watch.Title),
+                    HttpUtility.JavaScriptStringEncode(watch.BrandName),
+                    watch.Gender,
+                    HttpUtility.JavaScriptStringEncode(resolvedImgUrl),
+                    defaultSizeMm,
+                    HttpUtility.JavaScriptStringEncode(defaultStrap),
+                    HttpUtility.JavaScriptStringEncode(priceDisplay),
+                    watch.StockQuantity > 0 ? "true" : "false"
+                );
 
                 // Prices
                 litCurrentPrice.Text = string.Format("{0:N0} đ", watch.Price);
@@ -174,6 +200,47 @@ namespace BCBTL
             pnlProductDetail.Visible = false;
             pnlNotFound.Visible = true;
             Page.Title = "Không tìm thấy đồng hồ - KevLouis";
+        }
+
+        /// <summary>
+        /// Extracts watch case diameter in mm from product metadata or falls back by gender/model.
+        /// </summary>
+        private static int ExtractWatchSizeMm(string title, string summary, string contents, int gender)
+        {
+            string[] sources = new[] { title ?? "", summary ?? "", contents ?? "" };
+            foreach (string src in sources)
+            {
+                Match m = Regex.Match(src, @"\b(\d{2}(?:\.\d+)?)\s*mm\b", RegexOptions.IgnoreCase);
+                if (m.Success && double.TryParse(m.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out double parsed))
+                {
+                    int rounded = (int)Math.Round(parsed);
+                    if (rounded >= 26 && rounded <= 50)
+                    {
+                        return rounded;
+                    }
+                }
+            }
+
+            string lowerTitle = (title ?? "").ToLowerInvariant();
+            if (lowerTitle.Contains("g-shock") || lowerTitle.Contains("edifice")) return 44;
+            if (lowerTitle.Contains("baby-g")) return 40;
+            if (lowerTitle.Contains("tank") || lowerTitle.Contains("lady")) return 28;
+
+            if (gender == 2) return 34;
+            if (gender == 0) return 38;
+            return 41;
+        }
+
+        /// <summary>
+        /// Infers default strap finish for the 3D wrist try-on studio from watch title/brand.
+        /// </summary>
+        private static string InferDefaultStrap(string title, string brand)
+        {
+            string lower = ((title ?? "") + " " + (brand ?? "")).ToLowerInvariant();
+            if (lower.Contains("g-shock") || lower.Contains("baby-g")) return "sport";
+            if (lower.Contains("dây da") || lower.Contains("presage") || lower.Contains("alpinist") || lower.Contains("tank")) return "leather";
+            if (lower.Contains("vàng") || lower.Contains("18k") || lower.Contains("demi") || lower.Contains("root beer")) return "demi";
+            return "steel";
         }
 
         protected void btnAddToCart_Click(object sender, EventArgs e)

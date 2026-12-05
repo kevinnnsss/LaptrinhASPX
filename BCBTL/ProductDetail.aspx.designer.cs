@@ -28,5 +28,6 @@ namespace BCBTL
         protected global::System.Web.UI.WebControls.HyperLink lnkViewMoreRelated;
         protected global::System.Web.UI.WebControls.Repeater rptRelatedProducts;
         protected global::System.Web.UI.WebControls.Panel pnlNotFound;
+        protected global::System.Web.UI.WebControls.Literal litTryOnConfig;
     }
 }

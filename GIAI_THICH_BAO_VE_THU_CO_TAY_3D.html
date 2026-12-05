@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tài Liệu Giải Thích Bảo Vệ Đồ Án — Thử Cổ Tay 3D (KevLouis Watch)</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --obsidian: #0f131a;
+      --gold: #b99142;
+      --gold-soft: #faf3e3;
+      --text: #242320;
+      --muted: #656057;
+      --border: #e4ddd0;
+      --green-bg: #dcfce7;
+      --green-tx: #166534;
+      --amber-bg: #fef3c7;
+      --amber-tx: #92400e;
+      --red-bg: #fee2e2;
+      --red-tx: #991b1b;
+      --blue-bg: #dbeafe;
+      --blue-tx: #1e40af;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15.5px;
+      padding-bottom: 50px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b0d10 0%, #1b2230 100%);
+      color: #f8f6f2;
+      padding: 34px 20px 28px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #e6c67e;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 780px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8f6f2;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .nav-pills a:hover {
+      background: var(--gold);
+      color: #0b0d10;
+    }
+
+    .section {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px rgba(15, 19, 26, 0.04);
+    }
+
+    .section h2 {
+      font-size: 20px;
+      color: var(--obsidian);
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section h3 {
+      font-size: 16.5px;
+      color: var(--obsidian);
+      margin: 16px 0 8px;
+    }
+
+    .speech-box {
+      background: var(--gold-soft);
+      border: 1px solid #e6cfa0;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 15.5px;
+    }
+
+    .speech-box strong {
+      color: #7c5b18;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .flow-card {
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .flow-step {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--obsidian);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .flow-card h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--obsidian);
+    }
+
+    .flow-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13.5px;
+      background: #f1eee7;
+      color: #7a4f0a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .formula-box {
+      background: #0f131a;
+      color: #f8f6f2;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+
+    .formula-box .hl { color: #f3d287; font-weight: 700; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3efe6;
+      color: var(--obsidian);
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--blue-bg); color: var(--blue-tx); }
+    .pill-green { background: var(--green-bg); color: var(--green-tx); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-tx); }
+    .pill-red { background: var(--red-bg); color: var(--red-tx); }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .qa-q {
+      width: 100%;
+      text-align: left;
+      background: #faf8f3;
+      border: none;
+      padding: 14px 16px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qa-q:hover {
+      background: var(--gold-soft);
+    }
+
+    .qa-a {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+    }
+
+    .qa-say {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f4f8f5;
+      border-left: 3px solid #16a34a;
+      border-radius: 0 6px 6px 0;
+      font-size: 14.5px;
+    }
+
+    ul.clean {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    ul.clean li {
+      margin-bottom: 6px;
+    }
+
+    .btn-print {
+      float: right;
+      background: var(--gold);
+      color: #0b0d10;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media print {
+      .nav-pills, .btn-print { display: none; }
+      body { background: #fff; }
+      .section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <button type="button" class="btn-print" onclick="window.print()">In / Lưu PDF</button>
+      <div class="eyebrow">Cẩm Nang Bảo Vệ Đồ Án • KevLouis Watch</div>
+      <h1>Giải Thích Chức Năng "Thử Đồng Hồ Trên Cổ Tay 3D &amp; Fit Advisor"</h1>
+      <p>Tài liệu tóm tắt dễ nhớ để trả lời thầy/cô khi vấn đáp: công nghệ sử dụng, luồng dữ liệu C# → JS, công thức đo tỷ lệ cổ tay và bộ câu hỏi thường gặp.</p>
+      <nav class="nav-pills">
+        <a href="#tom-tat">1. Câu nói mở đầu 30s</a>
+        <a href="#luong-chay">2. Luồng chạy code</a>
+        <a href="#cong-thuc">3. Công thức đo size</a>
+        <a href="#cau-hoi">4. Hỏi &amp; Đáp với thầy/cô</a>
+        <a href="#demo">5. Kịch bản Demo 45s</a>
+        <a href="#file-code">6. Vị trí file code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Tóm tắt 30s -->
+    <section id="tom-tat" class="section">
+      <h2>1. Thầy hỏi "Chức năng này làm gì và làm bằng gì?" → Trả lời gọn trong 30 giây</h2>
+      <div class="speech-box">
+        <strong>Câu trả lời mẫu:</strong><br />
+        "Dạ thưa thầy/cô, ở trang chi tiết sản phẩm (<code>ProductDetail.aspx</code>), em làm thêm chức năng <strong>Thử đồng hồ trên cổ tay 3D và Tư vấn chọn size (Fit Advisor)</strong>.
+        <br /><br />
+        Chức năng này dùng <strong>C# (ASP.NET Web Forms)</strong> đọc thông tin và tự nhận diện size mặt đồng hồ từ CSDL truyền xuống, sau đó dùng <strong>HTML5, CSS3 3D (<code>preserve-3d</code>), JavaScript thuần và HTML5 Canvas</strong> để dựng cổ tay 3D xoay đa góc, co giãn đồng hồ đúng theo tỷ lệ thật với chu vi cổ tay người dùng (14–21 cm), tự đánh giá độ vừa vặn và cho phép xuất ảnh <code>.PNG</code> hoặc bấm thêm thẳng vào giỏ hàng ạ."
+      </div>
+    </section>
+
+    <!-- 2. Luồng chạy -->
+    <section id="luong-chay" class="section">
+      <h2>2. Luồng chạy từ Database → C# → Giao diện 3D</h2>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <span class="flow-step">Bước 1 • SQL &amp; LINQ</span>
+          <h4>Lấy dữ liệu sản phẩm</h4>
+          <p><code>ProductDetail.aspx.cs</code> dùng LINQ to SQL (<code>DbContextHelper</code>) lấy tên, hãng, giới tính, ảnh, giá và tồn kho của đồng hồ từ DB <code>layout</code>.</p>
+        </div>
+        <div class="flow-card">
+          <span class="flow-step">Bước 2 • C# Helper</span>
+          <h4>Tự suy ra size &amp; dây</h4>
+          <p>Hàm <code>ExtractWatchSizeMm()</code> dùng Regex đọc số <code>mm</code> trong tên/mô tả (nếu thiếu thì suy từ giới tính/mẫu). Xuất ra biến JS <code>KEVLOUIS_TRYON_CONFIG</code>.</p>
+        </div>
+        <div class="flow-card">
+          <span class="flow-step">Bước 3 • CSS3 3D &amp; JS</span>
+          <h4>Dựng cổ tay &amp; Co giãn</h4>
+          <p>File <code>wrist-tryon-3d.js</code> ghép ảnh thật của đồng hồ lên cổ tay 3D nhiều lớp <code>translateZ</code>, kéo chuột đổi góc <code>rotateX/rotateY</code>, scale theo tỷ lệ <code>1 mm = 3.2 px</code>.</p>
+        </div>
+        <div class="flow-card">
+          <span class="flow-step">Bước 4 • Canvas &amp; Giỏ</span>
+          <h4>Xuất PNG &amp; Mua hàng</h4>
+          <p>Bấm <strong>Lưu ảnh</strong> thì Canvas vẽ lại và tải file <code>.png</code>. Bấm <strong>Thêm vào giỏ</strong> thì kích hoạt nút server <code>btnAddToCart</code> qua AJAX <code>UpdatePanel</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Công thức -->
+    <section id="cong-thuc" class="section">
+      <h2>3. Cơ sở khoa học để máy tính biết "Vừa vặn hay Hơi to"</h2>
+      <p>Hệ thống <strong>không phóng to thu nhỏ cảm tính</strong>, mà tính theo 3 bước quy đổi vật lý của ngành đồng hồ:</p>
+
+      <div class="formula-box">
+        1) Quy đổi Chu vi cổ tay (<span class="hl">wristCm</span>: 14–21 cm) ra Bề rộng mặt trên cổ tay:<br />
+        &nbsp;&nbsp;&nbsp;<span class="hl">wristWidthMm = (wristCm * 10) / 3.05</span> &nbsp;&nbsp;(Ví dụ: tay 16.5 cm &rarr; mặt tay rộng ~54 mm)<br /><br />
+        2) Tính Chiều dài 2 đầu càng (<span class="hl">Lug-to-Lug</span>) từ Đường kính mặt (<span class="hl">watchMm</span>):<br />
+        &nbsp;&nbsp;&nbsp;<span class="hl">lugToLugMm = watchMm * 1.18</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Ví dụ: mặt 41 mm &rarr; cả càng dài ~48 mm)<br /><br />
+        3) Tỷ lệ phủ cổ tay để vừa scale 3D (1 mm = 3.2 px) vừa đánh giá:<br />
+        &nbsp;&nbsp;&nbsp;<span class="hl">ratio = lugToLugMm / wristWidthMm</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tỷ lệ (Lug-to-Lug / Rộng cổ tay)</th>
+            <th>Trạng thái hiển thị</th>
+            <th>Ý nghĩa thực tế</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt; 72%</code></td>
+            <td><span class="pill pill-blue">Hơi nhỏ (Thanh lịch)</span></td>
+            <td>Gọn nhẹ theo kiểu Dress Watch cổ điển, dễ lọt tay áo sơ mi.</td>
+          </tr>
+          <tr>
+            <td><code>72% – 85%</code></td>
+            <td><span class="pill pill-green">Vừa vặn hoàn hảo</span></td>
+            <td>Tỷ lệ vàng: 2 đầu càng nằm gọn trên tay và lộ đẹp phần dây ôm xuống.</td>
+          </tr>
+          <tr>
+            <td><code>86% – 95%</code></td>
+            <td><span class="pill pill-amber">Hơi lớn (Thể thao)</span></td>
+            <td>Nổi bật, sát mép cổ tay — hợp phong cách thể thao / đồng hồ lặn.</td>
+          </tr>
+          <tr>
+            <td><code>&gt; 95%</code></td>
+            <td><span class="pill pill-red">Hơi to (Tràn càng)</span></td>
+            <td>Càng chạm hoặc nhô ra ngoài mép cổ tay trên 3D → cảnh báo dễ bị nuốt tay.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Q&A -->
+    <section id="cau-hoi" class="section">
+      <h2>4. 8 Câu hỏi thầy/cô hay hỏi &amp; Cách trả lời ăn điểm 9–10</h2>
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 12px;">Bấm vào từng câu hỏi để xem giải thích và câu trả lời gợi ý:</p>
+
+      <div class="qa-item">
+        <button type="button" class="qa-q" onclick="toggleQa(this)">
+          <span>Câu 1: Tại sao em dùng CSS3 3D + Canvas mà không dùng thư viện Three.js hay WebGL?</span>
+          <span>▼</span>
+        </button>
+        <div class="qa-a">
+          <p>Ba lý do kỹ thuật rõ ràng:</p>
+          <ul class="clean">
+            <li>Đồng bộ 100% với mô hình đồng hồ 3D đã có ở trang chủ <code>Default.aspx</code>.</li>
+            <li>Không cần tải thư viện nặng hay phụ thuộc CDN Internet → <strong>chạy ổn định 100% kể cả khi phòng thi mất mạng</strong>.</li>
+            <li>Dung lượng nhẹ (chỉ 1 file JS ~23 KB), mở modal tức thì và không xung đột với <code>ScriptManager</code> / <code>UpdatePanel</code> của ASP.NET Web Forms.</li>
+          </ul>
+          <div class="qa-say"><strong>Nói ngắn gọn:</strong> "Dạ em chọn CSS3 3D kết hợp Canvas để đồng bộ với trang chủ, nhẹ trang và đảm bảo chạy offline 100% không phụ thuộc CDN mạng ngoài ạ."</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-q" onclick="toggleQa(this)">
+          <span>Câu 2: Bảng PageItems trong SQL không có cột Size (mm), sao web tự biết mỗi mẫu bao nhiêu mm?</span>
+          <span>▼</span>
+        </button>
+        <div class="qa-a">
+          <p>Trong <code>ProductDetail.aspx.cs</code>, em viết hàm <code>ExtractWatchSizeMm()</code> xử lý theo 2 tầng:</p>
+          <ul class="clean">
+            <li><strong>Tầng 1:</strong> Dùng biểu thức chính quy (Regex) <code>\b(\d{2}(?:\.\d+)?)\s*mm\b</code> quét trong <code>Title</code>, <code>Sumary</code>, <code>Contents</code> (ví dụ <em>Rolex Datejust 36mm</em> → 36, <em>Lady-Datejust 28mm</em> → 28).</li>
+            <li><strong>Tầng 2:</strong> Nếu bài viết không ghi rõ số mm, hàm tự suy luận theo dòng sản phẩm (G-Shock/Edifice → 44 mm, Baby-G → 40 mm) hoặc theo giới tính <code>Gender</code> (Nữ → 34 mm, Unisex → 38 mm, Nam → 41 mm).</li>
+          </ul>
+          <div class="qa-say"><strong>Nói ngắn gọn:</strong> "Dạ em giữ nguyên 6 bảng CSDL chuẩn của đồ án, và viết hàm Regex ở code-behind để tự trích xuất size mm từ tên/mô tả sản phẩm, có fallback theo giới tính ạ."</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-q" onclick="toggleQa(this)">
+          <span>Câu 3: Em làm thế nào để xoay được cổ tay 3D bằng chuột?</span>
+          <span>▼</span>
+        </button>
+        <div class="qa-a">
+          <p>Khung chứa dùng <code>perspective: 950px</code> và khối <code>#tryonRig3D</code> bật <code>transform-style: preserve-3d</code>. Các lớp cổ tay, dây đeo, thân vỏ, càng và mặt kính được tách độ sâu bằng <code>translateZ(...)</code>.</p>
+          <p>Khi người dùng giữ chuột kéo, sự kiện <code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code> đo độ dịch chuyển <code>dx, dy</code> rồi cập nhật góc <code>rotateX</code> (giới hạn -55° đến 45°) và <code>rotateY</code> (-55° đến 55°).</p>
+          <div class="qa-say"><strong>Nói ngắn gọn:</strong> "Dạ em xếp các bộ phận cổ tay, dây, vỏ, kính theo trục Z bằng <code>translateZ</code> trong không gian <code>preserve-3d</code>, rồi bắt sự kiện Pointer để đổi góc <code>rotateX/rotateY</code> theo thao tác kéo chuột ạ."</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-q" onclick="toggleQa(this)">
+          <span>Câu 4: Vì sao kéo thanh "Cổ tay" nhỏ lại thì trên màn hình thấy đồng hồ to hẳn ra?</span>
+          <span>▼</span>
+        </button>
+        <div class="qa-a">
+          <p>Vì cả bề rộng cổ tay (<code>wristWidthMm</code>) và đường kính đồng hồ + càng (<code>watchMm</code>, <code>lugToLugMm</code>) đều được nhân với cùng một hệ số quy đổi cố định <code>PX_PER_MM = 3.2</code>.</p>
+          <p>Khi cổ tay giảm từ 20 cm xuống 14 cm, bề rộng cổ tay thu lại còn ~147 px trong khi đồng hồ 44 mm có càng ~166 px → 2 đầu càng sẽ nhô hẳn ra ngoài mép cổ tay đúng như thực tế.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-q" onclick="toggleQa(this)">
+          <span>Câu 5: Nút "Lưu ảnh thử tay (.PNG)" hoạt động như thế nào?</span>
+          <span>▼</span>
+        </button>
+        <div class="qa-a">
+          <p>Vì CSS 3D trên DOM không tải trực tiếp thành file ảnh được, trong hàm <code>exportPng()</code> em tạo một thẻ <code>&lt;canvas&gt;</code> ẩn kích thước <code>820×500</code>, vẽ lại nền Studio, cổ tay đúng màu da, dây đeo, càng, cắt hình tròn (<code>ctx.clip()</code>) để vẽ ảnh thật đồng hồ vào giữa, rồi chèn thêm dòng thông số đo + kết luận độ vừa vặn.</p>
+          <p>Cuối cùng gọi <code>canvas.toDataURL('image/png')</code> gắn vào thẻ <code>&lt;a download&gt;</code> để tải về. Ảnh sản phẩm nằm cùng domain với website nên không bị trình duyệt chặn bảo mật CORS.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-q" onclick="toggleQa(this)">
+          <span>Câu 6: Nút "Thêm vào giỏ hàng" trong Modal 3D có an toàn về giá và tồn kho không?</span>
+          <span>▼</span>
+        </button>
+        <div class="qa-a">
+          <p>Có ạ. Nút trong Modal chỉ đóng popup và kích hoạt lại nút server <code>btnAddToCart</code> nằm trong <code>UpdatePanel</code> (<code>upOrderActions</code>) của trang chi tiết.</p>
+          <p>Hàm C# <code>ExecuteAddToCart()</code> luôn truy vấn lại <code>Price</code> và <code>StockQuantity</code> trực tiếp từ SQL Server rồi mới lưu vào <code>Session["Cart"]</code>, tuyệt đối không lấy giá từ JavaScript trình duyệt.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-q" onclick="toggleQa(this)">
+          <span>Câu 7: Truyền dữ liệu tên/giá sản phẩm từ C# xuống JavaScript có sợ lỗi XSS hoặc vỡ dấu nháy không?</span>
+          <span>▼</span>
+        </button>
+        <div class="qa-a">
+          <p>Trong <code>ProductDetail.aspx.cs</code>, trước khi nhúng chuỗi vào <code>window.KEVLOUIS_TRYON_CONFIG</code>, em đều bọc qua hàm chuẩn <code>HttpUtility.JavaScriptStringEncode(...)</code> của .NET để thoát các ký tự đặc biệt (dấu nháy kép, nháy đơn, thẻ script), tránh lỗi cú pháp JS và ngăn tấn công XSS.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button type="button" class="qa-q" onclick="toggleQa(this)">
+          <span>Câu 8: Hạn chế của chức năng này hiện tại là gì và hướng phát triển tiếp theo?</span>
+          <span>▼</span>
+        </button>
+        <div class="qa-a">
+          <p>Trả lời thẳng thắn điểm này thầy/cô đánh giá rất cao tư duy kỹ thuật:</p>
+          <ul class="clean">
+            <li><strong>Hạn chế:</strong> Ảnh sản phẩm trong CSDL hiện là ảnh chụp 2D chính diện nên khi xoay góc nghiêng sâu, mặt số vẫn là ảnh phẳng lồng trong vỏ 3D chứ chưa phải file mô hình 3D <code>.glb</code> riêng cho từng mẫu.</li>
+            <li><strong>Hướng phát triển:</strong> Bổ sung cột <code>CaseSizeMm</code> và <code>LugToLugMm</code> vào bảng sản phẩm, tích hợp file 3D <code>.glb</code> kết hợp Webcam AR (<code>getUserMedia</code>) để nhận diện cổ tay qua camera thật.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Demo -->
+    <section id="demo" class="section">
+      <h2>5. Kịch bản Demo 45 giây trước mặt thầy/cô (Cực kỳ thuyết phục)</h2>
+      <ol class="clean" style="padding-left: 22px;">
+        <li><strong>Mở một đồng hồ mặt lớn</strong> (ví dụ <em>Casio G-Shock GA-2100</em> — hệ thống tự nhận <code>44 mm</code>, dây <code>Cao su</code>) → Bấm nút <strong>Thử Lên Cổ Tay 3D (Fit Advisor)</strong>.</li>
+        <li><strong>Kéo chuột xoay cổ tay</strong> hoặc bấm nút <em>Nghiêng 3D / Cạnh vỏ</em> để thầy thấy độ dày thân vỏ, cổ tay 3D và thước đo <code>mm</code>.</li>
+        <li><strong>Kéo thanh Chu vi cổ tay về <code>14 cm</code>:</strong> Chỉ lên màn hình cho thầy thấy 2 càng đồng hồ <code>52 mm</code> nhô ra khỏi mép cổ tay <code>46 mm</code> và hộp đánh giá chuyển sang màu đỏ <span class="pill pill-red">Hơi to (Tràn càng)</span>.</li>
+        <li><strong>Kéo lại về <code>18.5 cm</code> (hoặc đổi size xuống <code>38 mm</code>):</strong> Hộp đánh giá tự chuyển xanh <span class="pill pill-green">Vừa vặn hoàn hảo</span>.</li>
+        <li><strong>Đổi màu da / kiểu dây Demi vàng</strong> → Bấm <strong>Lưu ảnh thử tay (.PNG)</strong> mở ảnh vừa tải cho thầy xem, rồi bấm <strong>Thêm vào giỏ hàng</strong> thấy số lượng giỏ trên góc phải nhảy lên ngay không tải lại trang.</li>
+      </ol>
+    </section>
+
+    <!-- 6. File code -->
+    <section id="file-code" class="section">
+      <h2>6. Nếu thầy bảo "Mở code chỗ đó cho thầy xem", mở ngay 3 file này</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Vai trò cần chỉ cho thầy xem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>BCBTL/ProductDetail.aspx.cs</code></td>
+            <td>Hàm <code>ExtractWatchSizeMm</code>, <code>InferDefaultStrap</code> và đoạn gán <code>litTryOnConfig.Text</code> (bảo mật encode JS).</td>
+          </tr>
+          <tr>
+            <td><code>BCBTL/ProductDetail.aspx</code></td>
+            <td>Nút mở <code>btnOpenWristTryOn</code> và cấu trúc HTML của Modal <code>#wristTryOnModal</code>.</td>
+          </tr>
+          <tr>
+            <td><code>BCBTL/Assets/js/wrist-tryon-3d.js</code></td>
+            <td>Hàm <code>calcMetrics()</code> (công thức đo cổ tay), <code>renderScene()</code> (scale 3D), <code>updateFitAdvisor()</code> và <code>exportPng()</code> (vẽ Canvas xuất PNG).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script>
+    function toggleQa(btn) {
+      var answer = btn.nextElementSibling;
+      var arrow = btn.querySelector('span:last-child');
+      var isHidden = answer.style.display === 'none';
+      answer.style.display = isHidden ? 'block' : 'none';
+      arrow.textContent = isHidden ? '▼' : '►';
+    }
+  </script>
+</body>
+</html>
