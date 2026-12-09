@@ -194,10 +194,34 @@
         }
     }
 
+    function openModal(presetCm) {
+        var backdrop = byId('wfModalBackdrop');
+        var range = byId('wfWristRange');
+        if (typeof presetCm === 'number' && !isNaN(presetCm)) {
+            state.wristCm = Math.min(21.5, Math.max(13.5, presetCm));
+            if (range) range.value = state.wristCm.toFixed(1);
+            syncPresetChips(state.wristCm);
+            renderRecommendations();
+        }
+        if (backdrop) {
+            backdrop.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeModal() {
+        var backdrop = byId('wfModalBackdrop');
+        if (backdrop) {
+            backdrop.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+
     function init() {
         var range = byId('wfWristRange');
         if (!range) return;
 
+        var shouldAutoOpen = false;
         // Check if navigated from ProductDetail Fit Advisor (?wrist=21.0#wristFinderSection)
         try {
             var params = new URLSearchParams(window.location.search || '');
@@ -205,10 +229,35 @@
             if (!isNaN(wQuery) && wQuery >= 13.0 && wQuery <= 22.0) {
                 state.wristCm = Math.min(21.5, Math.max(13.5, wQuery));
                 range.value = state.wristCm.toFixed(1);
+                shouldAutoOpen = true;
             }
         } catch (e) { /* Ignore */ }
 
         syncPresetChips(state.wristCm);
+
+        var openTriggers = document.querySelectorAll('.wf-open-trigger');
+        for (var t = 0; t < openTriggers.length; t++) {
+            openTriggers[t].addEventListener('click', function () {
+                var cmAttr = parseFloat(this.getAttribute('data-cm'));
+                openModal(isNaN(cmAttr) ? undefined : cmAttr);
+            });
+        }
+
+        var closeBtn = byId('wfCloseModalBtn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModal);
+        }
+
+        var backdrop = byId('wfModalBackdrop');
+        if (backdrop) {
+            backdrop.addEventListener('click', function (e) {
+                if (e.target === backdrop) closeModal();
+            });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeModal();
+        });
 
         range.addEventListener('input', function () {
             state.wristCm = parseFloat(this.value) || 16.5;
@@ -247,6 +296,7 @@
         }
 
         renderRecommendations();
+        if (shouldAutoOpen) openModal();
     }
 
     document.addEventListener('DOMContentLoaded', init);

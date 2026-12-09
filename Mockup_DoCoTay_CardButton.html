@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mockup V3 — Bố Cục Trang Chủ Rõ Ràng & Gọn Gàng | KevLouis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-cream: #FAF8F5;
+            --white: #FFFFFF;
+            --obsidian: #0F131C;
+            --obsidian-soft: #171E2B;
+            --ink-dark: #0F131C;
+            --ink-mid: #334155;
+            --ink-muted: #64748B;
+            --border-color: #E5E7EB;
+            --gold-color: #C5A059;
+            --gold-dark: #9A7228;
+            --gold-light: #DFC07D;
+            --gold-bright: #F0D48F;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --shadow-sm: 0 4px 14px rgba(15, 19, 28, 0.04);
+            --shadow-md: 0 12px 28px rgba(15, 19, 28, 0.08);
+            --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-cream);
+            color: var(--ink-dark);
+            line-height: 1.5;
+        }
+
+        .mockup-notice {
+            background: #1E293B;
+            color: #E2E8F0;
+            font-size: 12.5px;
+            padding: 8px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+        }
+        .mockup-notice b { color: var(--gold-bright); }
+
+        .top-nav {
+            background: #0F131C;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .top-nav a {
+            color: #E2E8F0;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .top-nav a.active { color: var(--gold-bright); }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 26px 20px 64px;
+        }
+
+        /* =========================================================
+           PHÂN CẤP TIÊU ĐỀ CHUẨN (SỬA LỖI CHỮ EYEBROW BỊ TO)
+           ========================================================= */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 18px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .section-eyebrow {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 4px;
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--obsidian);
+            line-height: 1.15;
+        }
+        .section-view-all {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gold-color);
+            padding-bottom: 2px;
+            transition: var(--transition);
+        }
+        .section-view-all:hover { color: var(--gold-dark); }
+
+        /* =========================================================
+           1. THƯƠNG HIỆU PHÂN PHỐI ỦY QUYỀN (4 CARD GỌN RÕ)
+           ========================================================= */
+        .brand-section {
+            margin-bottom: 32px;
+        }
+        .brand-bar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .brand-bar-item {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .brand-bar-item:hover {
+            border-color: var(--gold-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .brand-origin {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--gold-dark);
+        }
+        .brand-name {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin: 4px 0;
+            color: var(--obsidian);
+        }
+        .brand-tagline {
+            font-size: 12.5px;
+            color: var(--ink-muted);
+        }
+
+        /* =========================================================
+           2. THANH CÔNG CỤ ĐO CỔ TAY (1 KHỐI DUY NHẤT - DỄ HIỂU)
+           ========================================================= */
+        .wf-atelier-bar {
+            background: var(--white);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-left: 4px solid var(--gold-color);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 38px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .wf-atelier-info {
+            flex: 1 1 320px;
+            min-width: 0;
+        }
+        .wf-atelier-title {
+            font-family: var(--font-serif);
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--obsidian);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+        .wf-atelier-desc {
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .wf-atelier-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .wf-quick-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .wf-quick-pill {
+            cursor: pointer;
+            font-family: inherit;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            color: var(--ink-dark);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.25;
+            transition: var(--transition);
+        }
+        .wf-quick-pill strong {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--obsidian);
+        }
+        .wf-quick-pill span {
+            font-size: 10.5px;
+            color: var(--ink-muted);
+        }
+        .wf-quick-pill:hover {
+            border-color: var(--gold-color);
+            background: #FFFBF2;
+            transform: translateY(-1px);
+        }
+
+        .wf-primary-btn {
+            cursor: pointer;
+            font-family: inherit;
+            background: linear-gradient(135deg, #0F131C 0%, #1F2937 100%);
+            color: var(--gold-bright);
+            border: 1px solid var(--gold-color);
+            border-radius: 10px;
+            padding: 13px 20px;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            box-shadow: 0 8px 18px rgba(15, 19, 28, 0.14);
+            transition: var(--transition);
+        }
+        .wf-primary-btn:hover {
+            background: linear-gradient(135deg, #C5A059 0%, #A67E33 100%);
+            color: #0B0D10;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           3. ĐỒNG HỒ NAM TUYỂN CHỌN
+           ========================================================= */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(197, 160, 89, 0.55);
+        }
+        .product-thumb-wrap {
+            position: relative;
+            background: #F8FAFC;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .watch-svg-placeholder {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 6px solid #1E293B;
+            background: radial-gradient(circle, #0F172A 60%, #334155 100%);
+            position: relative;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+        }
+        .watch-svg-placeholder::after {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(197, 160, 89, 0.6);
+        }
+        .badge-auth-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #0F131C;
+            color: var(--gold-bright);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+        .product-info {
+            padding: 14px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .product-brand {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--gold-dark);
+        }
+        .product-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.35;
+        }
+        .product-title a { color: inherit; text-decoration: none; }
+        .product-spec-meta { font-size: 11.5px; color: var(--ink-muted); }
+        .product-price-box { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
+        .price-current { font-size: 15px; font-weight: 800; color: #B45309; }
+        .price-original { font-size: 12px; color: #94A3B8; text-decoration: line-through; }
+        .stock-status.in-stock { font-size: 11.5px; font-weight: 600; color: #15803D; }
+        .product-actions { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; }
+        .btn-view-detail {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            color: var(--ink-dark);
+            background: #FFFFFF;
+            transition: var(--transition);
+        }
+        .btn-view-detail:hover { border-color: var(--gold-color); color: var(--gold-dark); }
+
+        /* =========================================================
+           MODAL ĐO CỔ TAY
+           ========================================================= */
+        .wf-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(7, 10, 16, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 28px 16px;
+            overflow-y: auto;
+        }
+        .wf-modal-backdrop.open { display: flex; animation: wfFadeIn 0.2s ease-out; }
+        @keyframes wfFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .wf-modal-dialog {
+            width: 100%;
+            max-width: 1180px;
+            position: relative;
+            animation: wfSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes wfSlideUp {
+            from { opacity: 0; transform: translateY(16px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .wrist-finder-section {
+            background: linear-gradient(145deg, #0F131C 0%, #171E2B 55%, #0C0F16 100%);
+            border-radius: 18px;
+            border: 1.5px solid rgba(197, 160, 89, 0.45);
+            padding: 26px 28px 28px;
+            color: #F8FAFC;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+            position: relative;
+        }
+        .wf-modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 5;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #F8FAFC;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 999px;
+            transition: var(--transition);
+        }
+        .wf-modal-close:hover {
+            background: rgba(197, 160, 89, 0.25);
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+        }
+
+        .wrist-finder-top {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+        }
+        .wf-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            background: rgba(197, 160, 89, 0.14);
+            border: 1px solid rgba(197, 160, 89, 0.36);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .wf-title {
+            font-family: var(--font-serif);
+            font-size: 31px;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .wf-desc { color: #CBD5E1; font-size: 13.5px; max-width: 630px; margin-bottom: 16px; }
+        .wf-slider-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 14px;
+            padding: 15px 18px;
+        }
+        .wf-slider-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+        .wf-slider-label { font-size: 13px; font-weight: 700; color: #F3F4F6; }
+        .wf-cm-readout {
+            background: rgba(197, 160, 89, 0.2);
+            border: 1px solid var(--gold-color);
+            padding: 4px 14px;
+            border-radius: 999px;
+            color: var(--gold-bright);
+            font-weight: 800;
+            font-size: 16px;
+        }
+        .wf-range-input { width: 100%; accent-color: #D4AF61; height: 7px; cursor: pointer; }
+        .wf-quick-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+        .wf-preset-chip {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #D1D5DB;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .wf-preset-chip:hover, .wf-preset-chip.active {
+            background: rgba(197, 160, 89, 0.26);
+            border-color: var(--gold-light);
+            color: #FFFFFF;
+        }
+        .wf-metrics-box {
+            background: rgba(11, 13, 18, 0.68);
+            border: 1px solid rgba(197, 160, 89, 0.32);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 26px;
+        }
+        .wf-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .wf-kpi-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .wf-kpi-item span { display: block; font-size: 11px; color: #94A3B8; margin-bottom: 2px; }
+        .wf-kpi-item strong { font-size: 17.5px; color: var(--gold-bright); font-weight: 800; }
+        .wf-guide-tip {
+            background: rgba(197, 160, 89, 0.11);
+            border-left: 3px solid var(--gold-color);
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #E2E8F0;
+            line-height: 1.48;
+        }
+        .wf-guide-tip b { color: var(--gold-bright); }
+        .wf-filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 18px; flex-wrap: wrap; }
+        .wf-filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .wf-filter-label { font-size: 12px; color: #94A3B8; font-weight: 600; margin-right: 2px; }
+        .wf-filter-btn {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #CBD5E1;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .wf-filter-btn:hover { border-color: var(--gold-light); color: #FFFFFF; }
+        .wf-filter-btn.active { background: var(--gold-color); color: #0B0D10; border-color: var(--gold-bright); font-weight: 800; }
+        .wf-result-count { font-size: 13px; color: #E2E8F0; }
+        .wf-result-count b { color: var(--gold-bright); font-size: 15px; }
+
+        .wf-badge-fit {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 3;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+        .wf-badge-fit.perfect { background: linear-gradient(135deg, #16A34A 0%, #15803D 100%); color: #FFFFFF; }
+        .wf-badge-fit.sport { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); color: #FFFFFF; }
+        .wf-badge-fit.dress { background: linear-gradient(135deg, #C5A059 0%, #9A7228 100%); color: #FFFFFF; }
+        .wf-card-fit-highlight {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 9px;
+            border-radius: 8px;
+            background: #F1F5F9;
+            color: #1E293B;
+            line-height: 1.35;
+        }
+        .wf-btn-tryon3d {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #0F131C;
+            color: var(--gold-bright);
+            border: 1px solid rgba(197, 160, 89, 0.5);
+        }
+        .wf-empty-box {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(197, 160, 89, 0.45);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            color: #CBD5E1;
+            font-size: 13.5px;
+        }
+
+        @media (max-width: 960px) {
+            .brand-bar-grid, .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .wrist-finder-top { grid-template-columns: 1fr; }
+            .wf-metrics-box { margin-top: 0; }
+        }
+        @media (max-width: 560px) {
+            .brand-bar-grid, .product-grid { grid-template-columns: 1fr; }
+            .wf-atelier-bar { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mockup-notice">
+        <b>BẢN MOCKUP V3:</b> Sửa lỗi chữ eyebrow bị to, tách biệt rõ ràng giữa <b>Thương hiệu</b> (4 thẻ) và <b>Thanh chọn nhanh cỡ cổ tay</b> (1 thanh gọn), dễ hiểu ngay từ cái nhìn đầu tiên.
+    </div>
+
+    <nav class="top-nav">
+        <a href="#" class="active">TRANG CHỦ</a>
+        <a href="#">THƯƠNG HIỆU &#9662;</a>
+        <a href="#">ĐỒNG HỒ NAM</a>
+        <a href="#">ĐỒNG HỒ NỮ</a>
+        <a href="#">TIN TỨC &amp; ĐÁNH GIÁ</a>
+        <a href="#">LIÊN HỆ</a>
+    </nav>
+
+    <div class="container">
+        <!-- 1. THƯƠNG HIỆU PHÂN PHỐI ỦY QUYỀN -->
+        <section class="brand-section">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow">Authorized Maisons</span>
+                    <h2 class="section-title">Thương Hiệu Phân Phối Ủy Quyền</h2>
+                </div>
+                <a href="#" class="section-view-all">Xem toàn bộ bộ sưu tập &rarr;</a>
+            </div>
+            <div class="brand-bar-grid">
+                <a href="#" class="brand-bar-item">
+                    <span class="brand-origin">Genève &bull; Swiss</span>
+                    <strong class="brand-name">ROLEX</strong>
+                    <span class="brand-tagline">Biểu tượng xa xỉ thượng lưu</span>
+                </a>
+                <a href="#" class="brand-bar-item">
+                    <span class="brand-origin">Tokyo &bull; Since 1881</span>
+                    <strong class="brand-name">SEIKO</strong>
+                    <span class="brand-tagline">Nghệ thuật cơ khí Nhật Bản</span>
+                </a>
+                <a href="#" class="brand-bar-item">
+                    <span class="brand-origin">Eco-Drive &bull; Sapphire</span>
+                    <strong class="brand-name">CITIZEN</strong>
+                    <span class="brand-tagline">Năng lượng ánh sáng tiên phong</span>
+                </a>
+                <a href="#" class="brand-bar-item">
+                    <span class="brand-origin">Carbon &bull; Chronograph</span>
+                    <strong class="brand-name">CASIO</strong>
+                    <span class="brand-tagline">Edifice, G-Shock &amp; Baby-G</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. THANH CHỌN CỠ CỔ TAY (KHÔNG LẶP LẠI BỐ CỤC 4 CARD, DỄ HIỂU NGAY) -->
+        <section class="wf-atelier-bar" aria-label="Kiểm Tra Độ Vừa Cổ Tay (Fit Advisor)">
+            <div class="wf-atelier-info">
+                <span class="section-eyebrow">Bespoke Wrist Sizing Atelier</span>
+                <h2 class="wf-atelier-title">Kiểm Tra Độ Vừa Cổ Tay (Fit Advisor)</h2>
+                <p class="wf-atelier-desc">Chọn nhanh chu vi cổ tay của bạn (hoặc tự kéo thước đo) để lọc mẫu vừa vặn và thử 3D.</p>
+            </div>
+
+            <div class="wf-atelier-controls">
+                <div class="wf-quick-pills">
+                    <button type="button" class="wf-quick-pill wf-open-trigger" data-cm="15.2">
+                        <strong>15.2 cm</strong>
+                        <span>Tay nhỏ / Nữ</span>
+                    </button>
+                    <button type="button" class="wf-quick-pill wf-open-trigger" data-cm="16.5">
+                        <strong>16.5 cm</strong>
+                        <span>Nam TB Châu Á</span>
+                    </button>
+                    <button type="button" class="wf-quick-pill wf-open-trigger" data-cm="17.8">
+                        <strong>17.8 cm</strong>
+                        <span>Cổ tay đầm</span>
+                    </button>
+                </div>
+
+                <button type="button" class="wf-primary-btn wf-open-trigger" data-cm="16.5">
+                    &#9711; Đo Cổ Tay &amp; Thử 3D &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. ĐỒNG HỒ NAM TUYỂN CHỌN -->
+        <section>
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow">Gentlemen's Timepieces</span>
+                    <h2 class="section-title">Đồng Hồ Nam Tuyển Chọn</h2>
+                </div>
+                <a href="#" class="section-view-all">Xem tất cả đồng hồ nam &rarr;</a>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-thumb-wrap">
+                        <span class="badge-auth-tag">Chính Hãng</span>
+                        <div class="watch-svg-placeholder"></div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">ROLEX</span>
+                        <h3 class="product-title"><a href="#">Rolex Datejust 36 Steel &amp; Gold</a></h3>
+                        <div class="product-spec-meta">&#8960; Mặt: 36 mm &bull; Càng: 43 mm</div>
+                        <div class="product-price-box">
+                            <span class="price-current">345.000.000 đ</span>
+                        </div>
+                        <div class="stock-status in-stock">&#9679; Sẵn hàng (3 chiếc)</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn-view-detail">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-thumb-wrap">
+                        <span class="badge-auth-tag">Chính Hãng</span>
+                        <div class="watch-svg-placeholder"></div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">SEIKO</span>
+                        <h3 class="product-title"><a href="#">Seiko Presage Cocktail Time 40.5mm</a></h3>
+                        <div class="product-spec-meta">&#8960; Mặt: 40.5 mm &bull; Càng: 47.5 mm</div>
+                        <div class="product-price-box">
+                            <span class="price-current">12.450.000 đ</span>
+                            <span class="price-original">14.200.000 đ</span>
+                        </div>
+                        <div class="stock-status in-stock">&#9679; Sẵn hàng (8 chiếc)</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn-view-detail">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-thumb-wrap">
+                        <span class="badge-auth-tag">Chính Hãng</span>
+                        <div class="watch-svg-placeholder"></div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">CITIZEN</span>
+                        <h3 class="product-title"><a href="#">Citizen Tsuyosa Automatic 40mm</a></h3>
+                        <div class="product-spec-meta">&#8960; Mặt: 40 mm &bull; Càng: 45 mm</div>
+                        <div class="product-price-box">
+                            <span class="price-current">10.890.000 đ</span>
+                        </div>
+                        <div class="stock-status in-stock">&#9679; Sẵn hàng (5 chiếc)</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn-view-detail">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-thumb-wrap">
+                        <span class="badge-auth-tag">Chính Hãng</span>
+                        <div class="watch-svg-placeholder"></div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">CASIO</span>
+                        <h3 class="product-title"><a href="#">Casio Edifice Sapphire Chrono 41mm</a></h3>
+                        <div class="product-spec-meta">&#8960; Mặt: 41 mm &bull; Càng: 48 mm</div>
+                        <div class="product-price-box">
+                            <span class="price-current">4.950.000 đ</span>
+                            <span class="price-original">5.600.000 đ</span>
+                        </div>
+                        <div class="stock-status in-stock">&#9679; Sẵn hàng (12 chiếc)</div>
+                        <div class="product-actions">
+                            <a href="#" class="btn-view-detail">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL HIỆN RA KHI BẤM VÀO NÚT / CỠ CỔ TAY -->
+    <div class="wf-modal-backdrop" id="wfModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="wfModalTitle">
+        <div class="wf-modal-dialog">
+            <section class="wrist-finder-section" id="wristFinderSection">
+                <button type="button" class="wf-modal-close" id="wfCloseModalBtn" aria-label="Đóng bảng đo cổ tay">&#10005; Đóng</button>
+
+                <div class="wrist-finder-top">
+                    <div>
+                        <span class="wf-eyebrow">&#8982; Bespoke Wrist Sizing Atelier &bull; Tư Vấn Size Chuẩn Thụy Sĩ</span>
+                        <h2 class="wf-title" id="wfModalTitle">Kiểm Tra Độ Vừa Cổ Tay (Fit Advisor)</h2>
+                        <p class="wf-desc">
+                            Mỗi mẫu đồng hồ chính hãng sở hữu một đường kính mặt cố định. Hãy kéo thanh đo theo chu vi cổ tay thật của bạn để hệ thống quy đổi bề ngang cổ tay (mm) và gợi ý những tuyệt tác vừa vặn nhất.
+                        </p>
+
+                        <div class="wf-slider-card">
+                            <div class="wf-slider-header">
+                                <label for="wfWristRange" class="wf-slider-label">Chu vi cổ tay của bạn (đo sát mắt cá cổ tay):</label>
+                                <span class="wf-cm-readout" id="wfCmReadout">16.5 cm</span>
+                            </div>
+                            <input type="range" id="wfWristRange" class="wf-range-input" min="13.5" max="21.5" step="0.1" value="16.5" />
+                            <div class="wf-quick-presets" id="wfPresetChips">
+                                <button type="button" class="wf-preset-chip" data-cm="14.2">14.2 cm (Nữ nhỏ)</button>
+                                <button type="button" class="wf-preset-chip" data-cm="15.2">15.2 cm (Nữ TB / Nam nhỏ)</button>
+                                <button type="button" class="wf-preset-chip active" data-cm="16.5">16.5 cm (Nam TB Châu Á)</button>
+                                <button type="button" class="wf-preset-chip" data-cm="17.8">17.8 cm (Nam cổ tay đầm)</button>
+                                <button type="button" class="wf-preset-chip" data-cm="19.2">19.2 cm (Cổ tay lớn)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wf-metrics-box">
+                        <div class="wf-kpi-grid">
+                            <div class="wf-kpi-item">
+                                <span>Bề ngang mặt cổ tay quy đổi</span>
+                                <strong id="wfWristWidthMm">~54.1 mm</strong>
+                            </div>
+                            <div class="wf-kpi-item">
+                                <span>Đường kính mặt lý tưởng</span>
+                                <strong id="wfIdealDiaRange">33 – 39 mm</strong>
+                            </div>
+                            <div class="wf-kpi-item">
+                                <span>Chiều dài càng (Lug-to-Lug) đẹp</span>
+                                <strong id="wfIdealLugRange">39 – 46 mm</strong>
+                            </div>
+                            <div class="wf-kpi-item">
+                                <span>Kết quả khớp tại KevLouis</span>
+                                <strong id="wfMatchCountKpi">0 mẫu</strong>
+                            </div>
+                        </div>
+                        <div class="wf-guide-tip">
+                            <b>Mẹo tự đo cổ tay 15 giây:</b> Quấn thước dây hoặc một dải giấy nhỏ ôm vừa khít vị trí đeo đồng hồ, đánh dấu điểm giao nhau rồi đo chiều dài bằng thước kẻ (cm).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wf-filter-bar">
+                    <div class="wf-filter-group" id="wfGenderGroup">
+                        <span class="wf-filter-label">Đối tượng:</span>
+                        <button type="button" class="wf-filter-btn active" data-gender="all">Tất cả</button>
+                        <button type="button" class="wf-filter-btn" data-gender="1">Đồng hồ Nam</button>
+                        <button type="button" class="wf-filter-btn" data-gender="2">Đồng hồ Nữ</button>
+                        <button type="button" class="wf-filter-btn" data-gender="0">Unisex</button>
+                    </div>
+                    <div class="wf-filter-group" id="wfFitModeGroup">
+                        <span class="wf-filter-label">Độ ôm cổ tay:</span>
+                        <button type="button" class="wf-filter-btn active" data-fitmode="recommended">Phù hợp nhất (Chuẩn + Thể thao gọn)</button>
+                        <button type="button" class="wf-filter-btn" data-fitmode="golden">Chỉ Tỷ lệ vàng (72% – 85%)</button>
+                    </div>
+                    <div class="wf-result-count">
+                        Đang gợi ý <b id="wfResultCountText">0</b> đồng hồ hợp cổ tay <b id="wfResultCmText">16.5 cm</b>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="wfRecommendedGrid"></div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var SAMPLE_WATCHES = [
+                { id: 1, title: 'Rolex Datejust 36 Steel & Gold', brand: 'ROLEX', gender: 1, dia: 36, l2l: 43, price: 345000000, orig: 345000000, disc: 0, stock: 3 },
+                { id: 2, title: 'Rolex Submariner Date 41mm', brand: 'ROLEX', gender: 1, dia: 41, l2l: 48, price: 398000000, orig: 398000000, disc: 0, stock: 2 },
+                { id: 3, title: 'Seiko Presage Cocktail Time 38.5mm', brand: 'SEIKO', gender: 1, dia: 38.5, l2l: 45.4, price: 11800000, orig: 13200000, disc: 11, stock: 6 },
+                { id: 4, title: 'Seiko Lukia Lady Diamond 28mm', brand: 'SEIKO', gender: 2, dia: 28, l2l: 34, price: 14500000, orig: 14500000, disc: 0, stock: 4 },
+                { id: 5, title: 'Citizen Tsuyosa Automatic 40mm', brand: 'CITIZEN', gender: 1, dia: 40, l2l: 45, price: 10890000, orig: 10890000, disc: 0, stock: 5 },
+                { id: 6, title: 'Citizen Eco-Drive Classic 32mm', brand: 'CITIZEN', gender: 2, dia: 32, l2l: 37.5, price: 6200000, orig: 7100000, disc: 13, stock: 7 },
+                { id: 7, title: 'Grand Seiko Heritage 37mm', brand: 'GRAND SEIKO', gender: 0, dia: 37, l2l: 44, price: 118000000, orig: 118000000, disc: 0, stock: 2 },
+                { id: 8, title: 'Casio Edifice Sapphire 41mm', brand: 'CASIO', gender: 1, dia: 41, l2l: 48, price: 4950000, orig: 5600000, disc: 12, stock: 12 },
+                { id: 9, title: 'Casio Sheen Rose Gold 34mm', brand: 'CASIO', gender: 2, dia: 34, l2l: 39.5, price: 3850000, orig: 4300000, disc: 10, stock: 9 }
+            ];
+
+            var state = { wristCm: 16.5, gender: 'all', fitMode: 'recommended' };
+
+            function byId(id) { return document.getElementById(id); }
+            function formatVnd(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' đ'; }
+            function formatMm(v) { var r = Math.round(v * 10) / 10; return (r % 1 === 0) ? r.toFixed(0) : r.toFixed(1); }
+
+            function evaluateWatchFit(w, wristWidthMm) {
+                var ratio = w.l2l / wristWidthMm;
+                var pct = Math.round(ratio * 100);
+                var dist = Math.abs(ratio - 0.785);
+                var score = (ratio >= 0.72 && ratio <= 0.85)
+                    ? Math.round(100 - (dist / 0.065) * 8)
+                    : Math.round(88 - Math.abs(ratio - 0.785) * 100);
+
+                var tier = 'out', badgeText = '', badgeClass = '', noteText = '';
+                if (ratio >= 0.72 && ratio <= 0.85) {
+                    tier = 'golden';
+                    badgeText = '✓ Vừa vặn hoàn hảo (' + score + '/100)';
+                    badgeClass = 'perfect';
+                    noteText = '★ Chuẩn Tỷ lệ vàng (' + pct + '% cổ tay) — càng ' + formatMm(w.l2l) + ' mm ôm gọn đẹp nhất';
+                } else if (ratio > 0.85 && ratio <= 0.93) {
+                    tier = 'sport';
+                    badgeText = '⚡ Đậm chất thể thao (' + pct + '%)';
+                    badgeClass = 'sport';
+                    noteText = '● Phong cách Sport nổi bật (' + formatMm(w.l2l) + ' mm / ' + formatMm(wristWidthMm) + ' mm)';
+                } else if (ratio >= 0.64 && ratio < 0.72) {
+                    tier = 'dress';
+                    badgeText = '✦ Thanh lịch gọn tay (' + pct + '%)';
+                    badgeClass = 'dress';
+                    noteText = '● Dáng Dress Watch tinh tế (' + pct + '% cổ tay), gọn dưới tay áo sơ mi';
+                }
+
+                return { watch: w, ratio: ratio, pct: pct, dist: dist, tier: tier, badgeText: badgeText, badgeClass: badgeClass, noteText: noteText };
+            }
+
+            function renderRecommendations() {
+                var wristWidthMm = (state.wristCm * 10) / 3.05;
+                var idealLugMin = Math.round(wristWidthMm * 0.72);
+                var idealLugMax = Math.round(wristWidthMm * 0.85);
+                var idealDiaMin = Math.max(22, Math.round(idealLugMin / 1.17));
+                var idealDiaMax = Math.min(50, Math.round(idealLugMax / 1.17));
+
+                byId('wfCmReadout').textContent = state.wristCm.toFixed(1) + ' cm';
+                byId('wfWristWidthMm').textContent = '~' + formatMm(wristWidthMm) + ' mm';
+                byId('wfIdealDiaRange').textContent = idealDiaMin + ' – ' + idealDiaMax + ' mm';
+                byId('wfIdealLugRange').textContent = idealLugMin + ' – ' + idealLugMax + ' mm';
+                byId('wfResultCmText').textContent = state.wristCm.toFixed(1) + ' cm';
+
+                var matches = SAMPLE_WATCHES.filter(function (w) {
+                    return state.gender === 'all' || String(w.gender) === state.gender;
+                }).map(function (w) {
+                    return evaluateWatchFit(w, wristWidthMm);
+                }).filter(function (ev) {
+                    return state.fitMode === 'golden' ? ev.tier === 'golden' : ev.tier !== 'out';
+                }).sort(function (a, b) {
+                    var rA = a.tier === 'golden' ? 0 : 1;
+                    var rB = b.tier === 'golden' ? 0 : 1;
+                    return rA !== rB ? rA - rB : a.dist - b.dist;
+                });
+
+                byId('wfMatchCountKpi').textContent = matches.length + ' mẫu';
+                byId('wfResultCountText').textContent = matches.length;
+
+                var grid = byId('wfRecommendedGrid');
+                if (matches.length === 0) {
+                    grid.innerHTML = '<div class="wf-empty-box">Chưa có mẫu nào trong bộ lọc này khớp với cổ tay <b>' + state.wristCm.toFixed(1) + ' cm</b>. Hãy thử chọn <b>"Tất cả"</b> hoặc <b>"Phù hợp nhất"</b>.</div>';
+                    return;
+                }
+
+                grid.innerHTML = matches.map(function (m) {
+                    var item = m.watch;
+                    return '<div class="product-card">' +
+                        '<div class="product-thumb-wrap">' +
+                            '<span class="wf-badge-fit ' + m.badgeClass + '">' + m.badgeText + '</span>' +
+                            '<div class="watch-svg-placeholder"></div>' +
+                        '</div>' +
+                        '<div class="product-info">' +
+                            '<span class="product-brand">' + item.brand + '</span>' +
+                            '<h3 class="product-title"><a href="#">' + item.title + '</a></h3>' +
+                            '<div class="product-spec-meta">&#8960; Mặt: <b>' + formatMm(item.dia) + ' mm</b> &bull; Càng: <b>' + formatMm(item.l2l) + ' mm</b></div>' +
+                            '<div class="wf-card-fit-highlight">' + m.noteText + '</div>' +
+                            '<div class="product-price-box">' +
+                                '<span class="price-current">' + formatVnd(item.price) + '</span>' +
+                                (item.orig > item.price ? '<span class="price-original">' + formatVnd(item.orig) + '</span>' : '') +
+                            '</div>' +
+                            '<div class="stock-status in-stock">&#9679; Sẵn hàng (' + item.stock + ' chiếc)</div>' +
+                            '<div class="product-actions">' +
+                                '<a href="#" class="wf-btn-tryon3d">&#9711; Thử Cổ Tay 3D</a>' +
+                                '<a href="#" class="btn-view-detail">Chi tiết</a>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            function syncPresetChips(cm) {
+                document.querySelectorAll('#wfPresetChips .wf-preset-chip').forEach(function (chip) {
+                    var c = parseFloat(chip.getAttribute('data-cm'));
+                    chip.classList.toggle('active', Math.abs(c - cm) < 0.16);
+                });
+            }
+
+            function openModal(presetCm) {
+                if (typeof presetCm === 'number' && !isNaN(presetCm)) {
+                    state.wristCm = presetCm;
+                    byId('wfWristRange').value = state.wristCm.toFixed(1);
+                    syncPresetChips(state.wristCm);
+                    renderRecommendations();
+                }
+                byId('wfModalBackdrop').classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                byId('wfModalBackdrop').classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.wf-open-trigger').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var cm = parseFloat(this.getAttribute('data-cm'));
+                    openModal(cm);
+                });
+            });
+
+            byId('wfCloseModalBtn').addEventListener('click', closeModal);
+            byId('wfModalBackdrop').addEventListener('click', function (e) {
+                if (e.target === this) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            byId('wfWristRange').addEventListener('input', function () {
+                state.wristCm = parseFloat(this.value) || 16.5;
+                syncPresetChips(state.wristCm);
+                renderRecommendations();
+            });
+
+            document.querySelectorAll('#wfPresetChips .wf-preset-chip').forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    state.wristCm = parseFloat(this.getAttribute('data-cm')) || 16.5;
+                    byId('wfWristRange').value = state.wristCm.toFixed(1);
+                    syncPresetChips(state.wristCm);
+                    renderRecommendations();
+                });
+            });
+
+            document.querySelectorAll('#wfGenderGroup .wf-filter-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('#wfGenderGroup .wf-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+                    this.classList.add('active');
+                    state.gender = this.getAttribute('data-gender');
+                    renderRecommendations();
+                });
+            });
+
+            document.querySelectorAll('#wfFitModeGroup .wf-filter-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('#wfFitModeGroup .wf-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+                    this.classList.add('active');
+                    state.fitMode = this.getAttribute('data-fitmode');
+                    renderRecommendations();
+                });
+            });
+
+            renderRecommendations();
+        })();
+    </script>
+</body>
+</html>

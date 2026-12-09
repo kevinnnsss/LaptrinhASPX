@@ -1022,11 +1022,12 @@ img {
     gap: 10px;
 }
 
-.brand-bar-title span {
+.brand-bar-title span:not(.section-eyebrow) {
     font-family: var(--font-serif);
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 700;
     color: var(--obsidian);
+    line-height: 1.15;
 }
 
 .brand-bar-grid {
@@ -4621,4 +4622,194 @@ img {
     border-radius: 14px;
     color: #E2E8F0;
 }
+
+/* Thanh chọn nhanh Kiểm Tra Độ Vừa Cổ Tay (Fit Advisor) */
+.wf-atelier-bar {
+    background: var(--white);
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    border-left: 4px solid var(--gold-color);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 26px 0 38px;
+    box-shadow: 0 4px 14px rgba(15, 19, 28, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.wf-atelier-info {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.wf-atelier-title {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--obsidian);
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.wf-atelier-desc {
+    font-size: 13px;
+    color: var(--gray-text);
+}
+
+.wf-atelier-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.wf-quick-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.wf-quick-pill {
+    cursor: pointer;
+    font-family: inherit;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    color: var(--obsidian);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.25;
+    transition: var(--transition);
+}
+
+.wf-quick-pill strong {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--obsidian);
+}
+
+.wf-quick-pill span {
+    font-size: 10.5px;
+    color: var(--gray-text);
+}
+
+.wf-quick-pill:hover {
+    border-color: var(--gold-color);
+    background: #FFFBF2;
+    transform: translateY(-1px);
+}
+
+.wf-primary-btn {
+    cursor: pointer;
+    font-family: inherit;
+    background: linear-gradient(135deg, #0F131C 0%, #1F2937 100%);
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-color);
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px rgba(15, 19, 28, 0.14);
+    transition: var(--transition);
+}
+
+.wf-primary-btn:hover {
+    background: linear-gradient(135deg, #C5A059 0%, #A67E33 100%);
+    color: #0B0D10;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 560px) {
+    .wf-atelier-bar {
+        padding: 16px;
+    }
+}
+
+.wf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(7, 10, 16, 0.78);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 28px 16px;
+    overflow-y: auto;
+}
+
+.wf-modal-backdrop.open {
+    display: flex;
+    animation: wfFadeIn 0.2s ease-out;
+}
+
+@keyframes wfFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.wf-modal-dialog {
+    width: 100%;
+    max-width: 1180px;
+    position: relative;
+    animation: wfSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wfSlideUp {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wf-modal-dialog .wrist-finder-section {
+    margin: 0;
+    position: relative;
+}
+
+.wf-modal-dialog .wf-metrics-box {
+    margin-top: 28px;
+}
+
+.wf-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 5;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #F8FAFC;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.wf-modal-close:hover {
+    background: rgba(197, 160, 89, 0.25);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+}
+
+@media (max-width: 940px) {
+    .wf-modal-dialog .wf-metrics-box {
+        margin-top: 0;
+    }
+}
+
 
