@@ -29,6 +29,7 @@
         dialMat: null,
         photoBezelMat: null,
         texCache: {},
+        studioEnv: null,
         profile: null,
         baseDist: 108,
         clock: null,
@@ -226,25 +227,32 @@
         return tex;
     }
 
+    function setTexSRGB(t) {
+        if (!t) return t;
+        if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+        else if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
+        return t;
+    }
+
+    function srgbColor(val) {
+        var c = new THREE.Color(val);
+        if (!THREE.SRGBColorSpace && c.convertSRGBToLinear) c.convertSRGBToLinear();
+        return c;
+    }
+
     // =========================================================================
-    // 2. DIAL & BEZEL TEXTURE LOADER (REALTIME CLEANED vs 10:10 PHOTO)
+    // 2. DIAL & BEZEL TEXTURE LOADER (1024PX REALTIME CLEANED vs 10:10 STUDIO)
     // =========================================================================
     function loadCroppedDialFromPhoto(img, p) {
-        var iw = img.naturalWidth, ih = img.naturalHeight;
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
         var crop = p.photoCrop || { cx: 0.5, cy: 0.5, dialR: 0.21, bezelR: 0.26 };
         var dc = document.createElement('canvas');
-        dc.width = 512; dc.height = 512;
+        dc.width = 1024; dc.height = 1024;
         var dctx = dc.getContext('2d');
         var cx = crop.cx * iw, cy = crop.cy * ih;
-        if (crop.rectW && crop.rectH) {
-            var rw = crop.rectW * iw, rh = crop.rectH * ih;
-            dctx.drawImage(img, cx - rw / 2, cy - rh / 2, rw, rh, 0, 0, 512, 512);
-        } else {
-            var dr = crop.dialR * iw;
-            dctx.drawImage(img, cx - dr, cy - dr, dr * 2, dr * 2, 0, 0, 512, 512);
-        }
-        var tex = new THREE.CanvasTexture(dc);
-        tex.encoding = THREE.sRGBEncoding;
+        var dr = (crop.dialR || 0.20) * iw;
+        dctx.drawImage(img, cx - dr, cy - dr, dr * 2, dr * 2, 0, 0, 1024, 1024);
+        var tex = setTexSRGB(new THREE.CanvasTexture(dc));
         tex.anisotropy = 8;
         return tex;
     }
@@ -252,21 +260,21 @@
     function buildBezelTextureFromPhoto(img, p) {
         var crop = p.photoCrop || {};
         if (!crop.bezelR) return null;
-        var iw = img.naturalWidth, ih = img.naturalHeight;
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
         var bc = document.createElement('canvas');
-        bc.width = 512; bc.height = 512;
+        bc.width = 1024; bc.height = 1024;
         var bctx = bc.getContext('2d');
         var br = crop.bezelR * iw;
-        bctx.drawImage(img, crop.cx * iw - br, crop.cy * ih - br, br * 2, br * 2, 0, 0, 512, 512);
+        bctx.drawImage(img, crop.cx * iw - br, crop.cy * ih - br, br * 2, br * 2, 0, 0, 1024, 1024);
 
         if (p.bezelType === 'photo-bezel-octagon') {
             try {
-                var imgD = bctx.getImageData(0, 0, 512, 512), dd = imgD.data;
-                for (var py = 0; py < 512; py++) {
-                    for (var px = 0; px < 512; px++) {
-                        var dx = px - 256, dy = py - 256;
-                        if (dx * dx + dy * dy > 218 * 218) {
-                            var ii = (py * 512 + px) * 4;
+                var imgD = bctx.getImageData(0, 0, 1024, 1024), dd = imgD.data;
+                for (var py = 0; py < 1024; py++) {
+                    for (var px = 0; px < 1024; px++) {
+                        var dx = px - 512, dy = py - 512;
+                        if (dx * dx + dy * dy > 436 * 436) {
+                            var ii = (py * 1024 + px) * 4;
                             if (dd[ii] > 185 && dd[ii + 1] > 185 && dd[ii + 2] > 185) {
                                 dd[ii] = 20; dd[ii + 1] = 24; dd[ii + 2] = 30;
                             }
@@ -277,10 +285,17 @@
             } catch (e) { /* Ignore if canvas tainted on unexpected remote image */ }
         }
 
-        var bezTex = new THREE.CanvasTexture(bc);
-        bezTex.encoding = THREE.sRGBEncoding;
+        var bezTex = setTexSRGB(new THREE.CanvasTexture(bc));
         bezTex.anisotropy = 8;
         return bezTex;
+    }
+
+    function makeImgTexture(imgEl) {
+        var t = new THREE.Texture(imgEl);
+        t.needsUpdate = true;
+        setTexSRGB(t);
+        t.anisotropy = 8;
+        return t;
     }
 
     function loadWatchTextures(p, faceMode, onReady) {
@@ -290,50 +305,71 @@
             return;
         }
 
+        var refSrc = p.studioPhotoUrl || p.imageUrl;
+        function finishWithRefPhoto(photoImg) {
+            var resolveBezel = function (cb) {
+                if (p.cleanBezelUrl) {
+                    var bImg = new Image();
+                    bImg.crossOrigin = 'anonymous';
+                    bImg.onload = function () { cb(makeImgTexture(bImg)); };
+                    bImg.onerror = function () { cb(photoImg ? buildBezelTextureFromPhoto(photoImg, p) : null); };
+                    bImg.src = p.cleanBezelUrl;
+                } else {
+                    cb(photoImg ? buildBezelTextureFromPhoto(photoImg, p) : null);
+                }
+            };
+
+            resolveBezel(function (bezelTex) {
+                if (faceMode === 'realtime' && p.cleanDialUrl) {
+                    var cleanImg = new Image();
+                    cleanImg.crossOrigin = 'anonymous';
+                    cleanImg.onload = function () {
+                        var dialTex = makeImgTexture(cleanImg);
+                        viewer.texCache[key] = { dial: dialTex, bezel: bezelTex };
+                        onReady(dialTex, bezelTex);
+                    };
+                    cleanImg.onerror = function () {
+                        var fallbackDial = photoImg ? loadCroppedDialFromPhoto(photoImg, p) : null;
+                        viewer.texCache[key] = { dial: fallbackDial, bezel: bezelTex };
+                        onReady(fallbackDial, bezelTex);
+                    };
+                    cleanImg.src = p.cleanDialUrl;
+                } else {
+                    var photoDial = photoImg ? loadCroppedDialFromPhoto(photoImg, p) : null;
+                    viewer.texCache[key] = { dial: photoDial, bezel: bezelTex };
+                    onReady(photoDial, bezelTex);
+                }
+            });
+        }
+
         var photoImg = new Image();
         photoImg.crossOrigin = 'anonymous';
-        photoImg.onload = function () {
-            var bezelTex = buildBezelTextureFromPhoto(photoImg, p);
-            if (faceMode === 'realtime' && p.cleanDialUrl) {
-                var cleanImg = new Image();
-                cleanImg.crossOrigin = 'anonymous';
-                cleanImg.onload = function () {
-                    var dialTex = new THREE.Texture(cleanImg);
-                    dialTex.needsUpdate = true;
-                    dialTex.encoding = THREE.sRGBEncoding;
-                    dialTex.anisotropy = 8;
-                    viewer.texCache[key] = { dial: dialTex, bezel: bezelTex };
-                    onReady(dialTex, bezelTex);
-                };
-                cleanImg.onerror = function () {
-                    var fallbackDial = loadCroppedDialFromPhoto(photoImg, p);
-                    viewer.texCache[key] = { dial: fallbackDial, bezel: bezelTex };
-                    onReady(fallbackDial, bezelTex);
-                };
-                cleanImg.src = p.cleanDialUrl;
+        photoImg.onload = function () { finishWithRefPhoto(photoImg); };
+        photoImg.onerror = function () {
+            if (p.studioPhotoUrl && p.imageUrl && refSrc !== p.imageUrl) {
+                var fbImg = new Image();
+                fbImg.crossOrigin = 'anonymous';
+                fbImg.onload = function () { finishWithRefPhoto(fbImg); };
+                fbImg.onerror = function () { finishWithRefPhoto(null); };
+                fbImg.src = p.imageUrl;
             } else {
-                var photoDial = loadCroppedDialFromPhoto(photoImg, p);
-                viewer.texCache[key] = { dial: photoDial, bezel: bezelTex };
-                onReady(photoDial, bezelTex);
+                finishWithRefPhoto(null);
             }
         };
-        photoImg.onerror = function () {
-            onReady(null, null);
-        };
-        photoImg.src = p.imageUrl;
+        photoImg.src = refSrc;
     }
 
     // =========================================================================
-    // 3. MATERIAL FACTORY
+    // 3. MATERIAL FACTORY (TRUE SRGB + METALLIC-ONLY HDRI ENVMAP)
     // =========================================================================
-    function createMaterialSet(p, brushedMap) {
+    function createMaterialSet(p, brushedMap, envMap) {
         var palette = {
-            steel:        { base: 0xDCE1E8, polish: 0xF3F6FA, metalness: 0.88, rough: 0.26 },
-            titanium:     { base: 0xD2D6DC, polish: 0xECEFF3, metalness: 0.84, rough: 0.24 },
-            yellowgold:   { base: 0xE8C468, polish: 0xFFE38C, metalness: 0.86, rough: 0.20 },
-            rosegold:     { base: 0xE6AD92, polish: 0xFAD2BC, metalness: 0.86, rough: 0.20 },
-            'resin-black':{ base: 0x121418, polish: 0x181B20, metalness: 0.02, rough: 0.82 },
-            'resin-navy': { base: 0x141A24, polish: 0x1B2230, metalness: 0.02, rough: 0.78 }
+            steel:        { base: 0xD8DDE4, polish: 0xEEF2F7, metalness: 0.90, rough: 0.24 },
+            titanium:     { base: 0xC6CCD3, polish: 0xE4E8EE, metalness: 0.86, rough: 0.24 },
+            yellowgold:   { base: 0xEDBE4D, polish: 0xFFE07D, metalness: 0.90, rough: 0.18 },
+            rosegold:     { base: 0xE39B74, polish: 0xF7C6AB, metalness: 0.90, rough: 0.18 },
+            'resin-black':{ base: 0x15181E, polish: 0x1B1F27, metalness: 0.04, rough: 0.76 },
+            'resin-navy': { base: 0x162032, polish: 0x1D2940, metalness: 0.04, rough: 0.74 }
         };
 
         var cs = palette[p.caseMetal] || palette.steel;
@@ -341,151 +377,297 @@
         var crs = palette[p.crownMetal] || bs;
         var isRes = (p.caseMetal === 'resin-black' || p.caseMetal === 'resin-navy');
         var bRes = (p.bezelMetal && p.bezelMetal.indexOf('resin') === 0);
+        var mEnv = envMap || null;
 
         return {
+            envMap: mEnv,
             caseBrushed: new THREE.MeshStandardMaterial({
-                color: cs.base, metalness: cs.metalness, roughness: cs.rough,
+                color: srgbColor(cs.base), metalness: cs.metalness, roughness: cs.rough,
                 bumpMap: isRes ? null : brushedMap, bumpScale: isRes ? 0 : 0.04,
-                envMapIntensity: isRes ? 0.15 : 1.15
+                envMap: isRes ? null : mEnv, envMapIntensity: isRes ? 0.0 : 1.25
             }),
             casePolish: new THREE.MeshStandardMaterial({
-                color: cs.polish, metalness: isRes ? 0.04 : 0.88, roughness: isRes ? 0.68 : 0.15,
-                envMapIntensity: isRes ? 0.18 : 1.25
+                color: srgbColor(cs.polish), metalness: isRes ? 0.05 : 0.92, roughness: isRes ? 0.70 : 0.15,
+                envMap: isRes ? null : mEnv, envMapIntensity: isRes ? 0.0 : 1.35
             }),
             bezelPolish: new THREE.MeshStandardMaterial({
-                color: bs.polish, metalness: bRes ? 0.04 : 0.88, roughness: bRes ? 0.72 : 0.14,
-                envMapIntensity: bRes ? 0.18 : 1.25
+                color: srgbColor(bs.polish), metalness: bRes ? 0.05 : 0.92, roughness: bRes ? 0.72 : 0.14,
+                envMap: bRes ? null : mEnv, envMapIntensity: bRes ? 0.0 : 1.35
             }),
             bezelBrushed: new THREE.MeshStandardMaterial({
-                color: bs.base, metalness: bRes ? 0.02 : 0.86, roughness: bRes ? 0.82 : 0.26,
-                envMapIntensity: bRes ? 0.15 : 1.15
+                color: srgbColor(bs.base), metalness: bRes ? 0.04 : 0.88, roughness: bRes ? 0.78 : 0.25,
+                envMap: bRes ? null : mEnv, envMapIntensity: bRes ? 0.0 : 1.20
             }),
             crownMat: new THREE.MeshStandardMaterial({
-                color: crs.polish, metalness: 0.88, roughness: 0.16, envMapIntensity: 1.25
+                color: srgbColor(crs.polish), metalness: 0.92, roughness: 0.15,
+                envMap: mEnv, envMapIntensity: 1.35
             }),
             roseAccent: new THREE.MeshStandardMaterial({
-                color: 0xF5C2AA, metalness: 0.88, roughness: 0.15, envMapIntensity: 1.25
+                color: srgbColor(0xE8A37E), metalness: 0.92, roughness: 0.15,
+                envMap: mEnv, envMapIntensity: 1.35
             }),
             steelBuckle: new THREE.MeshStandardMaterial({
-                color: 0xE2E8F0, metalness: 0.88, roughness: 0.18, envMapIntensity: 1.25
+                color: srgbColor(0xDCE2EA), metalness: 0.90, roughness: 0.18,
+                envMap: mEnv, envMapIntensity: 1.30
             })
         };
     }
 
     // =========================================================================
-    // 4. REAL-TIME 3D HANDS & DIGITAL LCD OVERLAY
+    // 4. SCULPTED FACETED 3D HANDS & DIGITAL LCD OVERLAY
     // =========================================================================
-    function buildRealTimeHands(p, dialRadius, dialZ) {
+    function makeFacetedDauphineGeo(len, tailLen, maxW, height) {
+        var verts = [];
+        var addTri = function (a, b, c) {
+            verts.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+        };
+        var btL = [-maxW * 0.36, -tailLen, 0], btR = [maxW * 0.36, -tailLen, 0];
+        var mL  = [-maxW * 0.60, len * 0.10, 0], mR  = [maxW * 0.60, len * 0.10, 0];
+        var tip = [0, len, 0.02];
+        var spT = [0, -tailLen * 0.90, height], spM = [0, len * 0.12, height];
+        addTri(btL, mL, spM);
+        addTri(btL, spM, spT);
+        addTri(mL, tip, spM);
+        addTri(btR, spT, spM);
+        addTri(btR, spM, mR);
+        addTri(mR, spM, tip);
+        addTri(btR, mR, mL);
+        addTri(btR, mL, btL);
+        addTri(mR, tip, mL);
+        addTri(btL, spT, btR);
+
+        var geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+        geo.computeVertexNormals();
+        return geo;
+    }
+
+    function extrudeHandShape(shape, depth) {
+        return new THREE.ExtrudeGeometry(shape, {
+            depth: depth,
+            bevelEnabled: true,
+            bevelThickness: Math.min(0.06, depth * 0.32),
+            bevelSize: 0.05,
+            bevelSegments: 2,
+            curveSegments: 24
+        });
+    }
+
+    function buildRealTimeHands(p, dialRadius, dialZ, mats) {
         var grp = new THREE.Group();
         var pin = p.pinion || [0.5, 0.5];
         var offX = (pin[0] - 0.5) * dialRadius * 2;
         var offY = (0.5 - pin[1]) * dialRadius * 2;
-        grp.position.set(offX, offY, dialZ + 0.65);
+        grp.position.set(offX, offY, dialZ + 0.42);
 
+        var arch = p.handArchetype || 'dauphine-silver';
         var style = p.handStyle || 'dauphine';
-        var handColor = 0xF1F5F9;
-        if (style.indexOf('gold') === 0 || style === 'cathedral-gold') handColor = 0xF7D774;
-        if (style.indexOf('rosegold') === 0) handColor = 0xF3BBA0;
-        if (style === 'tank-black') handColor = 0x15181E;
-        if (style === 'presage-dauphine') handColor = 0x22467A;
+        var isBlue  = (arch === 'dauphine-blue' || style === 'presage-dauphine');
+        var isRose  = (arch === 'dauphine-rose' || arch === 'rolex-baton-rose' || arch === 'rolex-gmt' || arch === 'rolex-daytona' || style.indexOf('rosegold') === 0);
+        var isGold  = (arch === 'rolex-baton-gold' || arch === 'alpinist-cathedral' || style.indexOf('gold') === 0 || style === 'cathedral-gold');
+        var isBlack = (arch === 'tank-black' || style === 'tank-black');
 
+        var handColor = 0xECEFF5, handMetal = 0.94, handRough = 0.14;
+        if (isBlue)  { handColor = 0x103B7C; handRough = 0.15; }
+        else if (isRose)  { handColor = 0xE8A17A; }
+        else if (isGold)  { handColor = 0xF0C250; }
+        else if (isBlack) { handColor = 0x161B24; handMetal = 0.32; handRough = 0.22; }
+        else if (arch === 'gshock-sport') { handColor = 0xDCE2EC; handMetal = 0.55; handRough = 0.32; }
+
+        var mEnv = (mats && mats.envMap) ? mats.envMap : null;
         var hMat = new THREE.MeshStandardMaterial({
-            color: handColor,
-            metalness: style === 'tank-black' ? 0.35 : 0.90,
-            roughness: style === 'tank-black' ? 0.45 : 0.14,
-            envMapIntensity: 1.35
+            color: srgbColor(handColor),
+            metalness: handMetal,
+            roughness: handRough,
+            envMap: isBlack ? null : mEnv,
+            envMapIntensity: isBlack ? 0.0 : 1.45
         });
-        var lumeMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.25, metalness: 0.05 });
+        var lumeMat = new THREE.MeshStandardMaterial({
+            color: srgbColor(0xF4F9EE),
+            emissive: srgbColor(0xD4EBD5),
+            emissiveIntensity: 0.10,
+            roughness: 0.38,
+            metalness: 0.02
+        });
 
-        var secColor = handColor;
-        if (style === 'sport-red') secColor = 0xDC2626;
-        if (style === 'gs-dauphine-blue') secColor = 0x1D4ED8;
-        if (style === 'rosegold-chrono') secColor = 0xE6AD92;
-        var sMat = new THREE.MeshStandardMaterial({ color: secColor, metalness: 0.85, roughness: 0.16 });
-
-        var shiftRatio = Math.max(Math.abs(pin[0] - 0.5), Math.abs(pin[1] - 0.5));
-        var baseMax = (p.caseShape === 'tank-rect' || p.caseShape === 'tonneau-lady') ? (p.caseDia * 0.42) : (dialRadius * 0.86);
-        var maxLen = baseMax * Math.max(0.82, 1.0 - shiftRatio * 1.15);
-
+        var baseMax = (p.caseShape === 'tank-rect' || p.caseShape === 'tonneau-lady') ? (p.caseDia * 0.42) : (dialRadius * 0.88);
+        var maxLen  = baseMax;
         var hourLen = maxLen * 0.64;
-        var minLen = maxLen * 0.94;
-        var secLen = maxLen * 1.00;
+        var minLen  = maxLen * 0.93;
+        var secLen  = maxLen * 0.97;
 
         var hourPivot = new THREE.Group();
-        var minPivot = new THREE.Group();
-        var secPivot = new THREE.Group();
-        var gmtPivot = null;
+        var minPivot  = new THREE.Group();
+        var secPivot  = new THREE.Group();
+        var gmtPivot  = null;
 
         hourPivot.position.z = 0.0;
-        minPivot.position.z = 0.32;
-        secPivot.position.z = 0.64;
+        minPivot.position.z  = 0.34;
+        secPivot.position.z  = 0.66;
 
-        // Hour Hand
-        var hw = Math.max(0.75, maxLen * 0.085);
-        var hBlade = new THREE.Mesh(new THREE.BoxGeometry(hw, hourLen + maxLen * 0.16, 0.20), hMat);
-        hBlade.position.y = (hourLen - maxLen * 0.16) * 0.5;
-        hourPivot.add(hBlade);
+        if (arch === 'dauphine-blue' || arch === 'dauphine-silver' || arch === 'dauphine-rose' || arch === 'gs-dauphine') {
+            hourPivot.add(new THREE.Mesh(makeFacetedDauphineGeo(hourLen, maxLen * 0.18, maxLen * 0.074, 0.25), hMat));
+            minPivot.add(new THREE.Mesh(makeFacetedDauphineGeo(minLen, maxLen * 0.20, maxLen * 0.058, 0.22), hMat));
+        } else if (arch === 'rolex-mercedes' || arch === 'rolex-gmt') {
+            var mercR = maxLen * 0.132, mercY = hourLen * 0.65, hw = maxLen * 0.048;
+            var hShape = new THREE.Shape();
+            hShape.moveTo(-hw * 0.9, -maxLen * 0.17);
+            hShape.lineTo( hw * 0.9, -maxLen * 0.17);
+            hShape.lineTo( hw, mercY - mercR * 0.4);
+            hShape.lineTo( hw * 0.5, mercY + mercR * 0.7);
+            hShape.lineTo( 0, hourLen);
+            hShape.lineTo(-hw * 0.5, mercY + mercR * 0.7);
+            hShape.lineTo(-hw, mercY - mercR * 0.4);
+            hShape.closePath();
+            hourPivot.add(new THREE.Mesh(extrudeHandShape(hShape, 0.16), hMat));
+            var ringMesh = new THREE.Mesh(new THREE.RingGeometry(mercR * 0.78, mercR * 1.12, 28), hMat);
+            ringMesh.position.set(0, mercY, 0.22);
+            hourPivot.add(ringMesh);
+            var ringBacking = new THREE.Mesh(new THREE.CircleGeometry(mercR * 0.88, 24), lumeMat);
+            ringBacking.position.set(0, mercY, 0.14);
+            hourPivot.add(ringBacking);
+            [0, 120, 240].forEach(function (deg) {
+                var sp = new THREE.Mesh(new THREE.BoxGeometry(mercR * 0.18, mercR * 0.92, 0.08), hMat);
+                sp.position.set(
+                    Math.sin(deg * Math.PI / 180) * mercR * 0.45,
+                    mercY + Math.cos(deg * Math.PI / 180) * mercR * 0.45,
+                    0.20
+                );
+                sp.rotation.z = -deg * Math.PI / 180;
+                hourPivot.add(sp);
+            });
+            minPivot.add(new THREE.Mesh(makeFacetedDauphineGeo(minLen, maxLen * 0.18, maxLen * 0.058, 0.20), hMat));
+            var mlume = new THREE.Mesh(new THREE.BoxGeometry(maxLen * 0.036, minLen * 0.65, 0.06), lumeMat);
+            mlume.position.set(0, minLen * 0.46, 0.18);
+            minPivot.add(mlume);
 
-        if (style === 'rolex-mercedes' || style === 'rosegold-gmt') {
-            var merc = new THREE.Mesh(new THREE.TorusGeometry(hw * 1.25, hw * 0.24, 10, 24), hMat);
-            merc.position.y = hourLen * 0.68;
-            hourPivot.add(merc);
-            var mDisc = new THREE.Mesh(new THREE.CircleGeometry(hw * 1.15, 20), lumeMat);
-            mDisc.position.set(0, hourLen * 0.68, 0.11);
-            hourPivot.add(mDisc);
-        } else if (style === 'cathedral-gold') {
-            var cath = new THREE.Mesh(new THREE.OctahedronGeometry(hw * 1.2, 0), hMat);
-            cath.scale.set(1, 1.4, 0.22);
-            cath.position.y = hourLen * 0.66;
-            hourPivot.add(cath);
-        } else if (style !== 'tank-black' && style !== 'dauphine' && style !== 'gs-dauphine-blue' && style !== 'rosegold-dauphine') {
-            var hLume = new THREE.Mesh(new THREE.BoxGeometry(hw * 0.48, hourLen * 0.68, 0.08), lumeMat);
-            hLume.position.set(0, hourLen * 0.46, 0.12);
-            hourPivot.add(hLume);
-        }
-
-        // Minute Hand
-        var mw = Math.max(0.60, maxLen * 0.068);
-        var mBlade = new THREE.Mesh(new THREE.BoxGeometry(mw, minLen + maxLen * 0.18, 0.20), hMat);
-        mBlade.position.y = (minLen - maxLen * 0.18) * 0.5;
-        minPivot.add(mBlade);
-        if (style !== 'tank-black' && style !== 'dauphine' && style !== 'gs-dauphine-blue' && style !== 'rosegold-dauphine') {
-            var mLume = new THREE.Mesh(new THREE.BoxGeometry(mw * 0.48, minLen * 0.72, 0.08), lumeMat);
-            mLume.position.set(0, minLen * 0.48, 0.12);
-            minPivot.add(mLume);
-        }
-
-        // GMT 24h Arrow Hand
-        if (style === 'rosegold-gmt') {
-            gmtPivot = new THREE.Group();
-            gmtPivot.position.z = 0.16;
-            var gStem = new THREE.Mesh(new THREE.BoxGeometry(mw * 0.45, minLen * 0.88, 0.14), hMat);
-            gStem.position.y = minLen * 0.44;
-            var gTri = new THREE.Mesh(new THREE.ConeGeometry(hw * 1.1, hw * 1.6, 3), hMat);
-            gTri.position.y = minLen * 0.88;
-            gmtPivot.add(gStem, gTri);
-            grp.add(gmtPivot);
+            if (arch === 'rolex-gmt') {
+                gmtPivot = new THREE.Group();
+                gmtPivot.position.z = -0.15;
+                var gStem = new THREE.Mesh(new THREE.BoxGeometry(maxLen * 0.026, maxLen * 0.78, 0.10), hMat);
+                gStem.position.y = maxLen * 0.36;
+                gmtPivot.add(gStem);
+                var gTriShape = new THREE.Shape();
+                gTriShape.moveTo(-maxLen * 0.09, maxLen * 0.72);
+                gTriShape.lineTo( maxLen * 0.09, maxLen * 0.72);
+                gTriShape.lineTo(0, maxLen * 0.92);
+                gTriShape.closePath();
+                gmtPivot.add(new THREE.Mesh(extrudeHandShape(gTriShape, 0.12), hMat));
+                var gLume = new THREE.Mesh(new THREE.CircleGeometry(maxLen * 0.042, 3), lumeMat);
+                gLume.position.set(0, maxLen * 0.79, 0.16);
+                gmtPivot.add(gLume);
+                grp.add(gmtPivot);
+            }
+        } else if (arch === 'alpinist-cathedral') {
+            var chW = maxLen * 0.062, headR = maxLen * 0.125, headY = hourLen * 0.64;
+            hourPivot.add(new THREE.Mesh(makeFacetedDauphineGeo(hourLen, maxLen * 0.15, chW, 0.18), hMat));
+            var cRing = new THREE.Mesh(new THREE.RingGeometry(headR * 0.72, headR * 1.08, 24), hMat);
+            cRing.position.set(0, headY, 0.20);
+            hourPivot.add(cRing);
+            var cLume = new THREE.Mesh(new THREE.CircleGeometry(headR * 0.80, 20), lumeMat);
+            cLume.position.set(0, headY, 0.14);
+            hourPivot.add(cLume);
+            minPivot.add(new THREE.Mesh(makeFacetedDauphineGeo(minLen, maxLen * 0.16, maxLen * 0.052, 0.18), hMat));
+            var alLume = new THREE.Mesh(new THREE.BoxGeometry(maxLen * 0.028, minLen * 0.56, 0.06), lumeMat);
+            alLume.position.set(0, minLen * 0.44, 0.16);
+            minPivot.add(alLume);
+        } else if (arch === 'seiko-diver') {
+            var ashape = new THREE.Shape(), sw = maxLen * 0.052;
+            ashape.moveTo(-sw * 0.7, -maxLen * 0.15);
+            ashape.lineTo( sw * 0.7, -maxLen * 0.15);
+            ashape.lineTo( sw * 0.8, hourLen * 0.52);
+            ashape.lineTo( sw * 2.1, hourLen * 0.52);
+            ashape.lineTo(0, hourLen);
+            ashape.lineTo(-sw * 2.1, hourLen * 0.52);
+            ashape.lineTo(-sw * 0.8, hourLen * 0.52);
+            ashape.closePath();
+            hourPivot.add(new THREE.Mesh(extrudeHandShape(ashape, 0.18), hMat));
+            var aTri = new THREE.Shape();
+            aTri.moveTo(-sw * 1.35, hourLen * 0.58);
+            aTri.lineTo( sw * 1.35, hourLen * 0.58);
+            aTri.lineTo(0, hourLen * 0.89);
+            aTri.closePath();
+            var aTriMesh = new THREE.Mesh(new THREE.ShapeGeometry(aTri), lumeMat);
+            aTriMesh.position.z = 0.22;
+            hourPivot.add(aTriMesh);
+            var ms = new THREE.Shape(), mw = maxLen * 0.055;
+            ms.moveTo(-mw * 0.8, -maxLen * 0.17);
+            ms.lineTo( mw * 0.8, -maxLen * 0.17);
+            ms.lineTo( mw * 0.9, minLen * 0.80);
+            ms.lineTo(0, minLen);
+            ms.lineTo(-mw * 0.9, minLen * 0.80);
+            ms.closePath();
+            minPivot.add(new THREE.Mesh(extrudeHandShape(ms, 0.16), hMat));
+            var mBar = new THREE.Mesh(new THREE.BoxGeometry(mw * 0.95, minLen * 0.66, 0.06), lumeMat);
+            mBar.position.set(0, minLen * 0.48, 0.19);
+            minPivot.add(mBar);
+        } else {
+            var bwH = isBlack ? maxLen * 0.038 : maxLen * 0.060;
+            var bwM = isBlack ? maxLen * 0.032 : maxLen * 0.048;
+            hourPivot.add(new THREE.Mesh(makeFacetedDauphineGeo(hourLen, maxLen * 0.18, bwH, 0.20), hMat));
+            minPivot.add(new THREE.Mesh(makeFacetedDauphineGeo(minLen, maxLen * 0.19, bwM, 0.19), hMat));
+            if (!isBlack && arch !== 'rolex-baton-gold') {
+                var hl = new THREE.Mesh(new THREE.BoxGeometry(bwH * 0.46, hourLen * 0.62, 0.06), lumeMat);
+                hl.position.set(0, hourLen * 0.45, 0.16);
+                hourPivot.add(hl);
+                var ml = new THREE.Mesh(new THREE.BoxGeometry(bwM * 0.44, minLen * 0.68, 0.06), lumeMat);
+                ml.position.set(0, minLen * 0.47, 0.16);
+                minPivot.add(ml);
+            }
         }
 
         // Second Hand
-        if (p.movementRate !== 'anadigi') {
-            var sNeedle = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.24, maxLen * 0.022), secLen + maxLen * 0.28, 0.12), sMat);
-            sNeedle.position.y = (secLen - maxLen * 0.28) * 0.5;
+        var hasSecond = (p.movementRate !== 'anadigi' && !isBlack);
+        if (hasSecond) {
+            var sCol = (p.id === 1 || p.id === 12 || p.id === 20 || style === 'sport-red') ? 0xD93030 :
+                       (p.id === 5 || p.id === 16 || style === 'gs-dauphine-blue') ? 0x104088 : handColor;
+            var sMat = new THREE.MeshStandardMaterial({
+                color: srgbColor(sCol),
+                metalness: 0.86,
+                roughness: 0.18,
+                envMap: mEnv,
+                envMapIntensity: 1.35
+            });
+            var tailS = maxLen * 0.25;
+            var sNeedle = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.18, maxLen * 0.015), secLen + tailS, 0.09), sMat);
+            sNeedle.position.y = (secLen - tailS) * 0.5;
             secPivot.add(sNeedle);
 
-            if (style === 'rolex-mercedes' || style === 'rosegold-gmt' || style === 'seiko-diver') {
-                var lol = new THREE.Mesh(new THREE.CircleGeometry(hw * 0.72, 20), lumeMat);
-                lol.position.set(0, secLen * 0.72, 0.08);
-                secPivot.add(lol);
+            if (arch === 'rolex-mercedes' || arch === 'rolex-gmt' || arch === 'seiko-diver') {
+                var lolli = new THREE.Mesh(new THREE.CylinderGeometry(maxLen * 0.042, maxLen * 0.042, 0.10, 20), sMat);
+                lolli.rotation.x = Math.PI / 2;
+                lolli.position.y = (arch === 'seiko-diver') ? -tailS * 0.65 : secLen * 0.68;
+                secPivot.add(lolli);
+                var lolliLume = new THREE.Mesh(new THREE.CircleGeometry(maxLen * 0.030, 18), lumeMat);
+                lolliLume.position.set(0, lolli.position.y, 0.06);
+                secPivot.add(lolliLume);
+            } else if (p.id === 5) {
+                var dm = new THREE.Mesh(new THREE.BoxGeometry(maxLen * 0.055, maxLen * 0.055, 0.08), sMat);
+                dm.rotation.z = Math.PI / 4;
+                dm.position.y = -tailS * 0.72;
+                secPivot.add(dm);
+            } else {
+                var cw = new THREE.Mesh(new THREE.BoxGeometry(maxLen * 0.036, tailS * 0.55, 0.10), sMat);
+                cw.position.y = -tailS * 0.68;
+                secPivot.add(cw);
             }
             grp.add(secPivot);
+        } else {
+            secPivot = null;
         }
 
-        // Center Pinion Cap
-        var cap = new THREE.Mesh(new THREE.CylinderGeometry(Math.max(0.85, maxLen * 0.09), Math.max(0.95, maxLen * 0.10), 0.95, 24), hMat);
-        cap.rotation.x = Math.PI / 2;
-        cap.position.z = 0.42;
-        grp.add(hourPivot, minPivot, cap);
+        // Multi-Tier Precision Center Pinion Stack
+        var cMat = (mats && mats.crownMat) ? mats.crownMat : hMat;
+        var pRing1 = new THREE.Mesh(new THREE.CylinderGeometry(maxLen * 0.072, maxLen * 0.078, 0.42, 24), hMat);
+        pRing1.rotation.x = Math.PI / 2;
+        pRing1.position.z = 0.06;
+        var pRing2 = new THREE.Mesh(new THREE.CylinderGeometry(maxLen * 0.050, maxLen * 0.055, 0.44, 24), cMat);
+        pRing2.rotation.x = Math.PI / 2;
+        pRing2.position.z = 0.36;
+        var pCap = new THREE.Mesh(new THREE.CylinderGeometry(maxLen * 0.028, maxLen * 0.032, 0.34, 20), cMat);
+        pCap.rotation.x = Math.PI / 2;
+        pCap.position.z = hasSecond ? 0.68 : 0.48;
+        grp.add(hourPivot, minPivot, pRing1, pRing2, pCap);
 
         return { group: grp, hourPivot: hourPivot, minPivot: minPivot, secPivot: secPivot, gmtPivot: gmtPivot };
     }
@@ -579,13 +761,14 @@
 
         if (isLeather || isResin) {
             var sMat = new THREE.MeshStandardMaterial({
-                color: new THREE.Color(p.strapColor),
-                roughness: isResin ? 0.74 : (p.id === 5 ? 0.32 : 0.54),
-                metalness: 0.04,
+                color: srgbColor(p.strapColor),
+                roughness: isResin ? 0.78 : (p.id === 5 ? 0.42 : 0.68),
+                metalness: 0.03,
                 bumpMap: isResin ? resinRibMap : crocoMap,
-                bumpScale: isResin ? 0.38 : (p.id === 5 ? 0.10 : 0.36),
+                bumpScale: isResin ? 0.34 : (p.id === 5 ? 0.10 : 0.32),
                 side: THREE.DoubleSide,
-                envMapIntensity: p.id === 5 ? 0.55 : 0.25
+                envMap: null,
+                envMapIntensity: 0.0
             });
 
             [1, -1].forEach(function (sy) {
@@ -888,24 +1071,28 @@
                 rd.scale.set(1, 1, 1.35);
                 root.add(rd);
             }
-        } else if (p.bezelType === 'rainbow-gems') {
-            var rb = new THREE.Mesh(new THREE.RingGeometry(dialRadius * 0.99, bezelOuterR, 72), mats.bezelPolish); rb.position.z = bezelZ + 0.55; root.add(rb);
-            var ol = new THREE.Mesh(new THREE.TorusGeometry(bezelOuterR, 0.45, 12, 72), mats.bezelPolish); ol.position.z = bezelZ + 0.65;
-            var il = new THREE.Mesh(new THREE.TorusGeometry(dialRadius * 0.99, 0.35, 12, 72), mats.bezelPolish); il.position.z = bezelZ + 0.65; root.add(ol, il);
-            for (var g = 0; g < 36; g++) {
-                var ga = (g / 36) * Math.PI * 2 + Math.PI / 2, gr = (dialRadius + bezelOuterR) * 0.5;
-                var bag = new THREE.Mesh(new THREE.BoxGeometry(R * 0.115, R * 0.165, 0.95), new THREE.MeshPhysicalMaterial({ color: new THREE.Color().setHSL((1 - g / 36) % 1, 0.92, 0.44), metalness: 0.18, roughness: 0.04, clearcoat: 1 }));
-                bag.position.set(Math.cos(ga) * gr, Math.sin(ga) * gr, bezelZ + 0.70); bag.rotation.z = ga + Math.PI / 2; root.add(bag);
-            }
-        } else if (p.bezelType === 'photo-bezel' || p.bezelType === 'photo-bezel-notched' || p.bezelType === 'photo-bezel-octagon') {
+        } else if (p.bezelType === 'rainbow-gems' || p.bezelType === 'photo-bezel' || p.bezelType === 'photo-bezel-notched' || p.bezelType === 'photo-bezel-octagon') {
             var bSegs = (p.bezelType === 'photo-bezel-octagon') ? 8 : 72;
             var bGeo = new THREE.RingGeometry(dialRadius * 0.985, bezelOuterR, bSegs, 1);
             if (p.bezelType === 'photo-bezel-octagon') bGeo.rotateZ(Math.PI / 8);
             var pa = bGeo.attributes.position, ua = bGeo.attributes.uv;
-            for (var i = 0; i < pa.count; i++) ua.setXY(i, pa.getX(i) / (bezelOuterR * 2) + 0.5, pa.getY(i) / (bezelOuterR * 2) + 0.5);
+            for (var i = 0; i < pa.count; i++) ua.setXY(i, pa.getX(i) / (bezelOuterR * 2.02) + 0.5, pa.getY(i) / (bezelOuterR * 2.02) + 0.5);
             ua.needsUpdate = true;
-            photoBezelMat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: isOct ? 0.55 : 0.14, metalness: isOct ? 0.05 : 0.12, clearcoat: isOct ? 0.1 : 1.0, side: THREE.DoubleSide });
+            var isResBez = (p.caseMetal === 'resin-black' || p.caseMetal === 'resin-navy');
+            photoBezelMat = new THREE.MeshStandardMaterial({
+                color: 0xFFFFFF,
+                roughness: isResBez ? 0.72 : (p.bezelType === 'rainbow-gems' ? 0.24 : 0.42),
+                metalness: isResBez ? 0.03 : (p.bezelType === 'rainbow-gems' ? 0.20 : 0.10),
+                envMap: (isResBez || p.id === 4 || p.id === 8) ? null : mats.envMap,
+                envMapIntensity: (isResBez || p.id === 4 || p.id === 8) ? 0.0 : 0.32,
+                side: THREE.DoubleSide
+            });
             var bd = new THREE.Mesh(bGeo, photoBezelMat); bd.position.z = bezelZ + 0.65; root.add(bd);
+            if (p.bezelType === 'rainbow-gems') {
+                var ol = new THREE.Mesh(new THREE.TorusGeometry(bezelOuterR + 0.10, 0.34, 12, 72), mats.bezelPolish); ol.position.z = bezelZ + 0.52;
+                var il = new THREE.Mesh(new THREE.TorusGeometry(dialRadius * 0.985, 0.26, 12, 72), mats.bezelPolish); il.position.z = bezelZ + 0.52;
+                root.add(ol, il);
+            }
             if (p.bezelType === 'photo-bezel-notched') {
                 var ng = new THREE.BoxGeometry(0.45, 0.55, H * 0.24);
                 for (var n = 0; n < 72; n++) {
@@ -919,28 +1106,29 @@
             var sm = new THREE.LatheGeometry(pts, 72); sm.rotateX(Math.PI / 2); root.add(new THREE.Mesh(sm, mats.bezelPolish));
         }
 
-        // C. DIAL, SAPPHIRE CRYSTAL & REAL-TIME HANDS
-        var dialMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.34, metalness: 0.08, envMapIntensity: 0.45 });
-        var dialZ = (isRect || isTonneau) ? (bezelZ + 0.50) : (bezelZ - 0.85);
+        // C. DIAL, ANTI-REFLECTIVE SAPPHIRE CRYSTAL & SCULPTED REAL-TIME HANDS
+        var dialMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.90, metalness: 0.02, envMap: null });
+        var crystalMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.03, depthWrite: false });
+        var dialZ = (isRect || isTonneau) ? (bezelZ + 0.50) : (bezelZ - 0.55);
         if (isRect) {
             var rd2 = new THREE.Mesh(new THREE.PlaneGeometry(R * 1.48, L * 1.26), dialMat); rd2.position.z = dialZ; root.add(rd2);
-            var rg = new THREE.Mesh(new THREE.BoxGeometry(R * 1.50, L * 1.28, 0.35), new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.12, roughness: 0.03, clearcoat: 1 }));
+            var rg = new THREE.Mesh(new THREE.BoxGeometry(R * 1.50, L * 1.28, 0.35), crystalMat);
             rg.position.z = bezelZ + 1.1; root.add(rg);
         } else if (isTonneau) {
             var td = new THREE.Mesh(new THREE.PlaneGeometry(R * 1.54, L * 1.36), dialMat); td.position.z = dialZ; root.add(td);
-            var tg2 = new THREE.Mesh(new THREE.BoxGeometry(R * 1.56, L * 1.38, 0.35), new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.12, roughness: 0.03, clearcoat: 1 }));
+            var tg2 = new THREE.Mesh(new THREE.BoxGeometry(R * 1.56, L * 1.38, 0.35), crystalMat);
             tg2.position.z = bezelZ + 1.1; root.add(tg2);
         } else {
             var cd = new THREE.Mesh(new THREE.CircleGeometry(dialRadius * 1.02, 72), dialMat); cd.position.z = dialZ; root.add(cd);
-            var cg2 = new THREE.Mesh(new THREE.CylinderGeometry(dialRadius * 1.02, dialRadius * 1.02, 0.35, 64), new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.09, roughness: 0.02, clearcoat: 1, envMapIntensity: 2.0 }));
-            cg2.rotation.x = Math.PI / 2; cg2.position.z = bezelZ + 0.95; root.add(cg2);
+            var cg2 = new THREE.Mesh(new THREE.CircleGeometry(dialRadius * 1.02, 64), crystalMat);
+            cg2.position.z = bezelZ + 1.05; root.add(cg2);
             if (p.cyclops) {
-                var cyc = new THREE.Mesh(new THREE.SphereGeometry(dialRadius * 0.14, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.36), new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.22, roughness: 0.01, clearcoat: 1 }));
-                cyc.rotation.x = Math.PI / 2; cyc.scale.set(1.15, 0.9, 0.55); cyc.position.set(dialRadius * 0.62, 0, bezelZ + 0.88); root.add(cyc);
+                var cyc = new THREE.Mesh(new THREE.SphereGeometry(dialRadius * 0.14, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.36), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.10, depthWrite: false }));
+                cyc.rotation.x = Math.PI / 2; cyc.scale.set(1.15, 0.9, 0.55); cyc.position.set(dialRadius * 0.62, 0, bezelZ + 1.00); root.add(cyc);
             }
         }
 
-        var rtHands = buildRealTimeHands(p, dialRadius, dialZ);
+        var rtHands = buildRealTimeHands(p, dialRadius, dialZ, mats);
         rtHands.group.visible = (viewer.faceMode === 'realtime');
         root.add(rtHands.group);
 
@@ -1070,17 +1258,22 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(w, h);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.18;
-        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMappingExposure = 0.98;
+        if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+        else if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
 
         var scene = new THREE.Scene();
-        scene.environment = createStudioEnv(renderer);
+        var studioEnv = createStudioEnv(renderer);
+        viewer.studioEnv = studioEnv;
 
-        scene.add(new THREE.HemisphereLight(0xFFFFFF, 0x334155, 0.85));
-        var keyL = new THREE.DirectionalLight(0xFFFBF2, 1.35);
+        scene.add(new THREE.AmbientLight(0xFFFFFF, 0.54));
+        var keyL = new THREE.DirectionalLight(0xFFFDF6, 0.58);
         keyL.position.set(45, 70, 85);
         scene.add(keyL);
-        var rimL = new THREE.DirectionalLight(0xE0F2FE, 0.85);
+        var fillL = new THREE.DirectionalLight(0xE4EEFF, 0.24);
+        fillL.position.set(-55, -20, 48);
+        scene.add(fillL);
+        var rimL = new THREE.DirectionalLight(0xE0F2FE, 0.36);
         rimL.position.set(-65, 40, -70);
         scene.add(rimL);
 
@@ -1102,7 +1295,7 @@
         var brushedMap = createBrushedMap();
         var crocoMap = createLeatherCrocoMap();
         var resinRibMap = createResinRibMap();
-        var mats = createMaterialSet(profile, brushedMap);
+        var mats = createMaterialSet(profile, brushedMap, studioEnv);
         var built = buildWatchModel(profile, mats, brushedMap, crocoMap, resinRibMap);
 
         scene.add(built.root);
@@ -1184,7 +1377,9 @@
             var hVal = (now.getHours() % 12) + mVal / 60;
             var h24Val = now.getHours() + mVal / 60;
 
-            viewer.rtHands.secPivot.rotation.z = -(sVal / 60) * Math.PI * 2;
+            if (viewer.rtHands.secPivot) {
+                viewer.rtHands.secPivot.rotation.z = -(sVal / 60) * Math.PI * 2;
+            }
             viewer.rtHands.minPivot.rotation.z = -(mVal / 60) * Math.PI * 2;
             viewer.rtHands.hourPivot.rotation.z = -(hVal / 12) * Math.PI * 2;
             if (viewer.rtHands.gmtPivot) {

@@ -610,8 +610,8 @@
 
     <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/vendor/three.min.js") %>"></script>
     <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/vendor/OrbitControls.js") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-catalog.js?v=20261206d") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-viewer.js?v=20261206d") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-catalog.js?v=20261207v2") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-viewer.js?v=20261207v2") %>"></script>
     <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/wrist-tryon-3d.js?v=20261206") %>"></script>
 
     <script type="text/javascript">

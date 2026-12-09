@@ -1,10 +1,13 @@
 /* ==========================================================================
-   KEVLOUIS 3D WATCH CATALOG PROFILES (ALL 19 STORE PRODUCTS)
+   KEVLOUIS 3D WATCH CATALOG PROFILES (ALL 19 STORE PRODUCTS - V2 UPGRADED)
+   - Sub-pixel locked [0.5, 0.5] pinions for 1024x1024 zero-trace clean dials
    - Manufacturer-verified dimensions, bracelets, clasps, casebacks,
-     real-time hand styles/rates, pinion coordinates & photo crops
+     faceted 3D hand archetypes, movement rates & 1600px studio photo crops
    ========================================================================== */
 (function (window) {
     'use strict';
+
+    var ASSET_VER = '20261207v2';
 
     var PROFILES = {
         1: {
@@ -17,10 +20,11 @@
             braceletType: 'edifice-3link', claspType: 'fold-safety', strapColor: '#C9CDD3',
             strapLabel: 'Thép đúc 3 mắt sọc bóng, khóa gập 3 nấc có khóa gài (ngàm 27mm)',
             casebackType: 'solid-steel', casebackLabel: 'Đáy thép vặn ren kín',
-            handStyle: 'sport-red', movementRate: 'quartz-1hz', movementLabel: 'Quartz Chronograph 1/10s (1 nhịp/s)',
-            pinion: [0.456, 0.438],
+            handStyle: 'sport-red', handArchetype: 'edifice',
+            movementRate: 'quartz-1hz', movementLabel: 'Quartz Chronograph 1/10s (1 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.490, cy: 0.506, dialR: 0.246, bezelR: 0.312 }
+            photoCrop: { cx: 0.47331, cy: 0.50012, dialR: 0.246, bezelR: 0.324 }
         },
         2: {
             id: 2,
@@ -32,11 +36,12 @@
             braceletType: 'gshock-resin', claspType: 'pin-buckle', strapColor: '#16181C',
             strapLabel: 'Dây nhựa dẻo khấc ngang + đỉa cài, khóa kim thép không gỉ',
             casebackType: 'solid-gshock-4screw', casebackLabel: 'Đáy thép 4 vít Carbon Core Guard',
-            handStyle: 'gshock-sport', movementRate: 'anadigi', movementLabel: 'Ana-Digi Quartz + LCD giờ thực',
-            pinion: [0.490, 0.470],
+            handStyle: 'gshock-sport', handArchetype: 'gshock-sport',
+            movementRate: 'anadigi', movementLabel: 'Ana-Digi Quartz + LCD giờ thực',
+            pinion: [0.500, 0.500],
             lcdRect: { x: 0.645, y: 0.610, w: 0.19, h: 0.21 },
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.498, cy: 0.498, dialR: 0.205, bezelR: 0.288 }
+            photoCrop: { cx: 0.49158, cy: 0.49946, dialR: 0.210, bezelR: 0.298 }
         },
         3: {
             id: 3,
@@ -48,11 +53,12 @@
             braceletType: 'gshock-resin', claspType: 'pin-buckle', strapColor: '#1B202A',
             strapLabel: 'Dây nhựa nhám thể thao, đỉa giữ & khóa kim thép (ngàm 23mm)',
             casebackType: 'solid-gshock-4screw', casebackLabel: 'Đáy thép 4 vít chống sốc',
-            handStyle: 'gshock-sport', movementRate: 'anadigi', movementLabel: 'Ana-Digi Quartz + LCD giờ thực',
-            pinion: [0.498, 0.472],
+            handStyle: 'gshock-sport', handArchetype: 'gshock-sport',
+            movementRate: 'anadigi', movementLabel: 'Ana-Digi Quartz + LCD giờ thực',
+            pinion: [0.500, 0.500],
             lcdRect: { x: 0.645, y: 0.675, w: 0.22, h: 0.11 },
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.494, cy: 0.492, dialR: 0.214, bezelR: 0.305 }
+            photoCrop: { cx: 0.49003, cy: 0.48733, dialR: 0.212, bezelR: 0.338 }
         },
         4: {
             id: 4,
@@ -64,10 +70,11 @@
             braceletType: 'oyster-brushed', claspType: 'fold-safety', strapColor: '#CBD0D6',
             strapLabel: 'Dây thép 22mm 3 mắt phay xước, khóa gập 3 nấc có nút bấm an toàn',
             casebackType: 'exhibition', casebackLabel: 'Đáy kính lộ cơ Cal. 4R36',
-            handStyle: 'seiko-diver', movementRate: 'auto-6hz', movementLabel: 'Automatic Cal. 4R36 (21.600 vph)',
-            pinion: [0.495, 0.478],
+            handStyle: 'seiko-diver', handArchetype: 'seiko-diver',
+            movementRate: 'auto-6hz', movementLabel: 'Automatic Cal. 4R36 (21.600 vph)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.483, cy: 0.478, dialR: 0.210, bezelR: 0.278 }
+            photoCrop: { cx: 0.48130, cy: 0.47137, dialR: 0.184, bezelR: 0.285 }
         },
         5: {
             id: 5,
@@ -79,10 +86,11 @@
             braceletType: 'leather-deployant', claspType: 'deployant-push', strapColor: '#111824',
             strapLabel: 'Dây da bê bóng xanh đen 20mm khâu chỉ, khóa bướm gập bấm nút',
             casebackType: 'exhibition', casebackLabel: 'Đáy kính lộ cơ Cal. 4R57',
-            handStyle: 'presage-dauphine', movementRate: 'auto-6hz', movementLabel: 'Automatic Cal. 4R57 (21.600 vph)',
-            pinion: [0.498, 0.484],
+            handStyle: 'presage-dauphine', handArchetype: 'dauphine-blue',
+            movementRate: 'auto-6hz', movementLabel: 'Automatic Cal. 4R57 (21.600 vph)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: true,
-            photoCrop: { cx: 0.482, cy: 0.484, dialR: 0.236, bezelR: 0.268 }
+            photoCrop: { cx: 0.46314, cy: 0.46555, dialR: 0.236, bezelR: 0.288 }
         },
         6: {
             id: 6,
@@ -94,10 +102,11 @@
             braceletType: 'hlink-steel', claspType: 'fold-push', strapColor: '#CCD1D7',
             strapLabel: 'Dây thép mắt H-Link 20mm phay xen bóng, khóa gập nút bấm',
             casebackType: 'solid-steel', casebackLabel: 'Đáy thép vặn ren Eco-Drive',
-            handStyle: 'dauphine', movementRate: 'quartz-1hz', movementLabel: 'Eco-Drive Quang Năng (1 nhịp/s)',
-            pinion: [0.502, 0.496],
+            handStyle: 'dauphine', handArchetype: 'citizen-baton',
+            movementRate: 'quartz-1hz', movementLabel: 'Eco-Drive Quang Năng (1 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.485, cy: 0.498, dialR: 0.194, bezelR: 0.232 }
+            photoCrop: { cx: 0.48761, cy: 0.50940, dialR: 0.185, bezelR: 0.236 }
         },
         7: {
             id: 7,
@@ -109,10 +118,11 @@
             braceletType: 'hlink-steel', claspType: 'fold-push', strapColor: '#D2D6DC',
             strapLabel: 'Dây thép mắt H-Link mảnh nữ, khóa gập nút bấm',
             casebackType: 'solid-steel', casebackLabel: 'Đáy thép ép kín Eco-Drive',
-            handStyle: 'dauphine', movementRate: 'quartz-1hz', movementLabel: 'Eco-Drive Quang Năng (1 nhịp/s)',
-            pinion: [0.492, 0.435],
+            handStyle: 'dauphine', handArchetype: 'dauphine-silver',
+            movementRate: 'quartz-1hz', movementLabel: 'Eco-Drive Quang Năng (1 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.492, cy: 0.468, dialR: 0.172, bezelR: 0.208 }
+            photoCrop: { cx: 0.56330, cy: 0.51751, dialR: 0.194, bezelR: 0.246 }
         },
         8: {
             id: 8,
@@ -124,10 +134,11 @@
             braceletType: 'oyster-brushed', claspType: 'oysterlock', strapColor: '#CFD4DA',
             strapLabel: 'Dây Oyster 3 mắt phay xước toàn phần, khóa gập Oysterlock Glidelock',
             casebackType: 'solid-rolex', casebackLabel: 'Đáy vặn Oystersteel kín (Rolex)',
-            handStyle: 'rolex-mercedes', movementRate: 'auto-8hz', movementLabel: 'Calibre 3235 Chronometer (8 nhịp/s)',
-            pinion: [0.500, 0.388],
+            handStyle: 'rolex-mercedes', handArchetype: 'rolex-mercedes',
+            movementRate: 'auto-8hz', movementLabel: 'Calibre 3235 Chronometer (8 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: true, crystalDome: false,
-            photoCrop: { cx: 0.478, cy: 0.470, dialR: 0.152, bezelR: 0.224 }
+            photoCrop: { cx: 0.47818, cy: 0.41952, dialR: 0.125, bezelR: 0.198 }
         },
         9: {
             id: 9,
@@ -139,10 +150,11 @@
             braceletType: 'jubilee-steel', claspType: 'oysterclasp', strapColor: '#D4D8DE',
             strapLabel: 'Dây Jubilee 5 mắt (3 mắt giữa bóng), khóa Oysterclasp Easylink',
             casebackType: 'solid-rolex', casebackLabel: 'Đáy vặn Oystersteel kín (Rolex)',
-            handStyle: 'rolex-baton', movementRate: 'auto-8hz', movementLabel: 'Calibre 3235 Chronometer (8 nhịp/s)',
-            pinion: [0.478, 0.372],
+            handStyle: 'rolex-baton', handArchetype: 'rolex-baton-lume',
+            movementRate: 'auto-8hz', movementLabel: 'Calibre 3235 Chronometer (8 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: true, crystalDome: false,
-            photoCrop: { cx: 0.505, cy: 0.488, dialR: 0.168, bezelR: 0.216 }
+            photoCrop: { cx: 0.48491, cy: 0.41173, dialR: 0.136, bezelR: 0.186 }
         },
         11: {
             id: 11,
@@ -154,10 +166,11 @@
             braceletType: 'leather-buckle', claspType: 'pin-buckle', strapColor: '#17191E',
             strapLabel: 'Dây da đen vân cá sấu khâu viền, khóa kim thép không gỉ',
             casebackType: 'solid-rect', casebackLabel: 'Đáy thép ép kín chữ nhật',
-            handStyle: 'tank-black', movementRate: 'quartz-1hz', movementLabel: 'Quartz Nhật Bản (1 nhịp/s)',
-            pinion: [0.498, 0.482],
+            handStyle: 'tank-black', handArchetype: 'tank-black',
+            movementRate: 'quartz-1hz', movementLabel: 'Quartz Nhật Bản (1 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.499, cy: 0.498, dialR: 0.110, rectW: 0.214, rectH: 0.258 }
+            photoCrop: { cx: 0.48533, cy: 0.47615, dialR: 0.118, rectW: 0.204, rectH: 0.292 }
         },
         12: {
             id: 12,
@@ -169,10 +182,11 @@
             braceletType: 'oyster-brushed', claspType: 'fold-push', strapColor: '#C9CDD3',
             strapLabel: 'Dây thép đúc 3 mắt phay xước, khóa gập 3 nấc bấm 1 chạm',
             casebackType: 'solid-steel', casebackLabel: 'Đáy thép ép kín Stainless Steel',
-            handStyle: 'sport-silver', movementRate: 'quartz-1hz', movementLabel: 'Quartz 6 kim Lịch Thứ/Ngày (1 nhịp/s)',
-            pinion: [0.500, 0.496],
+            handStyle: 'sport-silver', handArchetype: 'mtp-sport',
+            movementRate: 'quartz-1hz', movementLabel: 'Quartz 6 kim Lịch Thứ/Ngày (1 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.498, cy: 0.498, dialR: 0.200, bezelR: 0.242 }
+            photoCrop: { cx: 0.47959, cy: 0.48462, dialR: 0.216, bezelR: 0.264 }
         },
         13: {
             id: 13,
@@ -184,10 +198,11 @@
             braceletType: 'president-tsuyosa', claspType: 'fold-push', strapColor: '#CFD4DA',
             strapLabel: 'Dây President 3 mắt bán nguyệt tích hợp (ngàm 9mm), khóa gập liền',
             casebackType: 'exhibition', casebackLabel: 'Đáy kính Sapphire lộ cơ Cal. 8210',
-            handStyle: 'rolex-baton', movementRate: 'auto-6hz', movementLabel: 'Automatic Cal. 8210 (21.600 vph)',
-            pinion: [0.498, 0.494],
+            handStyle: 'rolex-baton', handArchetype: 'citizen-tsuyosa',
+            movementRate: 'auto-6hz', movementLabel: 'Automatic Cal. 8210 (21.600 vph)',
+            pinion: [0.500, 0.500],
             cyclops: true, crystalDome: false,
-            photoCrop: { cx: 0.501, cy: 0.494, dialR: 0.206, bezelR: 0.248 }
+            photoCrop: { cx: 0.50231, cy: 0.43862, dialR: 0.156, bezelR: 0.200 }
         },
         14: {
             id: 14,
@@ -199,10 +214,11 @@
             braceletType: 'seiko-lukia-3link', claspType: 'fold-push', strapColor: '#D6DAE0',
             strapLabel: 'Dây thép DiaShield 3 mắt nữ thanh mảnh, khóa gập nút bấm',
             casebackType: 'solid-steel', casebackLabel: 'Đáy thép kín chống từ',
-            handStyle: 'rosegold-dauphine', movementRate: 'quartz-1hz', movementLabel: 'Solar Quang Năng (1 nhịp/s)',
-            pinion: [0.500, 0.488],
+            handStyle: 'rosegold-dauphine', handArchetype: 'dauphine-rose',
+            movementRate: 'quartz-1hz', movementLabel: 'Solar Quang Năng (1 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.497, cy: 0.497, dialR: 0.145, rectW: 0.252, rectH: 0.304 }
+            photoCrop: { cx: 0.48633, cy: 0.45666, dialR: 0.114, rectW: 0.168, rectH: 0.262 }
         },
         15: {
             id: 15,
@@ -214,10 +230,11 @@
             braceletType: 'leather-deployant', claspType: 'deployant-push', strapColor: '#4A2B1B',
             strapLabel: 'Dây da bê nâu 20mm dập vân cá sấu, khóa bướm gập bấm nút',
             casebackType: 'exhibition', casebackLabel: 'Đáy kính lộ cơ Cal. 6R35 (70h)',
-            handStyle: 'cathedral-gold', movementRate: 'auto-6hz', movementLabel: 'Automatic Cal. 6R35 (21.600 vph)',
-            pinion: [0.496, 0.488],
+            handStyle: 'cathedral-gold', handArchetype: 'alpinist-cathedral',
+            movementRate: 'auto-6hz', movementLabel: 'Automatic Cal. 6R35 (21.600 vph)',
+            pinion: [0.500, 0.500],
             cyclops: true, crystalDome: false,
-            photoCrop: { cx: 0.495, cy: 0.498, dialR: 0.202, bezelR: 0.244 }
+            photoCrop: { cx: 0.48200, cy: 0.49217, dialR: 0.170, bezelR: 0.220 }
         },
         16: {
             id: 16,
@@ -229,10 +246,11 @@
             braceletType: 'gs-5row', claspType: 'fold-push', strapColor: '#D5D8DC',
             strapLabel: 'Dây Titanium 5 hàng mắt phay xước xen sọc bóng Zaratsu, khóa gập 20mm',
             casebackType: 'exhibition', casebackLabel: 'Đáy kính Sapphire lộ cơ Cal. 9R65',
-            handStyle: 'gs-dauphine-blue', movementRate: 'spring-drive', movementLabel: 'Spring Drive 9R65 (Trôi mượt tuyệt đối)',
-            pinion: [0.496, 0.452],
+            handStyle: 'gs-dauphine-blue', handArchetype: 'gs-dauphine',
+            movementRate: 'spring-drive', movementLabel: 'Spring Drive 9R65 (Trôi mượt tuyệt đối)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.497, cy: 0.496, dialR: 0.224, bezelR: 0.266 }
+            photoCrop: { cx: 0.47759, cy: 0.43122, dialR: 0.184, bezelR: 0.234 }
         },
         17: {
             id: 17,
@@ -244,10 +262,11 @@
             braceletType: 'jubilee-demi-rose', claspType: 'crownclasp', strapColor: '#D4D8DE',
             strapLabel: 'Dây Jubilee Demi Thép & Vàng Hồng 18K, khóa ẩn Crownclasp liền mạch',
             casebackType: 'solid-rolex', casebackLabel: 'Đáy vặn Oystersteel kín (Rolex)',
-            handStyle: 'rosegold-baton', movementRate: 'auto-8hz', movementLabel: 'Calibre 2236 Chronometer (8 nhịp/s)',
-            pinion: [0.496, 0.482],
+            handStyle: 'rosegold-baton', handArchetype: 'rolex-baton-rose',
+            movementRate: 'auto-8hz', movementLabel: 'Calibre 2236 Chronometer (8 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: true, crystalDome: false,
-            photoCrop: { cx: 0.501, cy: 0.492, dialR: 0.172, bezelR: 0.232 }
+            photoCrop: { cx: 0.48294, cy: 0.40854, dialR: 0.114, bezelR: 0.168 }
         },
         18: {
             id: 18,
@@ -259,10 +278,11 @@
             braceletType: 'oyster-polished', claspType: 'oysterlock', strapColor: '#E8B397',
             strapLabel: 'Dây Oyster Vàng Hồng 18K nguyên khối (mắt giữa bóng), khóa Oysterlock',
             casebackType: 'solid-rolex', casebackLabel: 'Đáy vặn Vàng Hồng 18K kín (Rolex)',
-            handStyle: 'rosegold-gmt', movementRate: 'auto-8hz', movementLabel: 'Calibre 3285 GMT (8 nhịp/s)',
-            pinion: [0.496, 0.460],
+            handStyle: 'rosegold-gmt', handArchetype: 'rolex-gmt',
+            movementRate: 'auto-8hz', movementLabel: 'Calibre 3285 GMT (8 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: true, crystalDome: false,
-            photoCrop: { cx: 0.496, cy: 0.495, dialR: 0.165, bezelR: 0.234 }
+            photoCrop: { cx: 0.47914, cy: 0.41902, dialR: 0.125, bezelR: 0.198 }
         },
         19: {
             id: 19,
@@ -274,10 +294,11 @@
             braceletType: 'president-crownclasp', claspType: 'crownclasp', strapColor: '#ECCD78',
             strapLabel: 'Dây President 3 mắt bán nguyệt Vàng 18K, khóa ẩn Crownclasp liền mạch',
             casebackType: 'solid-rolex', casebackLabel: 'Đáy vặn Vàng 18K kín (Rolex)',
-            handStyle: 'gold-baton', movementRate: 'auto-8hz', movementLabel: 'Calibre 3255 Chronometer (8 nhịp/s)',
-            pinion: [0.496, 0.476],
+            handStyle: 'gold-baton', handArchetype: 'rolex-baton-gold',
+            movementRate: 'auto-8hz', movementLabel: 'Calibre 3255 Chronometer (8 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: true, crystalDome: false,
-            photoCrop: { cx: 0.498, cy: 0.495, dialR: 0.194, bezelR: 0.242 }
+            photoCrop: { cx: 0.48531, cy: 0.41661, dialR: 0.140, bezelR: 0.186 }
         },
         20: {
             id: 20,
@@ -289,19 +310,21 @@
             braceletType: 'oyster-polished', claspType: 'oysterlock', strapColor: '#E8B397',
             strapLabel: 'Dây Oyster Vàng Hồng 18K nguyên khối (mắt giữa bóng), khóa Oysterlock',
             casebackType: 'solid-rolex', casebackLabel: 'Đáy vặn Vàng Hồng 18K kín (Rolex)',
-            handStyle: 'rosegold-chrono', movementRate: 'auto-8hz', movementLabel: 'Chronograph Cal. 4130 (8 nhịp/s)',
-            pinion: [0.500, 0.494],
+            handStyle: 'rosegold-chrono', handArchetype: 'rolex-daytona',
+            movementRate: 'auto-8hz', movementLabel: 'Chronograph Cal. 4130 (8 nhịp/s)',
+            pinion: [0.500, 0.500],
             cyclops: false, crystalDome: false,
-            photoCrop: { cx: 0.500, cy: 0.496, dialR: 0.212, bezelR: 0.282 }
+            photoCrop: { cx: 0.47315, cy: 0.49911, dialR: 0.186, bezelR: 0.274 }
         }
     };
 
-    function resolveCleanDialUrl(id, imageUrl) {
-        if (!id) return '';
+    function resolveCleanAssetUrl(id, imageUrl, filename) {
+        if (!id || !filename) return '';
+        var q = '?v=' + ASSET_VER;
         if (imageUrl && imageUrl.indexOf('/products/') !== -1) {
-            return imageUrl.replace(/\/products\/.*$/, '/products/clean/dial_' + id + '.jpg');
+            return imageUrl.replace(/\/products\/.*$/, '/products/clean/' + filename + q);
         }
-        return '/Assets/images/products/clean/dial_' + id + '.jpg';
+        return '/Assets/images/products/clean/' + filename + q;
     }
 
     function getWatch3DProfile(cfg) {
@@ -309,9 +332,12 @@
         var id = parseInt(cfg.productId, 10);
         if (PROFILES[id]) {
             var p = PROFILES[id];
+            var hasBezelTex = (id !== 11 && id !== 14);
             return Object.assign({}, p, {
                 imageUrl: cfg.imageUrl || '',
-                cleanDialUrl: resolveCleanDialUrl(id, cfg.imageUrl),
+                studioPhotoUrl: resolveCleanAssetUrl(id, cfg.imageUrl, 'studio_' + id + '.jpg'),
+                cleanDialUrl: resolveCleanAssetUrl(id, cfg.imageUrl, 'dial_' + id + '.jpg'),
+                cleanBezelUrl: hasBezelTex ? resolveCleanAssetUrl(id, cfg.imageUrl, 'bezel_' + id + '.jpg') : '',
                 title: cfg.title || p.name,
                 brand: cfg.brand || '',
                 caseDia: parseFloat(cfg.defaultSizeMm) || p.caseDia
@@ -332,7 +358,9 @@
             title: cfg.title || 'Đồng hồ KevLouis',
             brand: cfg.brand || '',
             imageUrl: cfg.imageUrl || '',
+            studioPhotoUrl: '',
             cleanDialUrl: '',
+            cleanBezelUrl: '',
             caseDia: dia,
             lugToLug: Math.round(dia * 1.16 * 10) / 10,
             thickness: dia < 34 ? 8.5 : 11.8,
@@ -348,6 +376,7 @@
             casebackType: lower.indexOf('automatic') !== -1 ? 'exhibition' : 'solid-steel',
             casebackLabel: lower.indexOf('automatic') !== -1 ? 'Đáy kính lộ cơ Automatic' : 'Đáy thép không gỉ',
             handStyle: metal === 'yellowgold' ? 'gold-baton' : (metal === 'rosegold' ? 'rosegold-baton' : 'dauphine'),
+            handArchetype: metal === 'yellowgold' ? 'rolex-baton-gold' : (metal === 'rosegold' ? 'rolex-baton-rose' : 'dauphine-silver'),
             movementRate: lower.indexOf('quartz') !== -1 ? 'quartz-1hz' : 'auto-6hz',
             movementLabel: lower.indexOf('quartz') !== -1 ? 'Quartz (1 nhịp/s)' : 'Automatic (6 nhịp/s)',
             pinion: [0.5, 0.5],
