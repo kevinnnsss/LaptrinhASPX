@@ -364,6 +364,78 @@
             </div>
         </div>
 
+        <!-- 3.5. CHỨC NĂNG ĐO CỔ TAY CHỌN ĐỒNG HỒ PHÙ HỢP (WRIST WATCH FINDER) -->
+        <section class="wrist-finder-section" id="wristFinderSection">
+            <div class="wrist-finder-top">
+                <div>
+                    <span class="wf-eyebrow">&#8982; Bespoke Wrist Sizing Atelier &bull; Tư Vấn Size Chuẩn Thụy Sĩ</span>
+                    <h2 class="wf-title">Đo Cổ Tay Chọn Đồng Hồ Phù Hợp</h2>
+                    <p class="wf-desc">
+                        Mỗi mẫu đồng hồ chính hãng sở hữu một đường kính mặt cố định. Hãy kéo thanh đo theo chu vi cổ tay thật của bạn để hệ thống quy đổi bề ngang cổ tay (mm) và gợi ý những tuyệt tác vừa vặn nhất.
+                    </p>
+
+                    <div class="wf-slider-card">
+                        <div class="wf-slider-header">
+                            <label for="wfWristRange" class="wf-slider-label">Chu vi cổ tay của bạn (đo sát mắt cá cổ tay):</label>
+                            <span class="wf-cm-readout" id="wfCmReadout">16.5 cm</span>
+                        </div>
+                        <input type="range" id="wfWristRange" class="wf-range-input" min="13.5" max="21.5" step="0.1" value="16.5" />
+                        <div class="wf-quick-presets" id="wfPresetChips">
+                            <button type="button" class="wf-preset-chip" data-cm="14.2">14.2 cm (Nữ nhỏ)</button>
+                            <button type="button" class="wf-preset-chip" data-cm="15.2">15.2 cm (Nữ TB / Nam nhỏ)</button>
+                            <button type="button" class="wf-preset-chip active" data-cm="16.5">16.5 cm (Nam TB Châu Á)</button>
+                            <button type="button" class="wf-preset-chip" data-cm="17.8">17.8 cm (Nam cổ tay đầm)</button>
+                            <button type="button" class="wf-preset-chip" data-cm="19.2">19.2 cm (Cổ tay lớn)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wf-metrics-box">
+                    <div class="wf-kpi-grid">
+                        <div class="wf-kpi-item">
+                            <span>Bề ngang mặt cổ tay quy đổi</span>
+                            <strong id="wfWristWidthMm">~54.1 mm</strong>
+                        </div>
+                        <div class="wf-kpi-item">
+                            <span>Đường kính mặt lý tưởng</span>
+                            <strong id="wfIdealDiaRange">33 – 40 mm</strong>
+                        </div>
+                        <div class="wf-kpi-item">
+                            <span>Chiều dài càng (Lug-to-Lug) đẹp</span>
+                            <strong id="wfIdealLugRange">39 – 46 mm</strong>
+                        </div>
+                        <div class="wf-kpi-item">
+                            <span>Kết quả khớp tại KevLouis</span>
+                            <strong id="wfMatchCountKpi">0 mẫu</strong>
+                        </div>
+                    </div>
+                    <div class="wf-guide-tip">
+                        <b>Mẹo tự đo cổ tay 15 giây:</b> Quấn thước dây hoặc một dải giấy nhỏ ôm vừa khít vị trí đeo đồng hồ, đánh dấu điểm giao nhau rồi đo chiều dài bằng thước kẻ (cm).
+                    </div>
+                </div>
+            </div>
+
+            <div class="wf-filter-bar">
+                <div class="wf-filter-group" id="wfGenderGroup">
+                    <span class="wf-filter-label">Đối tượng:</span>
+                    <button type="button" class="wf-filter-btn active" data-gender="all">Tất cả</button>
+                    <button type="button" class="wf-filter-btn" data-gender="1">Đồng hồ Nam</button>
+                    <button type="button" class="wf-filter-btn" data-gender="2">Đồng hồ Nữ</button>
+                    <button type="button" class="wf-filter-btn" data-gender="0">Unisex</button>
+                </div>
+                <div class="wf-filter-group" id="wfFitModeGroup">
+                    <span class="wf-filter-label">Độ ôm cổ tay:</span>
+                    <button type="button" class="wf-filter-btn active" data-fitmode="recommended">Phù hợp nhất (Chuẩn + Thể thao gọn)</button>
+                    <button type="button" class="wf-filter-btn" data-fitmode="golden">Chỉ Tỷ lệ vàng (72% – 85%)</button>
+                </div>
+                <div class="wf-result-count">
+                    Đang gợi ý <b id="wfResultCountText">0</b> đồng hồ hợp cổ tay <b id="wfResultCmText">16.5 cm</b>
+                </div>
+            </div>
+
+            <div class="product-grid" id="wfRecommendedGrid"></div>
+        </section>
+
         <!-- 4. ĐỒNG HỒ NAM BÁN CHẠY NHẤT (GENDER = 1) -->
         <section class="section-wrap">
             <div class="section-header">
@@ -594,4 +666,8 @@
             </div>
         </section>
     </div>
+
+    <asp:Literal ID="litWristFinderData" runat="server"></asp:Literal>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-catalog.js?v=20261209_v3") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/wrist-watch-finder.js?v=20261209_v3") %>"></script>
 </asp:Content>

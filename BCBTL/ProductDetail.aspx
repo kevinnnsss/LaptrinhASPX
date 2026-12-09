@@ -424,7 +424,7 @@
         <div class="tryon-modal-dialog">
             <div class="tryon-modal-header">
                 <div class="tryon-modal-title-wrap">
-                    <span class="tryon-eyebrow">KevLouis 3D Wrist Studio</span>
+                    <span class="tryon-eyebrow">KevLouis 3D Wrist Studio &bull; Mô Hình Bàn Tay 3D Chân Thực Xoay 360&deg;</span>
                     <h3 id="tryonModalTitle">Thử Đồng Hồ Trên Cổ Tay 3D</h3>
                     <span id="tryonProductSubtitle" class="tryon-product-sub"></span>
                 </div>
@@ -432,166 +432,150 @@
             </div>
 
             <div class="tryon-modal-body">
-                <!-- Cột trái: Sân khấu Cổ Tay 3D -->
+                <!-- Cột trái: Sân khấu Cổ Tay 3D WebGL 360 độ -->
                 <div class="tryon-stage-panel">
                     <div class="tryon-stage-toolbar">
                         <div class="tryon-angle-btns">
-                            <button type="button" class="tryon-chip-btn" onclick="WristTryOn.snapAngle(0, 0)">Nhìn thẳng</button>
-                            <button type="button" class="tryon-chip-btn active" onclick="WristTryOn.snapAngle(-16, 18)">Nghiêng 3D</button>
-                            <button type="button" class="tryon-chip-btn" onclick="WristTryOn.snapAngle(-34, -18)">Cạnh vỏ</button>
-                            <button type="button" class="tryon-chip-btn" id="btnTryonRuler" onclick="WristTryOn.toggleRuler()">Thước mm: Bật</button>
+                            <button type="button" class="tryon-chip-btn" onclick="WristTryOn.snapAngle('top', this)">Chính diện</button>
+                            <button type="button" class="tryon-chip-btn active" onclick="WristTryOn.snapAngle('hero', this)">Nghiêng 3D</button>
+                            <button type="button" class="tryon-chip-btn" onclick="WristTryOn.snapAngle('side', this)">Cạnh núm</button>
+                            <button type="button" class="tryon-chip-btn" onclick="WristTryOn.snapAngle('clasp', this)">Mặt dưới (Khóa)</button>
+                            <button type="button" class="tryon-chip-btn active" id="btnTryonRuler" onclick="WristTryOn.toggleRuler()">Thước mm: Bật</button>
                         </div>
-                        <span class="tryon-drag-hint">Kéo chuột để xoay 3D</span>
+                        <span class="tryon-drag-hint">Kéo xoay 360&deg; &bull; Cuộn zoom</span>
                     </div>
 
-                    <div id="tryonStage3D" class="tryon-stage-3d">
-                        <div id="tryonRig3D" class="tryon-rig-3d" style="transform: rotateX(-16deg) rotateY(18deg);">
-                            <!-- Cánh tay / Cổ tay 3D -->
-                            <div id="tryonWristBase" class="tryon-wrist-base">
-                                <div id="tryonWristDepth" class="tryon-wrist-layer tryon-wrist-depth"></div>
-                                <div id="tryonWristMid" class="tryon-wrist-layer tryon-wrist-mid"></div>
-                                <div id="tryonWristTop" class="tryon-wrist-layer tryon-wrist-top">
-                                    <div class="tryon-wrist-sheen"></div>
-                                    <div class="tryon-wrist-bone"></div>
-                                </div>
-
-                                <!-- Thước đo bề rộng cổ tay (mm) -->
-                                <div id="tryonWristRuler" class="tryon-ruler tryon-wrist-ruler">
-                                    <span class="tryon-ruler-cap"></span>
-                                    <span class="tryon-ruler-line"></span>
-                                    <span id="tryonWristRulerVal" class="tryon-ruler-pill">54 mm</span>
-                                    <span class="tryon-ruler-line"></span>
-                                    <span class="tryon-ruler-cap"></span>
-                                </div>
-                            </div>
-
-                            <!-- Dây đeo ôm cổ tay -->
-                            <div id="tryonStrapWrap" class="tryon-strap-wrap">
-                                <div id="tryonStrapTop" class="tryon-strap-seg tryon-strap-top"></div>
-                                <div id="tryonStrapGap" class="tryon-strap-gap"></div>
-                                <div id="tryonStrapBottom" class="tryon-strap-seg tryon-strap-bottom"></div>
-                            </div>
-
-                            <!-- Thân vỏ + Càng (Lug-to-Lug) + Ảnh mặt đồng hồ thật -->
-                            <div id="tryonWatchAssembly" class="tryon-watch-assembly">
-                                <div id="tryonCaseSlice1" class="tryon-case-slice tryon-case-slice-1"></div>
-                                <div id="tryonCaseSlice2" class="tryon-case-slice tryon-case-slice-2"></div>
-
-                                <div id="tryonLugsBox" class="tryon-lugs-box">
-                                    <div class="tryon-lug-pair">
-                                        <span class="tryon-lug-arm"></span>
-                                        <span class="tryon-lug-arm"></span>
-                                    </div>
-                                    <div class="tryon-lug-pair">
-                                        <span class="tryon-lug-arm"></span>
-                                        <span class="tryon-lug-arm"></span>
-                                    </div>
-                                </div>
-
-                                <div id="tryonCrown" class="tryon-crown"></div>
-
-                                <div id="tryonWatchHead" class="tryon-watch-head">
-                                    <div class="tryon-dial-mask">
-                                        <img id="tryonWatchImg" src="" alt="Đồng hồ thử trên cổ tay" />
-                                    </div>
-                                    <div class="tryon-sapphire-glare"></div>
-                                </div>
-
-                                <!-- Thước đo chiều dài càng Lug-to-Lug (mm) -->
-                                <div id="tryonLugRuler" class="tryon-ruler tryon-lug-ruler">
-                                    <span class="tryon-ruler-cap"></span>
-                                    <span class="tryon-ruler-line"></span>
-                                    <span id="tryonLugRulerVal" class="tryon-ruler-pill">48 mm</span>
-                                    <span class="tryon-ruler-line"></span>
-                                    <span class="tryon-ruler-cap"></span>
-                                </div>
-                            </div>
+                    <div id="tryonStage3D" class="tryon-stage-3d tryon-webgl-stage">
+                        <canvas id="tryonWebGLCanvas"></canvas>
+                        <div id="tryonLoadingBadge" class="tryon-loading-badge">Đang dựng bàn tay 3D chân thực 360&deg;...</div>
+                        <div id="tryonHudRuler" class="tryon-hud-ruler">
+                            <span class="tryon-hud-pill">Cổ tay: <b id="tryonWristRulerVal">54.1 mm</b></span>
+                            <span class="tryon-hud-pill">Mặt: <b id="tryonCaseDiaPill">40 mm</b> &bull; Càng L2L: <b id="tryonLugRulerVal">47.0 mm</b></span>
                         </div>
                     </div>
 
-                    <!-- Thanh thông số tỷ lệ + chọn ảnh từ gallery -->
+                    <!-- Thanh thông số tỷ lệ -->
                     <div class="tryon-stage-footer">
                         <div class="tryon-metrics-strip">
-                            <span>Tỷ lệ: <b id="tryonScaleText">1 mm = 3.2 px</b></span>
+                            <span>Tỷ lệ thật: <b id="tryonScaleText">1:1 (mm thật 3D)</b></span>
                             <span>•</span>
-                            <span>Độ phủ cổ tay: <b id="tryonCoverText">88%</b></span>
+                            <span>Độ phủ cổ tay: <b id="tryonCoverText">87%</b></span>
                         </div>
-                        <div id="tryonGalleryStrip" class="tryon-gallery-strip"></div>
+                        <span class="tryon-live-tag">&#9201; Đồng bộ thông số NSX &amp; giờ thực</span>
                     </div>
                 </div>
 
-                <!-- Cột phải: Bảng điều khiển & Fit Advisor -->
+                <!-- Cột phải: Thông số cố định theo SP, Đo cổ tay & Fit Advisor nổi bật -->
                 <div class="tryon-controls-panel">
+                    <!-- Thông số kích thước cố định của sản phẩm (Không dùng thanh kéo đường kính mặt) -->
+                    <div class="tryon-spec-readonly">
+                        <div class="tryon-spec-readonly-head">
+                            <span class="tryon-spec-readonly-title">Thông số kích thước mẫu đồng hồ</span>
+                            <span class="tryon-spec-fixed-pill">Cố định theo NSX</span>
+                        </div>
+                        <div class="tryon-spec-readonly-grid">
+                            <div class="tryon-spec-cell">
+                                <span>Đường kính mặt</span>
+                                <strong id="specFixedDia">40 mm</strong>
+                            </div>
+                            <div class="tryon-spec-cell">
+                                <span>Chiều dài càng (L2L)</span>
+                                <strong id="specFixedL2L">47.0 mm</strong>
+                            </div>
+                            <div class="tryon-spec-cell">
+                                <span>Độ dày thân vỏ</span>
+                                <strong id="specFixedThick">12.0 mm</strong>
+                            </div>
+                        </div>
+                        <div id="specFixedStrap" class="tryon-spec-strap-note">Dây nguyên bản: Chính hãng theo mẫu</div>
+                    </div>
+
+                    <!-- Chu vi cổ tay của khách hàng -->
                     <div class="tryon-control-group">
                         <div class="tryon-label-row">
-                            <label for="tryonWristSlider">1. Chu vi cổ tay của bạn</label>
-                            <span id="tryonWristReadout" class="tryon-readout">16.5 cm (~54 mm)</span>
+                            <label for="tryonWristSlider">Chu vi cổ tay của bạn</label>
+                            <span id="tryonWristReadout" class="tryon-readout">16.5 cm (~54.1 mm)</span>
                         </div>
-                        <input id="tryonWristSlider" type="range" min="14" max="21" step="0.5" value="16.5" class="tryon-slider" />
+                        <input id="tryonWristSlider" type="range" min="14.0" max="21.0" step="0.1" value="16.5" class="tryon-slider" />
                         <div class="tryon-range-hints">
                             <span>14 cm (Tay nhỏ)</span>
-                            <span>17.5 cm (TB)</span>
-                            <span>21 cm (Tay to)</span>
+                            <span>16.5 cm (TB Châu Á)</span>
+                            <span>21 cm (Tay lớn)</span>
                         </div>
-                    </div>
-
-                    <div class="tryon-control-group">
-                        <div class="tryon-label-row">
-                            <label for="tryonWatchSlider">2. Đường kính mặt đồng hồ</label>
-                            <span id="tryonWatchReadout" class="tryon-readout">41 mm (càng ~48 mm)</span>
-                        </div>
-                        <input id="tryonWatchSlider" type="range" min="22" max="50" step="0.5" value="41" class="tryon-slider" />
-                        <div class="tryon-range-hints">
-                            <span>22 mm (Nhỏ)</span>
-                            <span>38 mm</span>
-                            <span>50 mm (Lớn)</span>
-                        </div>
-                    </div>
-
-                    <div class="tryon-control-group">
-                        <div class="tryon-label-row">
-                            <label for="tryonZoomSlider">3. Căn khung ảnh mặt số</label>
-                            <span id="tryonZoomReadout" class="tryon-readout">125%</span>
-                        </div>
-                        <input id="tryonZoomSlider" type="range" min="100" max="170" step="5" value="125" class="tryon-slider" />
                     </div>
 
                     <div class="tryon-custom-row">
                         <div>
-                            <span class="tryon-sub-label">Tông màu da:</span>
+                            <span class="tryon-sub-label">Tông màu da thật:</span>
                             <div class="tryon-swatch-group">
-                                <button type="button" class="tryon-skin-swatch" data-skin="light" title="Da sáng" style="background:#f3cbb2;" onclick="WristTryOn.setSkin('light', this)"></button>
-                                <button type="button" class="tryon-skin-swatch active" data-skin="medium" title="Da trung bình" style="background:#dca783;" onclick="WristTryOn.setSkin('medium', this)"></button>
-                                <button type="button" class="tryon-skin-swatch" data-skin="tan" title="Da ngăm" style="background:#a57150;" onclick="WristTryOn.setSkin('tan', this)"></button>
+                                <button type="button" class="tryon-skin-swatch" data-skin="light" title="Da sáng" style="background:#ecc4a8;" onclick="WristTryOn.setSkin('light', this)"></button>
+                                <button type="button" class="tryon-skin-swatch active" data-skin="medium" title="Da tự nhiên" style="background:#c9926e;" onclick="WristTryOn.setSkin('medium', this)"></button>
+                                <button type="button" class="tryon-skin-swatch" data-skin="tan" title="Da ngăm" style="background:#936041;" onclick="WristTryOn.setSkin('tan', this)"></button>
                             </div>
                         </div>
                         <div>
-                            <span class="tryon-sub-label">Kiểu dây đeo:</span>
+                            <span class="tryon-sub-label">Trang phục cổ tay:</span>
+                            <div class="tryon-sleeve-group">
+                                <button type="button" class="tryon-sleeve-btn active" data-sleeve="none" onclick="WristTryOn.setSleeve('none', this)">Tay trần</button>
+                                <button type="button" class="tryon-sleeve-btn" data-sleeve="shirt" onclick="WristTryOn.setSleeve('shirt', this)">Sơ mi</button>
+                                <button type="button" class="tryon-sleeve-btn" data-sleeve="suit" onclick="WristTryOn.setSleeve('suit', this)">Vest</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tryon-custom-row">
+                        <div style="width:100%;">
+                            <span class="tryon-sub-label">Thử phối kiểu dây đeo 3D:</span>
                             <div class="tryon-strap-group">
-                                <button type="button" class="tryon-strap-btn active" data-strap="steel" onclick="WristTryOn.setStrap('steel', this)">Thép</button>
+                                <button type="button" class="tryon-strap-btn active" data-strap="auto" onclick="WristTryOn.setStrap('auto', this)">Nguyên bản</button>
+                                <button type="button" class="tryon-strap-btn" data-strap="steel" onclick="WristTryOn.setStrap('steel', this)">Thép</button>
                                 <button type="button" class="tryon-strap-btn" data-strap="demi" onclick="WristTryOn.setStrap('demi', this)">Demi</button>
+                                <button type="button" class="tryon-strap-btn" data-strap="gold" onclick="WristTryOn.setStrap('gold', this)">Vàng 18K</button>
+                                <button type="button" class="tryon-strap-btn" data-strap="rosegold" onclick="WristTryOn.setStrap('rosegold', this)">Vàng Hồng</button>
                                 <button type="button" class="tryon-strap-btn" data-strap="leather" onclick="WristTryOn.setStrap('leather', this)">Da</button>
                                 <button type="button" class="tryon-strap-btn" data-strap="sport" onclick="WristTryOn.setStrap('sport', this)">Cao su</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Hộp Fit Advisor -->
-                    <div class="tryon-fit-box">
-                        <div class="tryon-fit-header">
-                            <span>ĐÁNH GIÁ ĐỘ VỪA VẶN (FIT ADVISOR)</span>
-                            <span id="tryonFitBadge" class="tryon-fit-badge">Vừa vặn hoàn hảo</span>
+                    <!-- HỘP ĐÁNH GIÁ ĐỘ VỪA VẶN (FIT ADVISOR NỔI BẬT CAO CẤP) -->
+                    <div id="tryonFitBox" class="tryon-fit-box fit-theme-good">
+                        <div class="tryon-fit-hero-top">
+                            <div class="tryon-fit-title-col">
+                                <span class="tryon-fit-eyebrow">&#9733; ĐÁNH GIÁ ĐỘ VỪA VẶN (FIT ADVISOR)</span>
+                                <div class="tryon-fit-score-line">
+                                    Điểm hợp tay: <strong id="tryonFitScoreVal">96/100</strong>
+                                    <span class="tryon-fit-cover-chip" id="tryonFitCoverKpi">87% bề ngang tay</span>
+                                </div>
+                            </div>
+                            <span id="tryonFitBadge" class="tryon-fit-badge is-good">&#10003; VỪA VẶN HOÀN HẢO</span>
                         </div>
-                        <div class="tryon-fit-bar-track">
-                            <div id="tryonFitBar" class="tryon-fit-bar-fill"></div>
+
+                        <!-- Thước đo phân vùng trực quan (Nhỏ | Tỷ lệ vàng | Thể thao | Tràn càng) -->
+                        <div class="tryon-fit-gauge-wrap">
+                            <div class="tryon-fit-zones">
+                                <div class="fit-zone fit-zone-small" title="Nhỏ gọn (<72%)"></div>
+                                <div class="fit-zone fit-zone-golden" title="Tỷ lệ vàng (72% - 85%)"><span>TỶ LỆ VÀNG</span></div>
+                                <div class="fit-zone fit-zone-sport" title="Thể thao (85% - 95%)"></div>
+                                <div class="fit-zone fit-zone-over" title="Tràn càng (>95%)"></div>
+                            </div>
+                            <div id="tryonFitPin" class="tryon-fit-pin" style="left: 52%;">
+                                <span id="tryonFitPinLabel" class="tryon-fit-pin-tag">87%</span>
+                            </div>
                         </div>
                         <div class="tryon-fit-scale">
                             <span>Nhỏ (&lt;72%)</span>
-                            <span>Chuẩn (72–85%)</span>
+                            <span class="fit-scale-golden">&#9733; Chuẩn Tỷ lệ vàng (72–85%)</span>
+                            <span>Thể thao (85–95%)</span>
                             <span>Tràn (&gt;95%)</span>
                         </div>
+
                         <p id="tryonFitDesc" class="tryon-fit-desc"></p>
-                        <p id="tryonFitSuggest" class="tryon-fit-suggest"></p>
+
+                        <div class="tryon-fit-suggest-callout">
+                            <span id="tryonFitSuggest" class="tryon-fit-suggest"></span>
+                            <a id="tryonFinderLink" href="Default.aspx#wristFinderSection" class="tryon-fit-finder-link">Tìm mẫu hợp cổ tay này &rarr;</a>
+                        </div>
                     </div>
 
                     <!-- Hành động: Chụp ảnh PNG & Thêm vào giỏ hàng -->
@@ -610,9 +594,10 @@
 
     <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/vendor/three.min.js") %>"></script>
     <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/vendor/OrbitControls.js") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-catalog.js?v=20261207v2") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-viewer.js?v=20261207v2") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/wrist-tryon-3d.js?v=20261206") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-catalog.js?v=20261209_v3") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-viewer.js?v=20261209_v3") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/hand-3d-mesh.js?v=20261209_v3") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/wrist-tryon-3d.js?v=20261209_v3") %>"></script>
 
     <script type="text/javascript">
         // Đổi sang chế độ Ảnh thực tế và hiển thị ảnh khi click thumbnail

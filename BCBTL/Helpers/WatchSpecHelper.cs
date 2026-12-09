@@ -60,6 +60,7 @@ namespace BCBTL
             if (lowerTitle.Contains("srpd") || lowerTitle.Contains("seiko 5")) return 42.5;
             if (lowerTitle.Contains("submariner") || lowerTitle.Contains("sbga211") || lowerTitle.Contains("snowflake")) return 41.0;
             if (lowerTitle.Contains("presage")) return 40.5;
+            if (lowerTitle.Contains("daytona") || lowerTitle.Contains("day-date") || lowerTitle.Contains("gmt-master") || lowerTitle.Contains("tsuyosa") || lowerTitle.Contains("bm7100")) return 40.0;
             if (lowerTitle.Contains("alpinist") || lowerTitle.Contains("spb121")) return 39.5;
             if (lowerTitle.Contains("datejust 36")) return 36.0;
             if (lowerTitle.Contains("em0500")) return 32.0;

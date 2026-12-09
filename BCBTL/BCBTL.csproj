@@ -93,11 +93,15 @@
     <Content Include="Admin\ManageOrders.aspx" />
     <Content Include="Admin\ManageAccounts.aspx" />
     <Content Include="Assets\js\main.js" />
+    <Content Include="Assets\js\hand-3d-mesh.js" />
     <Content Include="Assets\js\wrist-tryon-3d.js" />
+    <Content Include="Assets\js\wrist-watch-finder.js" />
     <Content Include="Assets\js\watch-3d-catalog.js" />
     <Content Include="Assets\js\watch-3d-viewer.js" />
     <Content Include="Assets\js\vendor\three.min.js" />
     <Content Include="Assets\js\vendor\OrbitControls.js" />
+    <Content Include="Assets\images\wrist3d\hand_dorsal.jpg" />
+    <Content Include="Assets\images\wrist3d\hand_volar.jpg" />
     <Content Include="Assets\images\gallery\1\thumb_1.jpg" />
     <Content Include="Assets\images\gallery\1\thumb_2.jpg" />
     <Content Include="Assets\images\gallery\1\thumb_3.jpg" />

@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Text;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -45,23 +48,59 @@ namespace BCBTL
 
                 var watchList = watchQuery
                     .ToList()
-                    .Select(w => new
+                    .Select(w =>
                     {
-                        w.ID_P,
-                        w.Title,
-                        w.Image,
-                        w.Gender,
-                        w.OrderKey,
-                        w.CreaDate,
-                        w.BrandName,
-                        w.Price,
-                        w.OriginalPrice,
-                        w.StockQuantity,
-                        w.DiscountPercent,
-                        DiameterText = WatchSpecHelper.FormatDiameter(
-                            WatchSpecHelper.ExtractDiameterMm(w.Title, w.Sumary, w.Contents, w.Gender))
+                        double diaMm = WatchSpecHelper.ExtractDiameterMm(w.Title, w.Sumary, w.Contents, w.Gender);
+                        return new
+                        {
+                            w.ID_P,
+                            w.Title,
+                            w.Image,
+                            w.Gender,
+                            w.OrderKey,
+                            w.CreaDate,
+                            w.BrandName,
+                            w.Price,
+                            w.OriginalPrice,
+                            w.StockQuantity,
+                            w.DiscountPercent,
+                            DiameterMm = diaMm,
+                            DiameterText = WatchSpecHelper.FormatDiameter(diaMm)
+                        };
                     })
                     .ToList();
+
+                // 0. Serialize live SQL watch catalog for "Đo Cổ Tay Chọn Đồng Hồ Phù Hợp"
+                if (litWristFinderData != null)
+                {
+                    var sb = new StringBuilder();
+                    sb.Append("<script type=\"text/javascript\">window.KEVLOUIS_HOME_WATCHES = [");
+                    for (int i = 0; i < watchList.Count; i++)
+                    {
+                        var item = watchList[i];
+                        if (i > 0) sb.Append(",");
+                        string imgFile = string.IsNullOrEmpty(item.Image) ? "default-watch.jpg" : item.Image;
+                        string imgUrl = ResolveUrl("~/Assets/images/products/" + imgFile);
+                        decimal origPrice = item.OriginalPrice ?? item.Price;
+                        int disc = item.DiscountPercent ?? 0;
+                        sb.AppendFormat(
+                            CultureInfo.InvariantCulture,
+                            "{{id:{0},title:\"{1}\",brand:\"{2}\",gender:{3},price:{4:0},orig:{5:0},disc:{6},stock:{7},img:\"{8}\",dia:{9:0.#}}}",
+                            item.ID_P,
+                            HttpUtility.JavaScriptStringEncode(item.Title ?? ""),
+                            HttpUtility.JavaScriptStringEncode(item.BrandName ?? ""),
+                            item.Gender,
+                            item.Price,
+                            origPrice,
+                            disc,
+                            item.StockQuantity,
+                            HttpUtility.JavaScriptStringEncode(imgUrl),
+                            item.DiameterMm
+                        );
+                    }
+                    sb.Append("];</script>");
+                    litWristFinderData.Text = sb.ToString();
+                }
 
                 // 1. Men watches (Gender == 1)
                 rptMenWatches.DataSource = watchList.Where(w => w.Gender == 1).Take(4).ToList();
