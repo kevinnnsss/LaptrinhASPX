@@ -88,12 +88,14 @@
     <Content Include="Assets\css\admin.css" />
     <Content Include="Admin\Admin.Master" />
     <Content Include="Admin\Dashboard.aspx" />
+    <Content Include="Admin\Statistics.aspx" />
     <Content Include="Admin\ManageMenus.aspx" />
     <Content Include="Admin\ManageProducts.aspx" />
     <Content Include="Admin\ManageOrders.aspx" />
     <Content Include="Admin\ManageAccounts.aspx" />
     <Content Include="Assets\js\main.js" />
     <Content Include="Assets\js\hand-3d-mesh.js" />
+    <Content Include="Assets\js\hand-3d-female-mesh.js" />
     <Content Include="Assets\js\wrist-tryon-3d.js" />
     <Content Include="Assets\js\wrist-watch-finder.js" />
     <Content Include="Assets\js\watch-3d-catalog.js" />
@@ -101,6 +103,8 @@
     <Content Include="Assets\js\vendor\three.min.js" />
     <Content Include="Assets\js\vendor\OrbitControls.js" />
     <Content Include="Assets\images\wrist3d\hand_dorsal.jpg" />
+    <Content Include="Assets\images\wrist3d\hand_female_dorsal.jpg" />
+    <Content Include="Assets\images\wrist3d\hand_female_volar.jpg" />
     <Content Include="Assets\images\wrist3d\hand_volar.jpg" />
     <Content Include="Assets\images\gallery\1\thumb_1.jpg" />
     <Content Include="Assets\images\gallery\1\thumb_2.jpg" />
@@ -353,6 +357,13 @@
     </Compile>
     <Compile Include="Admin\Dashboard.aspx.designer.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Statistics.aspx.cs">
+      <DependentUpon>Statistics.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Statistics.aspx.designer.cs">
+      <DependentUpon>Statistics.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\ManageMenus.aspx.cs">
       <DependentUpon>ManageMenus.aspx</DependentUpon>

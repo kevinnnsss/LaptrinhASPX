@@ -75,21 +75,6 @@
                         <div id="watch3dStageBox" class="watch3d-product-stage">
                             <canvas id="watch3dProductCanvas"></canvas>
                             <div id="watch3dLoadingBadge" class="w3d-loading-badge">Đang dựng mô hình 3D...</div>
-                            <div class="w3d-drag-badge">Kéo xoay 360&deg; &bull; Cuộn zoom</div>
-                            <div id="w3dLiveClock" class="w3d-live-clock">&#9201; --:--:--</div>
-                            <div class="w3d-face-switch" role="group" aria-label="Chế độ mặt đồng hồ 3D">
-                                <button type="button" class="w3d-face-btn active" data-facemode="realtime" onclick="Watch3DViewer.setFaceMode('realtime', this)">Giờ Thực</button>
-                                <button type="button" class="w3d-face-btn" data-facemode="photo" onclick="Watch3DViewer.setFaceMode('photo', this)">10:10 Gốc</button>
-                            </div>
-                            <div class="w3d-toolbar">
-                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('front', this)">Chính diện</button>
-                                <button type="button" class="w3d-cam-btn active" onclick="Watch3DViewer.snap('hero', this)">Nghiêng 3D</button>
-                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('side', this)">Cạnh núm</button>
-                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('back', this)">Mặt đáy</button>
-                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('clasp', this)">Dây &amp; Khóa</button>
-                                <button type="button" class="w3d-tool-btn" title="Tự động xoay" onclick="Watch3DViewer.toggleRotate(this)">&#10227;</button>
-                                <button type="button" class="w3d-tool-btn" title="Toàn màn hình" onclick="Watch3DViewer.toggleFullscreen()">&#9974;</button>
-                            </div>
                         </div>
 
                         <asp:Image ID="imgMainProduct" runat="server" CssClass="detail-main-img" ClientIDMode="Static" style="display:none;" />
@@ -118,6 +103,32 @@
                         %>
                     </div>
 
+                    <!-- BẢNG ĐIỀU KHIỂN 3D BÊN NGOÀI (DƯỚI 3D 360° & TRÊN THỬ CỔ TAY 3D) -->
+                    <div id="w3dControlDock" class="w3d-control-dock">
+                        <div class="w3d-dock-meta">
+                            <div id="w3dLiveClock" class="w3d-live-clock">&#9201; --:--:--</div>
+                            <div class="w3d-drag-badge">Kéo xoay 360&deg; &bull; Cuộn zoom</div>
+                            <div class="w3d-face-switch" role="group" aria-label="Chế độ mặt đồng hồ 3D">
+                                <button type="button" class="w3d-face-btn active" data-facemode="realtime" onclick="Watch3DViewer.setFaceMode('realtime', this)">Giờ Thực</button>
+                                <button type="button" class="w3d-face-btn" data-facemode="photo" onclick="Watch3DViewer.setFaceMode('photo', this)">10:10 Gốc</button>
+                            </div>
+                        </div>
+                        <div class="w3d-toolbar">
+                            <div class="w3d-cam-group">
+                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('front', this)">Chính diện</button>
+                                <button type="button" class="w3d-cam-btn active" onclick="Watch3DViewer.snap('hero', this)">Nghiêng 3D</button>
+                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('side', this)">Cạnh núm</button>
+                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('back', this)">Mặt đáy</button>
+                                <button type="button" class="w3d-cam-btn" onclick="Watch3DViewer.snap('clasp', this)">Dây &amp; Khóa</button>
+                            </div>
+                            <div class="w3d-tool-group">
+                                <span class="w3d-divider" aria-hidden="true"></span>
+                                <button type="button" class="w3d-tool-btn" title="Tự động xoay" onclick="Watch3DViewer.toggleRotate(this)">&#10227;</button>
+                                <button type="button" class="w3d-tool-btn" title="Toàn màn hình" onclick="Watch3DViewer.toggleFullscreen()">&#9974;</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Nút mở Studio Thử Cổ Tay 3D -->
                     <div class="tryon-launch-wrap">
                         <button type="button" id="btnOpenWristTryOn" class="btn-wrist-tryon" onclick="openWristTryOnModal()">
@@ -128,8 +139,8 @@
                                 </svg>
                             </span>
                             <span class="tryon-launch-text">
-                                <strong>Thử Lên Cổ Tay 3D (Fit Advisor)</strong>
-                                <small>Đo chu vi tay 14–21 cm &amp; kiểm tra độ vừa vặn theo tỷ lệ thật</small>
+                                <strong id="tryonLaunchTitle">Thử Lên Cổ Tay 3D (Fit Advisor)</strong>
+                                <small id="tryonLaunchSub">Đo chu vi tay 14–21 cm &amp; kiểm tra độ vừa vặn theo tỷ lệ thật</small>
                             </span>
                             <span class="tryon-launch-badge">3D LIVE</span>
                         </button>
@@ -442,7 +453,13 @@
                             <button type="button" class="tryon-chip-btn" onclick="WristTryOn.snapAngle('clasp', this)">Mặt dưới (Khóa)</button>
                             <button type="button" class="tryon-chip-btn active" id="btnTryonRuler" onclick="WristTryOn.toggleRuler()">Thước mm: Bật</button>
                         </div>
-                        <span class="tryon-drag-hint">Kéo xoay 360&deg; &bull; Cuộn zoom</span>
+                        <div class="tryon-toolbar-subrow">
+                            <span class="tryon-drag-hint">Kéo xoay 360&deg; &bull; Cuộn zoom</span>
+                            <div class="tryon-gender-switch" role="group" aria-label="Chọn mô hình cổ tay 3D">
+                                <button type="button" class="tryon-gender-btn active" data-hand-gender="male" onclick="WristTryOn.setHandGender('male', this)">Cổ tay Nam</button>
+                                <button type="button" class="tryon-gender-btn" data-hand-gender="female" onclick="WristTryOn.setHandGender('female', this)">Cổ tay Nữ</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="tryonStage3D" class="tryon-stage-3d tryon-webgl-stage">
@@ -498,9 +515,9 @@
                         </div>
                         <input id="tryonWristSlider" type="range" min="14.0" max="21.0" step="0.1" value="16.5" class="tryon-slider" />
                         <div class="tryon-range-hints">
-                            <span>14 cm (Tay nhỏ)</span>
-                            <span>16.5 cm (TB Châu Á)</span>
-                            <span>21 cm (Tay lớn)</span>
+                            <span id="tryonHintMin">14 cm (Tay nhỏ)</span>
+                            <span id="tryonHintMid">16.5 cm (TB Châu Á)</span>
+                            <span id="tryonHintMax">21 cm (Tay lớn)</span>
                         </div>
                     </div>
 
@@ -594,10 +611,11 @@
 
     <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/vendor/three.min.js") %>"></script>
     <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/vendor/OrbitControls.js") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-catalog.js?v=20261209_v3") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-viewer.js?v=20261209_v3") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/hand-3d-mesh.js?v=20261209_v3") %>"></script>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/wrist-tryon-3d.js?v=20261209_v3") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-catalog.js?v=20261210_v1") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/watch-3d-viewer.js?v=20261210_v1") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/hand-3d-mesh.js?v=20261210_v1") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/hand-3d-female-mesh.js?v=20261210_v2") %>"></script>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Assets/js/wrist-tryon-3d.js?v=20261210_v2") %>"></script>
 
     <script type="text/javascript">
         // Đổi sang chế độ Ảnh thực tế và hiển thị ảnh khi click thumbnail

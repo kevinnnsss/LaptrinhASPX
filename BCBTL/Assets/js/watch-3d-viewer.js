@@ -1433,6 +1433,7 @@
 
     function setViewMode(mode) {
         var box3d = byId('watch3dStageBox');
+        var dock3d = byId('w3dControlDock');
         var imgEl = byId('imgMainProduct');
         var btn3d = byId('btnMode3D');
         var btnPhoto = byId('btnModePhoto');
@@ -1446,6 +1447,7 @@
         viewer.activeMode = mode;
 
         if (box3d) box3d.style.display = (mode === '3d') ? 'block' : 'none';
+        if (dock3d) dock3d.style.display = (mode === '3d') ? 'block' : 'none';
         if (imgEl) imgEl.style.display = (mode === 'photo') ? 'block' : 'none';
 
         if (btn3d) btn3d.classList.toggle('active', mode === '3d');

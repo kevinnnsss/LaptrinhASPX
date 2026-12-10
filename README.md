@@ -17,7 +17,7 @@
 4. Nhấn phím **F5 (Execute)** để hệ thống tự động:
    * Tạo cơ sở dữ liệu `layout`.
    * Khởi tạo đủ 6 bảng chuẩn hóa: `Acounts`, `Menus`, `PageItems`, `ProductPrices`, `Orders`, `OrderDetails`.
-   * Nạp sẵn toàn bộ danh mục hãng (Casio, Seiko, Citizen, Rolex), **19 mẫu đồng hồ kèm liên kết ảnh thật sắc nét (HD)**, bài viết kiến thức và tài khoản quản trị mẫu.
+   * Nạp sẵn **100% dữ liệu đồng bộ giống máy phát triển**: `16` tài khoản, `10` danh mục/menu hãng (Casio, Seiko, Citizen, Rolex), `21` sản phẩm đồng hồ kèm ảnh thật + `1` bài viết kiến thức, `38` đơn hàng mẫu (`59` chi tiết đơn hàng) phục vụ đầy đủ trang Dashboard & Thống kê (`Statistics.aspx`).
    *(💡 **Cách thay thế nhanh cho SQL Server 2022:** Bạn cũng có thể Restore trực tiếp file backup [`Database_layout.bak`](Database_layout.bak) ở thư mục gốc trong SSMS).*
 
 ### 🔹 Bước 2: Mở Dự Án Bằng Visual Studio

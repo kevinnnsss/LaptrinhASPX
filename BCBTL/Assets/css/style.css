@@ -3878,36 +3878,80 @@ img {
     pointer-events: none;
 }
 
+/* External 2-row 3D Control Console (below 3D 360° thumbs, above Fit Advisor) */
+.w3d-control-dock {
+    margin-top: 12px;
+    background: linear-gradient(145deg, #151921 0%, #1F2530 100%);
+    border: 1px solid rgba(201, 166, 83, 0.38);
+    box-shadow: 0 6px 18px rgba(15, 19, 26, 0.14);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.w3d-dock-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
 .w3d-drag-badge {
-    position: absolute;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 19, 26, 0.65);
-    color: #F3F4F6;
-    font-size: 10.5px;
+    position: static;
+    transform: none;
+    background: transparent;
+    color: #AEB6C2;
+    font-size: 11px;
     font-weight: 600;
-    padding: 4px 11px;
-    border-radius: 999px;
+    padding: 0;
+    border-radius: 0;
     pointer-events: none;
     white-space: nowrap;
 }
 
 .w3d-toolbar {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
+    position: static;
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    background: rgba(15, 19, 26, 0.82);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(197, 160, 89, 0.3);
-    border-radius: 999px;
-    padding: 5px 8px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 6px;
+    background: transparent;
+    backdrop-filter: none;
+    border: none;
+    border-radius: 0;
+    padding: 8px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.w3d-toolbar::-webkit-scrollbar {
+    display: none;
+}
+
+.w3d-cam-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.w3d-tool-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding-left: 4px;
+}
+
+.w3d-divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.16);
+    margin: 0 3px;
 }
 
 .w3d-cam-btn,
@@ -3916,12 +3960,25 @@ img {
     border: 1px solid transparent;
     color: #E5E7EB;
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
-    padding: 4px 9px;
+    padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.18s ease;
+}
+
+.w3d-tool-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 .w3d-cam-btn:hover,
@@ -3930,11 +3987,17 @@ img {
     color: #FFFFFF;
 }
 
-.w3d-cam-btn.active,
-.w3d-tool-btn.active {
-    background: var(--gold-color);
+.w3d-cam-btn.active {
+    background: linear-gradient(135deg, #DFBE6F 0%, #C8A24B 100%);
     color: var(--obsidian);
     font-weight: 800;
+    box-shadow: 0 2px 8px rgba(201, 166, 83, 0.35);
+}
+
+.w3d-tool-btn.active {
+    background: rgba(201, 166, 83, 0.22);
+    border-color: #D4B261;
+    color: #F3D992;
 }
 
 .thumb-3d-badge {
@@ -3963,32 +4026,27 @@ img {
 }
 
 .w3d-live-clock {
-    position: absolute;
-    top: 40px;
-    left: 12px;
-    background: rgba(15, 19, 26, 0.80);
-    border: 1px solid rgba(134, 239, 172, 0.42);
+    position: static;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(86, 154, 135, 0.55);
     color: #86EFAC;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     pointer-events: none;
-    z-index: 4;
+    white-space: nowrap;
 }
 
 .w3d-face-switch {
-    position: absolute;
-    top: 40px;
-    right: 12px;
-    display: flex;
+    position: static;
+    display: inline-flex;
     gap: 3px;
-    background: rgba(15, 19, 26, 0.80);
-    border: 1px solid rgba(197, 160, 89, 0.35);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(201, 166, 83, 0.45);
     border-radius: 999px;
     padding: 2px;
-    z-index: 4;
 }
 
 .w3d-face-btn {
@@ -3996,17 +4054,62 @@ img {
     border: none;
     color: #E5E7EB;
     font-family: var(--font-sans);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.16s ease;
 }
 
 .w3d-face-btn.active {
-    background: var(--gold-color);
+    background: linear-gradient(135deg, #DFBE6F 0%, #C8A24B 100%);
     color: var(--obsidian);
+}
+
+/* Try-On Modal Hand Gender Switcher (Cổ tay Nam / Cổ tay Nữ) */
+.tryon-toolbar-subrow {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.tryon-gender-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 166, 83, 0.35);
+    border-radius: 999px;
+    padding: 2px;
+}
+
+.tryon-gender-btn {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.tryon-gender-btn:hover {
+    color: #FFFFFF;
+}
+
+.tryon-gender-btn.active {
+    background: linear-gradient(135deg, #DFBE6F 0%, #C8A24B 100%);
+    color: #14171D;
+    font-weight: 800;
 }
 
 /* ==========================================================================

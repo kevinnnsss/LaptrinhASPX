@@ -8,83 +8,159 @@
     <title><%: Page.Title %> - Quản Trị Hệ Thống KevLouis Watch</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link href="~/Assets/css/admin.css?v=20261204_horology3d" rel="stylesheet" runat="server" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="~/Assets/css/admin.css?v=20261209_v35" rel="stylesheet" runat="server" />
     <asp:ContentPlaceHolder ID="headAdmin" runat="server">
     </asp:ContentPlaceHolder>
 </head>
 <body>
     <form id="formAdmin" runat="server">
         <asp:ScriptManager ID="smAdmin" runat="server"></asp:ScriptManager>
-        <div class="admin-wrapper">
-            <!-- 1. SIDEBAR (OBSIDIAN & CHAMPAGNE GOLD) -->
-            <aside class="admin-sidebar">
-                <div class="admin-brand">
-                    <span class="admin-brand-crest" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <div class="admin-shell" id="adminShell">
+            <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+            <!-- 1. COLLAPSIBLE SIDEBAR (OBSIDIAN × CHAMPAGNE GOLD) -->
+            <aside class="admin-sidebar" aria-label="Menu quản trị">
+                <button type="button" class="sidebar-edge-toggle" id="edgeToggleBtn" title="Thu gọn / Mở rộng menu (Phím [ )">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+
+                <div class="sidebar-brand">
+                    <span class="brand-crest" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <circle cx="12" cy="13" r="7" />
                             <path d="M12 9v4l2.5 2M9 3h6M12 3v3" />
                         </svg>
                     </span>
-                    <div>
+                    <div class="brand-text">
                         <h1>KEV<span>LOUIS</span></h1>
-                        <small>Atelier Admin v2.0</small>
+                        <small>Atelier Admin v3.5</small>
                     </div>
                 </div>
 
-                <ul class="admin-nav">
-                    <li>
-                        <a href="Dashboard.aspx">
-                            <span class="nav-icon">📊</span>
-                            <span>Bảng Điều Khiển</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="ManageProducts.aspx">
-                            <span class="nav-icon">⌚</span>
-                            <span>Quản Lý Sản Phẩm</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="ManageMenus.aspx">
-                            <span class="nav-icon">📑</span>
-                            <span>Danh Mục &amp; Thương Hiệu</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="ManageOrders.aspx">
-                            <span class="nav-icon">🛒</span>
-                            <span>Quản Lý Đơn Hàng</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="ManageAccounts.aspx">
-                            <span class="nav-icon">👥</span>
-                            <span>Quản Lý Tài Khoản</span>
-                        </a>
-                    </li>
-                    <li class="admin-nav-divider">
-                        <a href="../Default.aspx" target="_blank">
-                            <span class="nav-icon">🌐</span>
-                            <span>Xem Website Khách &rarr;</span>
-                        </a>
-                    </li>
-                </ul>
+                <div class="sidebar-scroll">
+                    <div class="nav-group">
+                        <div class="nav-group-label">Tổng Quan</div>
+                        <ul class="nav-list">
+                            <li class="nav-item">
+                                <a href="Dashboard.aspx" class='nav-link <%= GetNavActiveClass("Dashboard.aspx") %>' data-tooltip="Bảng Điều Khiển">
+                                    <span class="nav-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+                                    </span>
+                                    <span class="nav-text">Bảng Điều Khiển</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="Statistics.aspx" class='nav-link <%= GetNavActiveClass("Statistics.aspx") %>' data-tooltip="Thống Kê &amp; Báo Cáo">
+                                    <span class="nav-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                                    </span>
+                                    <span class="nav-text">Thống Kê &amp; Báo Cáo</span>
+                                    <span class="nav-pill pill-gold">Mới</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-group">
+                        <div class="nav-group-label">Quản Lý Cửa Hàng</div>
+                        <ul class="nav-list">
+                            <li class="nav-item">
+                                <a href="ManageProducts.aspx" class='nav-link <%= GetNavActiveClass("ManageProducts.aspx") %>' data-tooltip="Quản Lý Sản Phẩm">
+                                    <span class="nav-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13.5 13.5"/><path d="M9.5 6.5 10 3h4l.5 3.5M9.5 17.5 10 21h4l.5-3.5"/></svg>
+                                    </span>
+                                    <span class="nav-text">Quản Lý Sản Phẩm</span>
+                                    <span class="nav-pill"><asp:Literal ID="litNavProducts" runat="server">0</asp:Literal></span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ManageMenus.aspx" class='nav-link <%= GetNavActiveClass("ManageMenus.aspx") %>' data-tooltip="Danh Mục &amp; Thương Hiệu">
+                                    <span class="nav-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h10M4 18h14"/><circle cx="19" cy="12" r="2"/></svg>
+                                    </span>
+                                    <span class="nav-text">Danh Mục &amp; Thương Hiệu</span>
+                                    <span class="nav-pill"><asp:Literal ID="litNavMenus" runat="server">0</asp:Literal></span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ManageOrders.aspx" class='nav-link <%= GetNavActiveClass("ManageOrders.aspx") %>' data-tooltip="Quản Lý Đơn Hàng">
+                                    <span class="nav-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                    </span>
+                                    <span class="nav-text">Quản Lý Đơn Hàng</span>
+                                    <span class="nav-pill pill-gold"><asp:Literal ID="litNavOrders" runat="server">0</asp:Literal></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-group">
+                        <div class="nav-group-label">Hệ Thống</div>
+                        <ul class="nav-list">
+                            <li class="nav-item">
+                                <a href="ManageAccounts.aspx" class='nav-link <%= GetNavActiveClass("ManageAccounts.aspx") %>' data-tooltip="Quản Lý Tài Khoản">
+                                    <span class="nav-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                    </span>
+                                    <span class="nav-text">Quản Lý Tài Khoản</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <a href="../Default.aspx" target="_blank" class="storefront-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span>Xem Website Khách ↗</span>
+                    </a>
+                    <div class="shortcut-hint">Nhấn <kbd>[</kbd> thu gọn / mở menu</div>
+                </div>
             </aside>
 
             <!-- 2. MAIN WORKSPACE -->
             <div class="admin-main">
-                <!-- TOPBAR -->
-                <header class="admin-header">
-                    <div class="admin-title-area">
-                        <span class="admin-eyebrow">KevLouis Atelier Console</span>
-                        <h2><%: Page.Title %></h2>
+                <!-- STICKY TOPBAR -->
+                <header class="admin-topbar">
+                    <div class="topbar-left">
+                        <button type="button" class="btn-menu-toggle" id="topbarToggleBtn" title="Thu gọn / Mở rộng thanh menu">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="12" x2="15" y2="12"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                        <div class="page-heading">
+                            <div class="breadcrumb">
+                                <span>KevLouis Atelier</span>
+                                <span class="sep">/</span>
+                                <span><%: Page.Title %></span>
+                            </div>
+                            <h2><%: Page.Title %></h2>
+                        </div>
                     </div>
-                    <div class="admin-user-area">
-                        <span class="admin-badge">Quản Trị Viên</span>
-                        <span class="admin-greeting">Xin chào, <b><asp:Literal ID="litAdminName" runat="server">Admin</asp:Literal></b></span>
-                        <span class="admin-sep">|</span>
-                        <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn-logout" OnClick="btnLogout_Click">Đăng Xuất [&#10005;]</asp:LinkButton>
+
+                    <div class="topbar-right">
+                        <a href="Statistics.aspx" class="topbar-icon-btn" title="Xem Thống Kê &amp; Cảnh Báo Tồn Kho">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <asp:PlaceHolder ID="phLowStockDot" runat="server" Visible="false"><span class="notif-dot"></span></asp:PlaceHolder>
+                        </a>
+
+                        <div class="user-chip">
+                            <span class="user-avatar">QT</span>
+                            <div class="user-meta">
+                                <strong><asp:Literal ID="litAdminName" runat="server">Admin</asp:Literal></strong>
+                                <small>Quản Trị Viên</small>
+                            </div>
+                        </div>
+
+                        <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn-logout" OnClick="btnLogout_Click">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            <span>Đăng Xuất</span>
+                        </asp:LinkButton>
                     </div>
                 </header>
 
@@ -96,5 +172,40 @@
             </div>
         </div>
     </form>
+
+    <script>
+        (function () {
+            var shell = document.getElementById('adminShell');
+            var edgeBtn = document.getElementById('edgeToggleBtn');
+            var topBtn = document.getElementById('topbarToggleBtn');
+            var backdrop = document.getElementById('mobileBackdrop');
+            var STORAGE_KEY = 'kevlouis_admin_sidebar_collapsed';
+
+            if (window.innerWidth > 900 && localStorage.getItem(STORAGE_KEY) === '1') {
+                shell.classList.add('is-collapsed');
+            }
+
+            window.toggleAdminSidebar = function () {
+                if (window.innerWidth <= 900) {
+                    shell.classList.toggle('mobile-open');
+                } else {
+                    var collapsed = shell.classList.toggle('is-collapsed');
+                    localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0');
+                }
+            };
+
+            if (edgeBtn) edgeBtn.addEventListener('click', window.toggleAdminSidebar);
+            if (topBtn) topBtn.addEventListener('click', window.toggleAdminSidebar);
+            if (backdrop) backdrop.addEventListener('click', function () { shell.classList.remove('mobile-open'); });
+
+            document.addEventListener('keydown', function (e) {
+                var tag = document.activeElement ? document.activeElement.tagName : '';
+                if (e.key === '[' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                    e.preventDefault();
+                    window.toggleAdminSidebar();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

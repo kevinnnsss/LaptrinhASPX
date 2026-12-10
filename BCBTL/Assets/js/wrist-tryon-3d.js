@@ -20,10 +20,14 @@
         camTween: null,
         armGroup: null,
         handMesh: null,
+        handGender: 'male',
+        handGeometries: { male: null, female: null },
         dorsalMat: null,
         volarMat: null,
-        baseDorsalImg: null,
-        baseVolarImg: null,
+        baseSkinImgs: {
+            male: { dorsal: null, volar: null, loading: false },
+            female: { dorsal: null, volar: null, loading: false }
+        },
         gradedSkinCache: {},
         dialTexCache: {},
         bezelTexCache: {},
@@ -39,6 +43,79 @@
         showRuler: true,
         profile: null
     };
+
+    function resolveDefaultHandGender(cfg) {
+        var g = cfg && cfg.gender;
+        if (g === 2 || g === '2') return 'female';
+        return 'male';
+    }
+
+    function getActiveHandData(gender) {
+        var g = gender || studio.handGender;
+        if (g === 'female' && window.KEVLOUIS_HAND3D_FEMALE_B64) {
+            return window.KEVLOUIS_HAND3D_FEMALE_B64;
+        }
+        return window.KEVLOUIS_HAND3D_B64 || { wristTopY: 18.66, wristBotY: -18.91, wristHalfW: 27.14, wristZCenter: 0.15 };
+    }
+
+    function getWristRange(gender) {
+        var g = gender || studio.handGender;
+        if (g === 'female') {
+            return {
+                min: 12.5,
+                max: 18.0,
+                def: 14.5,
+                hints: ['12.5 cm (Tay nhỏ)', '14.5 cm (Phổ biến Nữ)', '18 cm (Tay lớn)']
+            };
+        }
+        return {
+            min: 14.0,
+            max: 21.0,
+            def: 16.5,
+            hints: ['14 cm (Tay nhỏ)', '16.5 cm (TB Châu Á)', '21 cm (Tay lớn)']
+        };
+    }
+
+    function applyHandGenderUI(resetToDefault) {
+        var isFemale = (studio.handGender === 'female');
+        var range = getWristRange(studio.handGender);
+
+        if (resetToDefault) {
+            studio.wristCm = range.def;
+        } else {
+            studio.wristCm = Math.min(range.max, Math.max(range.min, studio.wristCm));
+        }
+
+        var sl = byId('tryonWristSlider');
+        if (sl) {
+            sl.min = range.min.toFixed(1);
+            sl.max = range.max.toFixed(1);
+            sl.value = studio.wristCm.toFixed(1);
+        }
+
+        if (byId('tryonHintMin')) byId('tryonHintMin').textContent = range.hints[0];
+        if (byId('tryonHintMid')) byId('tryonHintMid').textContent = range.hints[1];
+        if (byId('tryonHintMax')) byId('tryonHintMax').textContent = range.hints[2];
+
+        if (byId('tryonModalTitle')) {
+            byId('tryonModalTitle').textContent = isFemale
+                ? 'Thử Đồng Hồ Trên Cổ Tay Nữ 3D'
+                : 'Thử Đồng Hồ Trên Cổ Tay Nam 3D';
+        }
+
+        if (byId('tryonLaunchTitle')) {
+            byId('tryonLaunchTitle').textContent = isFemale
+                ? 'Thử Lên Cổ Tay 3D (Fit Advisor • Cổ Tay Nữ)'
+                : 'Thử Lên Cổ Tay 3D (Fit Advisor • Cổ Tay Nam)';
+        }
+        if (byId('tryonLaunchSub')) {
+            byId('tryonLaunchSub').textContent = isFemale
+                ? 'Đo chu vi tay Nữ 12.5–18 cm & kiểm tra độ vừa vặn theo tỷ lệ thật'
+                : 'Đo chu vi tay Nam 14–21 cm & kiểm tra độ vừa vặn theo tỷ lệ thật';
+        }
+
+        syncActiveButtons('.tryon-gender-btn', 'data-hand-gender', studio.handGender);
+    }
 
     function byId(id) {
         return document.getElementById(id);
@@ -227,15 +304,53 @@
         return tex;
     }
 
+    function loadSkinPair(gender) {
+        var g = (gender === 'female') ? 'female' : 'male';
+        var slot = studio.baseSkinImgs[g];
+        if (slot.dorsal && slot.volar) {
+            if (studio.handGender === g) applySkinToneTextures();
+            return;
+        }
+        if (slot.loading) return;
+        slot.loading = true;
+
+        var ready = 0;
+        function onOneReady() {
+            ready++;
+            if (ready === 2) {
+                slot.loading = false;
+                if (studio.handGender === g) applySkinToneTextures();
+            }
+        }
+
+        var dImg = new Image();
+        dImg.crossOrigin = 'anonymous';
+        dImg.onload = function () { slot.dorsal = dImg; onOneReady(); };
+        dImg.onerror = function () { slot.loading = false; };
+        dImg.src = (g === 'female')
+            ? 'Assets/images/wrist3d/hand_female_dorsal.jpg?v=20261210_v2'
+            : 'Assets/images/wrist3d/hand_dorsal.jpg';
+
+        var vImg = new Image();
+        vImg.crossOrigin = 'anonymous';
+        vImg.onload = function () { slot.volar = vImg; onOneReady(); };
+        vImg.onerror = function () { slot.loading = false; };
+        vImg.src = (g === 'female')
+            ? 'Assets/images/wrist3d/hand_female_volar.jpg?v=20261210_v2'
+            : 'Assets/images/wrist3d/hand_volar.jpg';
+    }
+
     function applySkinToneTextures() {
-        if (!studio.baseDorsalImg || !studio.baseVolarImg || !studio.dorsalMat || !studio.volarMat) return;
-        var dk = 'd_' + studio.skin;
-        var vk = 'v_' + studio.skin;
+        var g = studio.handGender;
+        var slot = studio.baseSkinImgs[g];
+        if (!slot || !slot.dorsal || !slot.volar || !studio.dorsalMat || !studio.volarMat) return;
+        var dk = g + '_d_' + studio.skin;
+        var vk = g + '_v_' + studio.skin;
         if (!studio.gradedSkinCache[dk]) {
-            studio.gradedSkinCache[dk] = makeGradedSkinTexture(studio.baseDorsalImg, studio.skin);
+            studio.gradedSkinCache[dk] = makeGradedSkinTexture(slot.dorsal, studio.skin);
         }
         if (!studio.gradedSkinCache[vk]) {
-            studio.gradedSkinCache[vk] = makeGradedSkinTexture(studio.baseVolarImg, studio.skin);
+            studio.gradedSkinCache[vk] = makeGradedSkinTexture(slot.volar, studio.skin);
         }
 
         studio.dorsalMat.map = studio.gradedSkinCache[dk];
@@ -288,8 +403,12 @@
     // =========================================================================
     // 2. WATERTIGHT PHOTOREALISTIC 3D HUMAN HAND GEOMETRY
     // =========================================================================
-    function buildPhotoreal3DHandGeometry() {
-        var hd = window.KEVLOUIS_HAND3D_B64;
+    function buildPhotoreal3DHandGeometry(gender) {
+        var g = gender || studio.handGender;
+        if (studio.handGeometries[g]) return studio.handGeometries[g];
+        var hd = (g === 'female' && window.KEVLOUIS_HAND3D_FEMALE_B64)
+            ? window.KEVLOUIS_HAND3D_FEMALE_B64
+            : window.KEVLOUIS_HAND3D_B64;
         if (!hd) {
             // Safe fallback cylinder if mesh script missing
             var fb = new THREE.CylinderGeometry(27, 32, 220, 32);
@@ -391,6 +510,7 @@
         geo.setIndex(new THREE.BufferAttribute(idx, 1));
         geo.addGroup(0, topTris * 3, 0);
         geo.addGroup(topTris * 3, topTris * 3, 1);
+        studio.handGeometries[g] = geo;
         return geo;
     }
 
@@ -446,7 +566,7 @@
         var cfg = getConfig();
         var m = calcMetrics();
         var p = m.profile;
-        var hd = window.KEVLOUIS_HAND3D_B64 || { wristTopY: 18.66, wristBotY: -18.91, wristHalfW: 27.14, wristZCenter: 0.15 };
+        var hd = getActiveHandData();
         var s = m.armScale;
 
         if (studio.armGroup) {
@@ -932,8 +1052,8 @@
         studio.camera = camera;
         studio.controls = controls;
 
-        // Photorealistic 3D Human Hand
-        var handGeo = buildPhotoreal3DHandGeometry();
+        // Photorealistic 3D Human Hand (Male or Female depending on product gender)
+        var handGeo = buildPhotoreal3DHandGeometry(studio.handGender);
         studio.dorsalMat = new THREE.MeshStandardMaterial({
             color: 0xD29B78, roughness: 0.72, metalness: 0.01, envMap: studio.envMap, envMapIntensity: 0.12
         });
@@ -946,21 +1066,8 @@
         studio.armGroup.add(studio.handMesh);
         scene.add(studio.armGroup);
 
-        // Load Real Dorsal & Volar Skin Textures
-        var skinReadyCount = 0;
-        function checkSkinLoaded() {
-            skinReadyCount++;
-            if (skinReadyCount === 2) applySkinToneTextures();
-        }
-        var dImg = new Image();
-        dImg.crossOrigin = 'anonymous';
-        dImg.onload = function () { studio.baseDorsalImg = dImg; checkSkinLoaded(); };
-        dImg.src = 'Assets/images/wrist3d/hand_dorsal.jpg';
-
-        var vImg = new Image();
-        vImg.crossOrigin = 'anonymous';
-        vImg.onload = function () { studio.baseVolarImg = vImg; checkSkinLoaded(); };
-        vImg.src = 'Assets/images/wrist3d/hand_volar.jpg';
+        // Load Real Dorsal & Volar Skin Textures for active gender
+        loadSkinPair(studio.handGender);
 
         studio.webglReady = true;
         var loadBadge = byId('tryonLoadingBadge');
@@ -1096,15 +1203,18 @@
         var cfg = getConfig();
         studio.profile = getProductProfile(cfg);
 
-        if (typeof optionalWristCm === 'number' && !isNaN(optionalWristCm)) {
-            studio.wristCm = Math.min(21.0, Math.max(14.0, optionalWristCm));
-            if (byId('tryonWristSlider')) byId('tryonWristSlider').value = studio.wristCm.toFixed(1);
-        }
-
         if (!modal.dataset.userEdited) {
+            studio.handGender = resolveDefaultHandGender(cfg);
             studio.strapMode = 'auto';
             syncActiveButtons('.tryon-strap-btn', 'data-strap', 'auto');
+            applyHandGenderUI(typeof optionalWristCm !== 'number' || isNaN(optionalWristCm));
             modal.dataset.userEdited = '1';
+        }
+
+        if (typeof optionalWristCm === 'number' && !isNaN(optionalWristCm)) {
+            var rng = getWristRange(studio.handGender);
+            studio.wristCm = Math.min(rng.max, Math.max(rng.min, optionalWristCm));
+            if (byId('tryonWristSlider')) byId('tryonWristSlider').value = studio.wristCm.toFixed(1);
         }
 
         if (byId('tryonProductSubtitle')) {
@@ -1148,6 +1258,20 @@
         if (studio.rulerGroup) studio.rulerGroup.visible = studio.showRuler;
         var hud = byId('tryonHudRuler');
         if (hud) hud.style.display = studio.showRuler ? 'flex' : 'none';
+    }
+
+    function setHandGender(gender, btnEl) {
+        var g = (gender === 'female') ? 'female' : 'male';
+        studio.handGender = g;
+        applyHandGenderUI(true);
+        if (btnEl) btnEl.classList.add('active');
+
+        if (studio.webglReady && studio.handMesh) {
+            studio.handMesh.geometry = buildPhotoreal3DHandGeometry(g);
+            loadSkinPair(g);
+            rebuildWatchAndStrap();
+        }
+        updateFitAdvisor();
     }
 
     function setSkin(skinKey, btnEl) {
@@ -1232,13 +1356,18 @@
         }
     }
 
-    // Check URL query parameters (?wrist=17.5&tryon=1) when arriving from Homepage Wrist Finder
+    // Initialize gender-aware launch button & check URL query parameters (?wrist=17.5&tryon=1)
     document.addEventListener('DOMContentLoaded', function () {
+        var cfg = getConfig();
+        studio.handGender = resolveDefaultHandGender(cfg);
+        applyHandGenderUI(true);
+
         try {
             var params = new URLSearchParams(window.location.search || '');
             var wParam = parseFloat(params.get('wrist'));
-            if (!isNaN(wParam) && wParam >= 13.0 && wParam <= 22.0) {
-                studio.wristCm = Math.min(21.0, Math.max(14.0, wParam));
+            if (!isNaN(wParam) && wParam >= 12.0 && wParam <= 22.0) {
+                var rng = getWristRange(studio.handGender);
+                studio.wristCm = Math.min(rng.max, Math.max(rng.min, wParam));
                 var sl = byId('tryonWristSlider');
                 if (sl) sl.value = studio.wristCm.toFixed(1);
             }
@@ -1253,6 +1382,7 @@
         close: closeModal,
         snapAngle: snapAngle,
         toggleRuler: toggleRuler,
+        setHandGender: setHandGender,
         setSkin: setSkin,
         setSleeve: setSleeve,
         setStrap: setStrap,
