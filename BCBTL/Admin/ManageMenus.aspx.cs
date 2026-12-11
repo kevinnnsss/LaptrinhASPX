@@ -68,7 +68,7 @@ namespace BCBTL.Admin
             int order = 1;
             int.TryParse(txtOrderKey.Text.Trim(), out order);
             string link = txtLink.Text.Trim();
-            if (string.IsNullOrEmpty(link)) link = "#";
+            bool isAutoLink = string.IsNullOrEmpty(link);
             bool hide = chkHide.Checked;
 
             using (var db = DbContextHelper.GetContext())
@@ -81,12 +81,19 @@ namespace BCBTL.Admin
                         Lable = lable,
                         Parent = parent,
                         Pos = 1,
-                        UrlLink = link,
+                        UrlLink = isAutoLink ? "#" : link,
                         OrderKey = order,
                         Hide = hide
                     };
                     db.Menus.InsertOnSubmit(mn);
                     db.SubmitChanges();
+
+                    if (isAutoLink && parent > 0)
+                    {
+                        mn.UrlLink = "ProductList.aspx?idmn=" + mn.ID_MN;
+                        db.SubmitChanges();
+                    }
+
                     ShowMsg("Thêm danh mục mới thành công!", false);
                 }
                 else
@@ -98,7 +105,7 @@ namespace BCBTL.Admin
                     {
                         mn.Lable = lable;
                         mn.Parent = parent;
-                        mn.UrlLink = link;
+                        mn.UrlLink = isAutoLink ? (parent > 0 ? "ProductList.aspx?idmn=" + mid : "#") : link;
                         mn.OrderKey = order;
                         mn.Hide = hide;
                         db.SubmitChanges();

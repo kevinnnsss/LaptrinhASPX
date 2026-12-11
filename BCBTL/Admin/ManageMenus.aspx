@@ -42,8 +42,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Đường dẫn liên kết (URL):</label>
-                    <asp:TextBox ID="txtLink" runat="server" CssClass="form-control" placeholder="VD: ProductList.aspx?idmn=7 hoặc #"></asp:TextBox>
+                    <label>Đường dẫn liên kết (URL) <span style="font-weight:400;color:#64748b;">(Để trống sẽ tự tạo)</span>:</label>
+                    <asp:TextBox ID="txtLink" runat="server" CssClass="form-control" placeholder="Để trống để tự tạo (VD: ProductList.aspx?idmn=...)"></asp:TextBox>
                 </div>
 
                 <asp:Button ID="btnSaveMenu" runat="server" Text="✓ LƯU DANH MỤC" CssClass="btn btn-success" Width="100%" OnClick="btnSaveMenu_Click" />

@@ -25,3 +25,8 @@ build/
 ## Scratch & Temporary Test scripts
 scratch/
 ~$*.docx
+
+## Chặn thông tin nhạy cảm / mật khẩu hosting khi Publish
+*.pubxml.user
+*.secret.config
+Web.Production.config
