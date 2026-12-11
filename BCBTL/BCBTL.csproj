@@ -134,34 +134,16 @@
     <Content Include="Assets\images\gallery\9\thumb_1.jpg" />
     <Content Include="Assets\images\gallery\9\thumb_2.jpg" />
     <Content Include="Assets\images\gallery\9\thumb_3.jpg" />
-    <Content Include="Assets\images\products\babyg_bga280.jpg" />
-    <Content Include="Assets\images\products\casio_efr539d.jpg" />
-    <Content Include="Assets\images\products\citizen_bm7100.jpg" />
-    <Content Include="Assets\images\products\citizen_em0500.jpg" />
     <Content Include="Assets\images\products\default-watch.jpg" />
-    <Content Include="Assets\images\products\gshock_ga2100.jpg" />
     <Content Include="Assets\images\products\news_phanbiet.jpg" />
-    <Content Include="Assets\images\products\rolex_datejust.jpg" />
-    <Content Include="Assets\images\products\rolex_submariner.jpg" />
-    <Content Include="Assets\images\products\seiko5_srpd55k1.jpg" />
-    <Content Include="Assets\images\products\seiko_presage.jpg" />
-    <Content Include="Assets\images\products\sp_casio_babyg.jpg" />
     <Content Include="Assets\images\products\sp_casio_babyg_hd.jpg" />
-    <Content Include="Assets\images\products\sp_casio_edifice.jpg" />
     <Content Include="Assets\images\products\sp_casio_edifice_hd.jpg" />
-    <Content Include="Assets\images\products\sp_casio_gshock.jpg" />
     <Content Include="Assets\images\products\sp_casio_gshock_hd.jpg" />
-    <Content Include="Assets\images\products\sp_citizen_bm7100.jpg" />
     <Content Include="Assets\images\products\sp_citizen_bm7100_hd.jpg" />
-    <Content Include="Assets\images\products\sp_citizen_em0500.jpg" />
     <Content Include="Assets\images\products\sp_citizen_em0500_hd.jpg" />
-    <Content Include="Assets\images\products\sp_rolex_datejust.jpg" />
     <Content Include="Assets\images\products\sp_rolex_datejust_hd.jpg" />
-    <Content Include="Assets\images\products\sp_rolex_submariner.jpg" />
     <Content Include="Assets\images\products\sp_rolex_submariner_hd.jpg" />
-    <Content Include="Assets\images\products\sp_seiko_5sports.jpg" />
     <Content Include="Assets\images\products\sp_seiko_5sports_hd.jpg" />
-    <Content Include="Assets\images\products\sp_seiko_presage.jpg" />
     <Content Include="Assets\images\products\sp_seiko_presage_hd.jpg" />
     <Content Include="Assets\images\products\sp_casio_ltpv007_hd.jpg" />
     <Content Include="Assets\images\products\sp_casio_mtp1374_hd.jpg" />
@@ -234,11 +216,6 @@
     <Content Include="Assets\images\showrooms\showroom_mytho.jpg" />
   </ItemGroup>
   <ItemGroup>
-    <!-- <Compile Include="cuahangdonghokevins.designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>cuahangdonghokevins.dbml</DependentUpon>
-    </Compile> -->
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WatchStore.designer.cs">
       <AutoGen>True</AutoGen>
@@ -395,14 +372,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="cuahangdonghokevins.dbml">
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>cuahangdonghokevins.designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </Content>
-    <None Include="cuahangdonghokevins.dbml.layout">
-      <DependentUpon>cuahangdonghokevins.dbml</DependentUpon>
-    </None>
     <None Include="packages.config" />
     <None Include="WatchStore.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

@@ -46,7 +46,7 @@
     }
 
     function evaluateWatchFit(w, wristWidthMm) {
-        var cat = (window.Watch3DCatalog && window.Watch3DCatalog.PROFILES && window.Watch3DCatalog.PROFILES[w.id]) || null;
+        var cat = (window.KEVLOUIS_WATCH_3D_CATALOG && window.KEVLOUIS_WATCH_3D_CATALOG[w.id]) || null;
         var dia = (cat && cat.caseDia) || parseFloat(w.dia) || 40;
         var l2l = (cat && cat.lugToLug) || (dia * 1.18);
         var ratio = l2l / wristWidthMm;

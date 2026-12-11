@@ -157,13 +157,11 @@
 
     function getProductProfile(cfg) {
         var pid = cfg.productId || 8;
-        if (window.Watch3DCatalog) {
-            if (window.Watch3DCatalog.PROFILES && window.Watch3DCatalog.PROFILES[pid]) {
-                return window.Watch3DCatalog.PROFILES[pid];
-            }
-            if (typeof window.Watch3DCatalog.getProfile === 'function') {
-                return window.Watch3DCatalog.getProfile(pid);
-            }
+        if (typeof window.getWatch3DProfile === 'function') {
+            return window.getWatch3DProfile(pid, cfg);
+        }
+        if (window.KEVLOUIS_WATCH_3D_CATALOG && window.KEVLOUIS_WATCH_3D_CATALOG[pid]) {
+            return window.KEVLOUIS_WATCH_3D_CATALOG[pid];
         }
         var dia = parseFloat(cfg.defaultSizeMm) || 40;
         return {
@@ -190,7 +188,6 @@
         var thickness = parseFloat(p.thickness) || 11.8;
 
         var wristWidthMm = (studio.wristCm * 10) / 3.05;
-        var wristThickMm = wristWidthMm / 1.45;
         var ratio = lugToLug / wristWidthMm;
         var pct = Math.round(ratio * 100);
 
@@ -212,9 +209,7 @@
             caseDia: caseDia,
             lugToLugMm: lugToLug,
             thicknessMm: thickness,
-            l2lRatio: lugToLug / caseDia,
             wristWidthMm: wristWidthMm,
-            wristThickMm: wristThickMm,
             ratio: ratio,
             pct: pct,
             fitScore: Math.min(100, Math.max(35, fitScore)),
@@ -555,13 +550,38 @@
         studio.armGroup.add(g);
     }
 
+    function disposeGroup(group) {
+        if (!group) return;
+        group.traverse(function (obj) {
+            if (obj.geometry && typeof obj.geometry.dispose === 'function') {
+                obj.geometry.dispose();
+            }
+            if (obj.material) {
+                var mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                for (var i = 0; i < mats.length; i++) {
+                    if (mats[i] && typeof mats[i].dispose === 'function') {
+                        mats[i].dispose();
+                    }
+                }
+            }
+        });
+    }
+
     // =========================================================================
     // 3. FIXED-SPEC 3D WATCH HEAD + 360° WRAPPED BRACELET & BOTTOM CLASP
     // =========================================================================
     function rebuildWatchAndStrap() {
         if (!studio.scene) return;
-        if (studio.watchGroup) studio.scene.remove(studio.watchGroup);
-        if (studio.strapGroup) studio.scene.remove(studio.strapGroup);
+        if (studio.watchGroup) {
+            studio.scene.remove(studio.watchGroup);
+            disposeGroup(studio.watchGroup);
+            studio.watchGroup = null;
+        }
+        if (studio.strapGroup) {
+            studio.scene.remove(studio.strapGroup);
+            disposeGroup(studio.strapGroup);
+            studio.strapGroup = null;
+        }
 
         var cfg = getConfig();
         var m = calcMetrics();
@@ -708,7 +728,8 @@
                 bzRing.position.y = bezelTopY + 0.92;
                 wg.add(bzRing);
 
-                loadUrlTexture(studio.bezelTexCache, 'Assets/images/products/clean/bezel_' + pid + '.jpg', function (tex) {
+                var bezelUrl = p.cleanBezelUrl || ('Assets/images/products/clean/bezel_' + pid + '.jpg');
+                loadUrlTexture(studio.bezelTexCache, bezelUrl, function (tex) {
                     if (tex) {
                         bzPhotoMat.map = tex;
                         bzPhotoMat.needsUpdate = true;
@@ -729,7 +750,8 @@
         dialMesh.position.y = dialY;
         wg.add(dialMesh);
 
-        loadUrlTexture(studio.dialTexCache, 'Assets/images/products/clean/dial_' + pid + '.jpg', function (tex) {
+        var dialUrl = p.cleanDialUrl || ('Assets/images/products/clean/dial_' + pid + '.jpg');
+        loadUrlTexture(studio.dialTexCache, dialUrl, function (tex) {
             if (tex) {
                 dialMat.map = tex;
                 dialMat.color.setHex(0xffffff);
@@ -875,7 +897,11 @@
 
     function rebuildRulers3D(m, wristTopY, wristZC) {
         if (!studio.scene) return;
-        if (studio.rulerGroup) studio.scene.remove(studio.rulerGroup);
+        if (studio.rulerGroup) {
+            studio.scene.remove(studio.rulerGroup);
+            disposeGroup(studio.rulerGroup);
+            studio.rulerGroup = null;
+        }
 
         var rg = new THREE.Group();
         rg.visible = studio.showRuler;
