@@ -164,7 +164,7 @@
                 <asp:Button ID="btnLogin" runat="server" Text="ĐĂNG NHẬP NGAY" CssClass="btn-login" OnClick="btnLogin_Click" />
 
                 <div style="text-align:center; margin-top:16px; font-size:12.5px; color:#B8B3A8;">
-                    Chưa có tài khoản? <a href="Register.aspx" style="color:#E5C98B; font-weight:700;">Đăng ký thành viên ngay &rarr;</a>
+                    <a style="color:#E5C98B" href="Recovery.aspx">Quên mật khẩu?</a><br/>Chưa có tài khoản? <a href="Register.aspx" style="color:#E5C98B; font-weight:700;">Đăng ký thành viên ngay &rarr;</a>
                 </div>
 
                 <asp:Label ID="lblError" runat="server" CssClass="error-msg" Visible="false"></asp:Label>

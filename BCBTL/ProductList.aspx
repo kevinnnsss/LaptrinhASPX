@@ -193,6 +193,7 @@
 
                                 <div class="product-info">
                                     <span class="product-brand"><%# Eval("BrandName") %></span>
+                                    <a class="kl-link" href='Compare.aspx?ids=<%# Eval("ID_P") %>'>+ So sánh</a>
                                     <h3 class="product-title">
                                         <a href='<%# "ProductDetail.aspx?id=" + Eval("ID_P") %>' title='<%# Eval("Title") %>'>
                                             <%# Eval("Title") %>

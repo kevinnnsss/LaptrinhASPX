@@ -77,6 +77,15 @@
     <Content Include="NewsList.aspx" />
     <Content Include="NewsDetail.aspx" />
     <Content Include="Contact.aspx" />
+    <Content Include="Compare.aspx" />
+    <Content Include="Customer.css" />
+    <Content Include="Recovery.aspx" />
+    <Content Include="MyOrders.aspx" />
+    <Content Include="Reviews.ascx" />
+    <Compile Include="Helpers\CustomerTools.cs" />
+    <EmbeddedResource Include="..\UpgradeWatch.sql">
+      <LogicalName>UpgradeWatch.sql</LogicalName>
+    </EmbeddedResource>
     <Content Include="Cart.aspx" />
     <Content Include="Checkout.aspx" />
     <Content Include="OrderSuccess.aspx" />

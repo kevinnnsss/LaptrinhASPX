@@ -1,6 +1,6 @@
 <%@ Page Title="Chi Tiết Đồng Hồ" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ProductDetail.aspx.cs" Inherits="BCBTL.ProductDetail" %>
 
-<script runat="server">
+<%@ Register Src="~/Reviews.ascx" TagPrefix="kl" TagName="Reviews" %><script runat="server">
     protected System.Collections.Generic.List<string> GetGalleryImages()
     {
         var list = new System.Collections.Generic.List<string>();
@@ -172,7 +172,7 @@
                     </h1>
 
                     <div class="detail-meta-row">
-                        <span>Mã SP: <b><asp:Literal ID="litProductSku" runat="server"></asp:Literal></b></span>
+                        <a class="kl-link" href="Compare.aspx?ids=<%: Server.UrlEncode(Request.QueryString["id"]) %>">So sánh</a> <span>Mã SP: <b><asp:Literal ID="litProductSku" runat="server"></asp:Literal></b></span>
                         <span>•</span>
                         <span>Giới tính: <b><asp:Literal ID="litProductGender" runat="server"></asp:Literal></b></span>
                         <span>•</span>
@@ -355,7 +355,7 @@
             </div>
         </asp:Panel>
 
-        <!-- 4. RELATED PRODUCTS -->
+        <kl:Reviews runat="server" ID="customerReviews" /><!-- 4. RELATED PRODUCTS -->
         <section class="section-wrap" style="margin-top:40px;">
             <div class="section-header">
                 <div>

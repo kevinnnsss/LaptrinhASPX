@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="Assets/css/style.css?v=20261210_v1" />
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
-</head>
+<link rel="stylesheet" href="Customer.css" /></head>
 <body>
     <form id="form1" runat="server">
         <asp:ScriptManager ID="smSite" runat="server" EnablePartialRendering="true"></asp:ScriptManager>
@@ -33,7 +33,7 @@
                 <div class="top-bar-right">
                     <a href="TrackOrder.aspx" class="top-bar-link top-bar-gold">Tra cứu đơn hàng</a>
                     <span class="top-bar-sep">|</span>
-                    <a href="ProductList.aspx" class="top-bar-link">Bộ sưu tập</a>
+                    <a href="Compare.aspx" class="top-bar-link">So sánh</a> | <a href="ProductList.aspx" class="top-bar-link">Bộ sưu tập</a>
                     <span class="top-bar-sep">|</span>
                     <asp:Literal ID="litUserAuth" runat="server"></asp:Literal>
                 </div>

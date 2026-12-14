@@ -1,0 +1,11 @@
+.kl{max-width:1120px;width:94%;margin:40px auto;color:#191d22;line-height:1.65;overflow-wrap:anywhere}
+.kl h1,.kl h2{font-family:Georgia,serif;margin-bottom:16px}
+.kl a,.kl-link{color:#815c1b;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.kl .box{background:white;border:1px solid #dfd7c9;border-radius:14px;padding:22px;margin:16px 0}
+.kl .pair{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eee7dd;padding:12px 0}
+.kl label{display:block;font-weight:600;margin:14px 0}
+.kl input:not([type=hidden]),.kl textarea,.kl select{display:block;background:#faf8f4;color:#222;border:1px solid #d5c7af;padding:12px;border-radius:8px;width:min(100%,480px);font:inherit;margin-top:6px}
+.kl input[type=submit]{background:#161b22;color:#f7db9e;width:auto;cursor:pointer;padding:12px 24px}
+.kl .compare{display:grid;grid-auto-columns:minmax(270px,1fr);grid-auto-flow:column;gap:14px;overflow:auto}
+.kl .compare img{display:block;height:190px;width:100%;object-fit:contain}
+.kl .compare h3{min-height:5em;margin:12px 0;font-size:18px}

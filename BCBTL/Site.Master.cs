@@ -52,7 +52,7 @@ namespace BCBTL
                 }
 
                 litUserAuth.Text = string.Format(
-                    "<span class='top-bar-gold'>Xin chào, {0}</span>{1} | <a href='Logout.aspx' class='top-bar-link'>Đăng xuất</a>",
+                    "<span class='top-bar-gold'>Xin chào, {0}</span>{1} | <a href='MyOrders.aspx' class='top-bar-link'>Đơn của tôi</a> | <a href='Logout.aspx' class='top-bar-link'>Đăng xuất</a>",
                     Server.HtmlEncode(displayName),
                     adminLink
                 );
