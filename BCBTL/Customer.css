@@ -21,3 +21,30 @@
 #watchSpecs.differences .same{display:none}
 #watchSpecs tbody tr:hover td{background:#fcf8ee}
 @media(max-width:700px){#watchSpecs th,#watchSpecs td{padding:10px;font-size:14px}#watchSpecs th:first-child{width:115px}#watchSpecs img{height:120px}}
+.order-history .order-card{margin:22px 0;background:#fff;border:1px solid #e1d6c4;border-radius:16px;overflow:hidden}
+.order-history .order-header,.order-history .order-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px;background:#f8f5ef}
+.order-history .order-header h2{font-size:21px;margin:0}
+.order-history time,.order-history .order-meta{color:#61594e;font-size:14px}
+.order-history .order-status{border-radius:20px;padding:4px 12px;background:#f4e5c8;color:#634711;font-weight:700;font-size:13px}
+.order-history .order-status[data-status="Đã hoàn tất"]{background:#e1efe4;color:#235b35}
+.order-history .order-status[data-status="Đã hủy"]{background:#fbe7e3;color:#862f25}
+.order-history .order-items{list-style:none;margin:0;padding:0 24px}
+.order-history .order-item{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0}
+.order-history .order-item+.order-item{border-top:1px solid #eee7dd}
+.order-history .order-item img{object-fit:contain;border:1px solid #eee7dd;border-radius:10px;background:#fff}
+.order-history .order-product{color:#222;text-decoration:none}
+.order-history .order-product:hover{text-decoration:underline}
+.order-history .order-delivery summary{cursor:pointer;font-weight:700;color:#815c1b}
+.order-history .order-delivery p{margin:8px 0 0}
+.order-history .order-totals{margin:0;width:min(100%,330px)}
+.order-history .order-totals div{display:flex;justify-content:space-between;gap:12px}
+.order-history .order-totals dd{margin:0;text-align:right;white-space:nowrap}
+.order-history .order-total{font-weight:800;font-size:17px}
+@media(max-width:600px){
+ .order-history .order-header,.order-history .order-footer{padding:14px 16px}
+ .order-history .order-footer{flex-direction:column}
+ .order-history .order-items{padding:0 16px}
+ .order-history .order-item{grid-template-columns:64px minmax(0,1fr);gap:6px 12px}
+ .order-history .order-item img{width:64px;height:64px;grid-row:span 2}
+ .order-history .order-amount{grid-column:2}
+}
