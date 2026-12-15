@@ -1,0 +1,37 @@
+\babel@toc {vietnamese}{}\relax 
+\contentsline {chapter}{\numberline {1}Tổng quan đề tài và công nghệ sử dụng}{5}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Đặt vấn đề và Mục tiêu đề tài}{5}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Đối tượng sử dụng và Phạm vi hệ thống}{5}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Kiến trúc hệ thống và Công nghệ sử dụng}{5}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Cấu trúc mã nguồn dự án}{6}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Phân tích và thiết kế hệ thống}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Phân rã chức năng hệ thống}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Thiết kế Cơ sở dữ liệu (8 bảng SQL Server)}{9}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Cơ chế tự động nâng cấp CSDL (Additive Migration)}{10}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Chi tiết các chức năng đã xây dựng}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Phân hệ Khách hàng (Client)}{11}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Khung giao diện chung (Site.Master) và Điều hướng động}{11}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Trang chủ (Default.aspx), Hero 3D tương tác và Fit Advisor}{11}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Danh sách, Tìm kiếm, Lọc đa tiêu chí và Sắp xếp (ProductList.aspx)}{12}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Chi tiết sản phẩm, Trình xem 3D WebGL 360° và Studio Thử Cổ Tay 3D}{13}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Đánh giá sản phẩm (Reviews.ascx) và So sánh đồng hồ (Compare.aspx)}{15}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.6}Giỏ hàng AJAX, Mã giảm giá (Cart.aspx) và Thanh toán (Checkout.aspx)}{16}{subsection.3.1.6}%
+\contentsline {subsection}{\numberline {3.1.7}Tra cứu đơn hàng (TrackOrder.aspx) và Lịch sử mua hàng (MyOrders.aspx)}{17}{subsection.3.1.7}%
+\contentsline {subsection}{\numberline {3.1.8}Tài khoản và Khôi phục mật khẩu qua Email SMTP}{17}{subsection.3.1.8}%
+\contentsline {subsection}{\numberline {3.1.9}Tin tức chuyên ngành (NewsList, NewsDetail) và Liên hệ (Contact.aspx)}{18}{subsection.3.1.9}%
+\contentsline {section}{\numberline {3.2}Phân hệ Quản trị (Admin)}{18}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Khung quản trị chung và Cơ chế bảo vệ (Admin.Master)}{18}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Bảng điều khiển tổng quan (Admin/Dashboard.aspx)}{19}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Quản lý Sản phẩm (Admin/ManageProducts.aspx)}{19}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Quản lý Danh mục \& Menu (Admin/ManageMenus.aspx)}{20}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Quản lý Đơn hàng (Admin/ManageOrders.aspx)}{20}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.6}Quản lý Tài khoản (Admin/ManageAccounts.aspx)}{20}{subsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.2.7}Thống kê doanh thu, Biểu đồ và Xuất báo cáo CSV (Admin/Statistics.aspx)}{20}{subsection.3.2.7}%
+\contentsline {chapter}{\numberline {4}Bảo mật, kiểm thử và triển khai lên Internet (Azure)}{22}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Các cơ chế bảo mật và toàn vẹn dữ liệu}{22}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Quy trình Triển khai tự động (CI/CD) lên Microsoft Azure}{22}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Kết quả kiểm thử thực tế trên Website triển khai Internet}{23}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Kết luận, hạn chế và hướng phát triển}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Kết quả đạt được}{25}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Một số hạn chế tồn tại}{25}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Hướng phát triển trong tương lai}{26}{section.5.3}%
