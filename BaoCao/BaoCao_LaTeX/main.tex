@@ -321,18 +321,22 @@ Một điểm kỹ thuật đáng chú ý của dự án là tệp \texttt{Upgra
 \section{Phân hệ Khách hàng (Client)}
 
 \subsection{Khung giao diện chung (Site.Master) và Điều hướng động}
-Toàn bộ các trang khách hàng kế thừa từ \texttt{Site.Master}, đảm bảo tính nhất quán nhận diện thương hiệu cao cấp (tông đen -- vàng đồng -- trắng ngà). Thanh Top Bar hiển thị hotline \texttt{1900 2117} cùng các liên kết nhanh (Tra cứu đơn hàng, So sánh, Bộ sưu tập). Hệ thống tự động nhận diện Session đăng nhập để hiển thị liên kết Đăng nhập/Đăng ký hoặc lời chào cá nhân hóa, nút Đơn của tôi, Đăng xuất và lối tắt \texttt{[Trang Quản Trị]} nếu tài khoản là Admin. Thanh menu chính được đọc động từ bảng \texttt{dbo.Menus}; giỏ hàng mini sử dụng \texttt{UpdatePanel} giúp cập nhật tức thì số lượng và tổng tiền mà không phải tải lại trang.
+Toàn bộ các trang khách hàng kế thừa từ \texttt{Site.Master}, đảm bảo tính nhất quán nhận diện thương hiệu cao cấp (tông đen -- vàng đồng -- trắng ngà). Thanh Top Bar hiển thị hotline \texttt{1900 2117} cùng các liên kết nhanh (Tra cứu đơn hàng, So sánh, Bộ sưu tập). Hệ thống tự động nhận diện Session đăng nhập để hiển thị liên kết Đăng nhập/Đăng ký hoặc lời chào cá nhân hóa, nút Đơn của tôi, Đăng xuất và lối tắt \texttt{[Trang Quản Trị]} nếu tài khoản là Admin. Thanh điều hướng dính (Sticky Header) đọc động từ bảng \texttt{dbo.Menus} gồm 6 mục cấp 1 (Trang chủ, Thương hiệu, Đồng hồ Nam, Đồng hồ Nữ, Tin tức \& Đánh giá, Liên hệ); khi di chuột vào mục Thương hiệu sẽ xổ xuống menu đa cấp 4 thương hiệu chính (Casio Nhật Bản, Seiko Huyền thoại, Citizen Eco-Drive, Rolex Thụy Sĩ). Giỏ hàng mini sử dụng \texttt{UpdatePanel} giúp cập nhật tức thì số lượng và tổng tiền mà không phải tải lại trang, kèm nút cuộn nhanh lên đầu trang và Footer 4 cột giới thiệu hệ thống Boutique cùng chính sách bảo hành 5 năm Red Guarantee.
+
+\reportfig{images/hinh_3_nav.png}{Thanh điều hướng đa cấp (Menu Thương hiệu thả xuống từ CSDL) và khu vực Đồng hồ Nam tuyển chọn trên Trang chủ.}{fig:nav_home}
 
 \subsection{Trang chủ (Default.aspx), Hero 3D tương tác và Fit Advisor}
 Trang chủ được xây dựng như một showroom trực tuyến sống động với sân khấu Hero Đồng hồ Cơ 3D đa tầng (HTML5/CSS3 3D/SVG). Người dùng có thể di chuột để xoay nghiêng đồng hồ, theo dõi kim giờ/phút/giây chạy đúng thời gian thực, bấm nút lật $180^\circ$ để quan sát mặt đáy lộ cơ Sapphire và tùy biến trực tiếp màu mặt số (5 màu nhanh, bảng 12 sắc thái và bộ chọn màu tự do có thuật toán tự động tính độ tương phản kim/chữ).
 
 \reportfig{images/hinh_3_1.png}{Giao diện Trang chủ KevLouis Watch với Hero Đồng hồ Cơ 3D tương tác (web live).}{fig:home}
 
-Ngay bên dưới khu vực Hero là công cụ \textbf{Kiểm tra độ vừa cổ tay — Fit Advisor} (\texttt{Assets/js/wrist-watch-finder.js}). Dữ liệu 19 mẫu đồng hồ được nạp từ SQL Server sang JSON phía client. Khách hàng chọn nhanh mức chu vi cổ tay (15.2 / 16.5 / 17.8 cm) hoặc mở Modal kéo thước đo từ 13.5 đến 21.5 cm. Hệ thống tự động quy đổi sang bề ngang cổ tay (mm), tính khoảng đường kính mặt và Lug-to-Lug lý tưởng theo Tỷ lệ vàng Thụy Sĩ (72\% -- 85\%), lọc theo giới tính, chấm điểm hợp tay trên thang 100 và cung cấp đường dẫn trực tiếp (deep-link) sang trang chi tiết mở sẵn Studio 3D.
+Ngay bên dưới khu vực Hero là công cụ \textbf{Kiểm tra độ vừa cổ tay Fit Advisor} (\texttt{Assets/js/wrist-watch-finder.js}). Dữ liệu 19 mẫu đồng hồ được nạp từ SQL Server sang JSON phía client. Khách hàng chọn nhanh mức chu vi cổ tay (15.2 / 16.5 / 17.8 cm) hoặc mở Modal kéo thước đo từ 13.5 đến 21.5 cm. Hệ thống tự động quy đổi sang bề ngang cổ tay (mm), tính khoảng đường kính mặt và Lug-to-Lug lý tưởng theo Tỷ lệ vàng Thụy Sĩ (72\% -- 85\%), lọc theo giới tính, chấm điểm hợp tay trên thang 100 và cung cấp đường dẫn trực tiếp (deep-link) sang trang chi tiết mở sẵn Studio 3D.
 
-\reportfig{images/hinh_3_2.png}{Công cụ Fit Advisor — Đo chu vi cổ tay và gợi ý đồng hồ phù hợp theo Tỷ lệ vàng.}{fig:fit}
+\reportfig{images/hinh_3_2.png}{Công cụ Fit Advisor --- Đo chu vi cổ tay và gợi ý đồng hồ phù hợp theo Tỷ lệ vàng.}{fig:fit}
 
-Ngoài ra, trang chủ còn trưng bày 3 khu vực sản phẩm chọn lọc (Đồng hồ Nam tuyển chọn, Tuyệt tác mới về Boutique, Đồng hồ Nữ cao cấp) với nút thêm nhanh vào giỏ hàng, kèm khu vực Tạp chí \& Tin tức đồng hồ.
+Ngoài ra, trang chủ còn trưng bày 3 khu vực sản phẩm chọn lọc (Đồng Hồ Nam Tuyển Chọn, Tuyệt Tác Mới Về Boutique -- New Arrivals 2026, Đồng Hồ Nữ Cao Cấp) kèm khu vực Tạp chí \& Tin tức đồng hồ. Mỗi thẻ sản phẩm hiển thị trực quan nhãn phần trăm giảm giá, tem \texttt{CHÍNH HÃNG}, đường kính mặt số (mm), giá bán cạnh giá niêm yết gạch ngang, trạng thái tồn kho thời gian thực (Sẵn hàng kèm số lượng hoặc Tạm hết hàng tự động vô hiệu hóa nút thêm giỏ) cùng 2 nút thao tác nhanh \texttt{CHI TIẾT} và \texttt{+ GIỎ HÀNG}.
+
+\reportfig{images/hinh_3_new_arrivals.png}{Khu vực Tuyệt Tác Mới Về Boutique (New Arrivals 2026) hiển thị trạng thái tồn kho thời gian thực và nút thêm nhanh vào giỏ hàng.}{fig:new_arrivals}
 
 \subsection{Danh sách, Tìm kiếm, Lọc đa tiêu chí và Sắp xếp (ProductList.aspx)}
 Trang danh sách hiển thị toàn bộ 19 mẫu đồng hồ hiện có và hỗ trợ kết hợp đồng thời nhiều bộ lọc mà vẫn giữ nguyên ngữ cảnh trên URL (Query String): lọc theo Giới tính (Nam/Nữ/Unisex), Thương hiệu (Rolex, Seiko, Citizen, Casio kèm bộ đếm số lượng), Đường kính mặt số (< 36mm, 36--40mm, > 40mm trích xuất bằng \texttt{WatchSpecHelper}), Khoảng giá (4 mức từ dưới 3 triệu đến trên 10 triệu) và Từ khóa tìm kiếm. Người dùng có thể sắp xếp theo Mới nhất, Giá tăng dần, Giá giảm dần hoặc Tên A--Z.
@@ -350,34 +354,64 @@ Khi bấm nút \textbf{``Thử Lên Cổ Tay 3D''}, hệ thống mở Modal \tex
 
 \subsection{Đánh giá sản phẩm (Reviews.ascx) và So sánh đồng hồ (Compare.aspx)}
 \begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Đánh giá sản phẩm (\texttt{Reviews.ascx}):} Tích hợp ngay dưới trang chi tiết sản phẩm. Hiển thị điểm sao trung bình (/5), tổng số lượt đánh giá và danh sách tối đa 30 nhận xét mới nhất. Thành viên đăng nhập có thể chọn từ 1 đến 5 sao và viết nhận xét (tối đa 1.000 ký tự). Cơ chế Upsert (khóa chính kép \texttt{ProductId + Username} trên bảng \texttt{WatchReviews}) đảm bảo mỗi tài khoản chỉ lưu một đánh giá duy nhất trên mỗi sản phẩm và có thể cập nhật lại bất kỳ lúc nào.
+  \item \textbf{Đánh giá sản phẩm (\texttt{Reviews.ascx}):} Tích hợp ngay bên dưới trang chi tiết sản phẩm (\texttt{ProductDetail.aspx}), phía trên khu vực gợi ý Tuyệt Tác Cùng Thương Hiệu \& Phân Khúc. Module hiển thị điểm sao trung bình (/5), tổng số lượt đánh giá và danh sách tối đa 30 nhận xét mới nhất, đồng thời phân tách rõ 2 trạng thái người dùng: khách vãng lai thấy liên kết ``Đăng nhập để viết đánh giá'', trong khi thành viên đã đăng nhập thấy đầy đủ biểu mẫu gồm hộp chọn Số sao (1--5 sao), khung nhập Nhận xét của bạn (tối đa 1.000 ký tự) và nút Lưu đánh giá. Cơ chế Upsert trên khóa chính kép (\texttt{ProductId}, \texttt{Username}) của bảng \texttt{WatchReviews} đảm bảo mỗi tài khoản chỉ lưu một đánh giá duy nhất trên mỗi sản phẩm và có thể chỉnh sửa lại bất kỳ lúc nào.
+\end{itemize}
+
+\reportfig{images/hinh_3_reviews.png}{Khu vực Đánh giá sản phẩm (Reviews.ascx) khi đã đăng nhập với chọn 1--5 sao, khung viết nhận xét và gợi ý sản phẩm cùng phân khúc.}{fig:reviews}
+
+\begin{itemize}[leftmargin=0.8cm]
   \item \textbf{So sánh đồng hồ (\texttt{Compare.aspx}):} Cho phép đặt tối đa 3 mẫu đồng hồ cạnh nhau qua đường dẫn chia sẻ được (ví dụ \texttt{Compare.aspx?ids=9,8}). Bảng đối chiếu hiển thị giá bán cùng 14 tiêu chí kỹ thuật chuyên sâu (mã sản phẩm, đối tượng, tình trạng, đường kính, bộ máy, trữ cót, độ dày, trọng lượng, mặt kính, vỏ, dây, chống nước, đặc điểm nổi bật, mô tả). Người dùng có thể thêm/bỏ mẫu linh hoạt và bật hộp kiểm ``Chỉ hiện các điểm khác nhau'' để tập trung vào sự khác biệt.
 \end{itemize}
 
 \reportfig{images/hinh_3_6.png}{Trang So sánh đồng hồ trực diện với 14 tiêu chí kỹ thuật và bộ lọc điểm khác biệt.}{fig:compare}
 
 \subsection{Giỏ hàng AJAX, Mã giảm giá (Cart.aspx) và Thanh toán (Checkout.aspx)}
-Giỏ hàng hoạt động hoàn toàn bằng AJAX (\texttt{UpdatePanel} kèm hiệu ứng loading) và luôn đồng bộ lại giá bán cùng trần tồn kho thực tế từ SQL Server mỗi khi tải trang nhằm ngăn chặn sai lệch dữ liệu. Khách hàng có thể tăng/giảm/nhập số lượng, xóa từng sản phẩm, xóa toàn bộ giỏ hàng và áp dụng các mã giảm giá khuyến mãi (\texttt{KEV10}, \texttt{CHAOBAN}, \texttt{GIAM10}, \texttt{VIP10}, \texttt{SALE2026} — giảm 10\% tổng giá trị đơn hàng).
+Giỏ hàng hoạt động hoàn toàn bằng AJAX (\texttt{UpdatePanel} kèm hiệu ứng loading) và luôn đồng bộ lại giá bán cùng trần tồn kho thực tế từ SQL Server mỗi khi tải trang nhằm ngăn chặn sai lệch dữ liệu. Khách hàng có thể tăng/giảm/nhập số lượng, xóa từng sản phẩm, xóa toàn bộ giỏ hàng và áp dụng các mã giảm giá khuyến mãi (\texttt{KEV10}, \texttt{CHAOBAN}, \texttt{GIAM10}, \texttt{VIP10}, \texttt{SALE2026} --- giảm 10\% tổng giá trị đơn hàng).
 
 \reportfig{images/hinh_3_7.png}{Giao diện Giỏ hàng AJAX đã áp dụng mã giảm giá KEV10 (-10\%).}{fig:cart}
 
-Tại bước Thanh toán (\texttt{Checkout.aspx}), hệ thống hỗ trợ cả khách vãng lai (Guest Checkout) và thành viên (tự động điền Họ tên, Email). Biểu mẫu áp dụng đầy đủ quy tắc kiểm tra hợp lệ (Required, Regex SĐT Việt Nam, Regex Email), cho phép chọn phương thức COD hoặc Chuyển khoản/VietQR. Khi xác nhận đặt hàng, toàn bộ quá trình tạo \texttt{Orders}, thêm \texttt{OrderDetails} và trừ \texttt{StockQuantity} được bọc trong một \textbf{SQL Transaction} để đảm bảo tính nguyên tử (rollback hoàn toàn nếu hết hàng hoặc có lỗi). Sau khi thành công, khách hàng được chuyển tới \texttt{OrderSuccess.aspx} (có bảo vệ \texttt{Session["LastOrderID"]} chống sửa URL xem đơn người khác).
+Tại bước Thanh toán (\texttt{Checkout.aspx} --- Concierge Checkout), giao diện chia thành 2 cột trực quan và hỗ trợ cả khách vãng lai (Guest Checkout) lẫn thành viên (tự động điền Họ tên, Email). Cột trái (\textit{1. Địa Chỉ Nhận Hàng \& Người Nhận}) gồm 5 trường thông tin có đầy đủ quy tắc kiểm tra hợp lệ (Required, Regex SĐT Việt Nam, Regex Email) và mục chọn phương thức thanh toán linh hoạt giữa Thanh toán khi nhận hàng (COD) hoặc Chuyển khoản Ngân hàng (VietQR / Internet Banking). Cột phải (\textit{2. Tóm Tắt Đơn Hàng}) hiển thị chi tiết sản phẩm, tạm tính, chính sách miễn phí vận chuyển toàn quốc, miễn phí bảo hiểm \& gói quà cao cấp, tổng thanh toán cùng nút \texttt{XÁC NHẬN \& ĐẶT HÀNG NGAY}. Khi xác nhận đặt hàng, toàn bộ quá trình tạo \texttt{Orders}, thêm \texttt{OrderDetails} và trừ \texttt{StockQuantity} được bọc trong một \textbf{SQL Transaction} để đảm bảo tính nguyên tử (rollback hoàn toàn nếu hết hàng hoặc có lỗi), sau đó chuyển tới \texttt{OrderSuccess.aspx} (bảo vệ bằng \texttt{Session["LastOrderID"]} chống sửa URL xem đơn người khác).
+
+\reportfig{images/hinh_3_checkout_1.png}{Giao diện Thanh toán (Checkout.aspx) với biểu mẫu thông tin nhận hàng và bảng Tóm tắt đơn hàng.}{fig:checkout1}
+
+\reportfig{images/hinh_3_checkout_2.png}{Tùy chọn phương thức thanh toán linh hoạt giữa COD (Thanh toán khi nhận hàng) và Chuyển khoản Ngân hàng (VietQR).}{fig:checkout2}
 
 \subsection{Tra cứu đơn hàng (TrackOrder.aspx) và Lịch sử mua hàng (MyOrders.aspx)}
 \begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Tra cứu đơn hàng (\texttt{TrackOrder.aspx}):} Cung cấp công cụ tra cứu công khai bằng Mã đơn hàng hoặc Số điện thoại đặt hàng. Kết quả hiển thị trực quan qua thanh tiến trình Stepper Timeline 4 bước (\textit{Chờ xử lý} $\rightarrow$ \textit{Đã xác nhận} $\rightarrow$ \textit{Đang giao} $\rightarrow$ \textit{Đã hoàn tất / Đã hủy}), thông tin người nhận và bảng chi tiết sản phẩm.
-  \item \textbf{Lịch sử mua hàng (\texttt{MyOrders.aspx}):} Dành riêng cho thành viên đã đăng nhập (bật \texttt{NoStore} cache), hiển thị danh sách toàn bộ đơn hàng gắn với tài khoản (phân trang 10 đơn/trang), kèm hình ảnh sản phẩm, chi tiết giao hàng dạng thu gọn (\texttt{<details>}), tạm tính, điều chỉnh giảm giá và tổng thanh toán.
+  \item \textbf{Tra cứu đơn hàng (\texttt{TrackOrder.aspx}):} Cung cấp công cụ tra cứu công khai không cần đăng nhập bằng Mã đơn hàng hoặc Số điện thoại đặt hàng. Kết quả hiển thị trực quan qua thanh tiến trình Stepper Timeline 4 bước (\textit{1. Chờ Xử Lý} $\rightarrow$ \textit{2. Đã Xác Nhận} $\rightarrow$ \textit{3. Đang Giao} $\rightarrow$ \textit{4. Đã Hoàn Tất / Đã Hủy}), nhãn trạng thái hiện tại, thông tin người nhận, tổng thanh toán và danh sách sản phẩm trong đơn kèm hình ảnh thực tế.
 \end{itemize}
 
+\reportfig{images/hinh_3_track_order.png}{Tra cứu tiến độ Đơn hàng \#43 (TrackOrder.aspx) với thanh tiến trình Stepper Timeline 4 bước và chi tiết sản phẩm kèm ảnh thực tế.}{fig:track_order}
+
+\begin{itemize}[leftmargin=0.8cm]
+  \item \textbf{Lịch sử mua hàng (\texttt{MyOrders.aspx}):} Dành riêng cho thành viên đã đăng nhập (bật \texttt{NoStore} cache để bảo mật phiên), hiển thị danh sách toàn bộ đơn hàng gắn với tài khoản (phân trang 10 đơn/trang), kèm hình ảnh sản phẩm, chi tiết giao hàng dạng thu gọn (\texttt{<details>}), tạm tính, điều chỉnh giảm giá và tổng thanh toán. Trường hợp tài khoản chưa phát sinh đơn hàng khi đăng nhập, hệ thống hiển thị thông báo rõ ràng kèm nút điều hướng nhanh \texttt{Xem bộ sưu tập} sang trang sản phẩm.
+\end{itemize}
+
+\reportfig{images/hinh_3_my_orders.png}{Giao diện Lịch sử mua hàng cá nhân (MyOrders.aspx) cùng thanh tiện ích nhận diện phiên đăng nhập trên Top Bar.}{fig:my_orders}
+
 \subsection{Tài khoản và Khôi phục mật khẩu qua Email SMTP}
-Hệ thống xác thực sử dụng cổng đăng nhập chung \texttt{Login.aspx} cho cả Thành viên và Quản trị viên (tự động phân luồng điều hướng theo \texttt{Permission}). Mật khẩu được băm một chiều bằng \textbf{SHA-256} (64 ký tự hex), hỗ trợ tự động nâng cấp mật khẩu plain-text cũ khi người dùng đăng nhập thành công. Trang \texttt{Register.aspx} kiểm tra trùng tên đăng nhập và tạo tài khoản quyền Member (\texttt{Permission = 2}).
+Hệ thống xác thực sử dụng cổng đăng nhập chung \texttt{Login.aspx} cho cả Thành viên và Quản trị viên (tự động phân luồng điều hướng theo \texttt{Permission}). Mật khẩu được băm một chiều bằng \textbf{SHA-256} (64 ký tự hex), hỗ trợ tự động nâng cấp mật khẩu plain-text cũ khi người dùng đăng nhập thành công. Trang Đăng ký (\texttt{Register.aspx} --- KevLouis Privilege Club) cung cấp biểu mẫu 6 trường (Tên đăng nhập, Họ và tên, Số điện thoại, Email, Mật khẩu, Xác nhận mật khẩu), kiểm tra trùng tên đăng nhập và tạo tài khoản quyền Member (\texttt{Permission = 2}).
 
 Chức năng Quên mật khẩu (\texttt{Recovery.aspx}) được thiết kế theo chuẩn bảo mật cao: chỉ áp dụng cho khách hàng (\texttt{Permission = 2}) đang hoạt động; sinh token ngẫu nhiên 256-bit (32 bytes), lưu bản băm SHA-256 kèm \texttt{PasswordStamp} vào bảng \texttt{WatchRecovery}; giới hạn chống spam 2 phút/lần; gửi email qua \textbf{SMTP STARTTLS cổng 587} (thông tin SMTP đọc từ biến môi trường Azure App Service); liên kết đặt lại truyền token qua URL fragment (\texttt{\#token}) để không lọt vào nhật ký máy chủ, chỉ dùng một lần và hết hạn sau 15 phút.
 
 \reportfig{images/hinh_3_8.png}{Giao diện Đăng nhập hệ thống (Member \& Admin Portal).}{fig:login}
 
+\reportfig{images/hinh_3_register.png}{Giao diện Đăng ký tài khoản thành viên mới (Register.aspx) thuộc KevLouis Privilege Club.}{fig:register}
+
+\reportfig{images/hinh_3_recovery.png}{Giao diện Khôi phục mật khẩu qua Email SMTP (Recovery.aspx) với liên kết xác thực hiệu lực 15 phút.}{fig:recovery}
+
 \subsection{Tin tức chuyên ngành (NewsList, NewsDetail) và Liên hệ (Contact.aspx)}
-Trang Tin tức kết hợp hai nguồn nội dung: các bài viết chuyên sâu lưu trong CSDL (\texttt{ItemType = 2}) và Cổng 17 kênh tin tức đồng hồ uy tín quốc tế \& Việt Nam có bộ lọc theo tab (Tất cả 17 / Tạp chí Quốc tế 9 / Tin tức Việt Nam 3 / Hãng Chính Thức 5). Trang Liên hệ giới thiệu 4 Showroom/Boutique (Cao Lãnh, Sa Đéc, Lai Vung, Mỹ Tho) kèm biểu mẫu gửi yêu cầu tư vấn dùng AJAX.
+Trang Tin tức chuyên ngành (\texttt{NewsList.aspx}) kết hợp hai nguồn nội dung phong phú: (1) Khu vực \textit{Cẩm Nang Chuyên Gia KevLouis} hiển thị các bài viết chuyên sâu lưu trong CSDL (\texttt{ItemType = 2}) kèm ngày đăng, tác giả, sapo tóm tắt và nút \texttt{ĐỌC TOÀN BỘ BÀI VIẾT}; và (2) Cổng \textbf{17 Kênh Tin Tức \& Tạp Chí Đồng Hồ Uy Tín} toàn cầu có 4 tab lọc nhanh (Tất cả 17 / Tạp chí Quốc tế 9 / Tin tức Việt Nam 3 / Hãng Chính Thức 5) dẫn trực tiếp đến các ấn phẩm uy tín như Hodinkee, Monochrome, Fratello hay phòng báo chí chính hãng.
+
+\reportfig{images/hinh_3_news_list.png}{Trang Tin tức chuyên ngành (NewsList.aspx) kết hợp bài viết CSDL và Cổng 17 kênh tạp chí đồng hồ với 4 tab lọc.}{fig:news_list}
+
+Khi bấm đọc chi tiết, trang \texttt{NewsDetail.aspx} hiển thị breadcrumb điều hướng, siêu dữ liệu bài viết (chuyên mục, ngày đăng, biên tập viên, thời gian đọc ước tính), khung tóm tắt, infographic minh họa và nội dung phân tích nhiều mục. Thanh bên (Sidebar) tích hợp thẻ đặt lịch \textit{Kiểm Định Miễn Phí Tại KevLouis}, 6 liên kết đọc thêm trên báo chí quốc tế và danh mục thương hiệu nổi bật.
+
+\reportfig{images/hinh_3_news_detail.png}{Trang Chi tiết bài viết (NewsDetail.aspx) với cẩm nang kiểm định đồng hồ và sidebar liên kết báo chí quốc tế.}{fig:news_detail}
+
+Trang Liên hệ (\texttt{Contact.aspx}) giới thiệu trực quan Hệ thống \textbf{4 Showroom chính thức} tại Đồng Tháp và Tiền Giang (Showroom Flagship TP. Cao Lãnh, Boutique TP. Sa Đéc, Boutique Lai Vung và Boutique TP. Mỹ Tho) kèm đầy đủ địa chỉ, số điện thoại hotline và giờ hoạt động. Song song bên phải là biểu mẫu \textit{Gửi Yêu Cầu Tư Vấn Chuyên Sâu} (Họ và tên, Số điện thoại, Email, Nội dung tin nhắn) xử lý bất đồng bộ bằng AJAX.
+
+\reportfig{images/hinh_3_contact.png}{Trang Liên hệ (Contact.aspx) hiển thị hệ thống 4 Showroom chính thức và biểu mẫu gửi yêu cầu tư vấn AJAX.}{fig:contact}
 
 \section{Phân hệ Quản trị (Admin)}
 
@@ -395,13 +429,21 @@ Cho phép Quản trị viên thêm mới, chỉnh sửa và xóa mềm (\texttt{
 \reportfig{images/hinh_3_10.png}{Giao diện Quản lý Sản phẩm (CRUD, lọc thương hiệu, tồn kho và phân trang).}{fig:admin_prod}
 
 \subsection{Quản lý Danh mục \& Menu (Admin/ManageMenus.aspx)}
-Quản lý cây menu 2 cấp (Menu cha có \texttt{Parent = 0} và Danh mục con/Thương hiệu có \texttt{Parent > 0}), hỗ trợ tự động sinh đường dẫn \texttt{ProductList.aspx?idmn=\{ID\_MN\}}, sắp xếp thứ tự \texttt{OrderKey}, ẩn/hiện và có ràng buộc bảo vệ không cho phép xóa danh mục khi vẫn còn sản phẩm đang kinh doanh thuộc danh mục đó.
+Trang Quản lý Danh mục \& Menu (\texttt{Admin/ManageMenus.aspx}) cho phép quản trị cây điều hướng 2 cấp (Menu cha có \texttt{Parent = 0} và Danh mục con/Thương hiệu có \texttt{Parent > 0}). Biểu mẫu \textit{Thêm Danh Mục / Thương Hiệu} hỗ trợ nhập Tên Menu/Nhãn, chọn Cấp Menu cha, Thứ tự sắp xếp (\texttt{OrderKey}), checkbox Tạm ẩn khỏi web và tự động sinh đường dẫn chuẩn \texttt{ProductList.aspx?idmn=\{ID\_MN\}}. Bảng \textit{Cây Danh Mục \& Thương Hiệu} bên dưới trình bày rõ cấu trúc phân tầng (4 thương hiệu con trực thuộc mục Thương hiệu), nhãn trạng thái hiển thị cùng các nút Sửa/Xóa có ràng buộc bảo vệ không cho phép xóa danh mục đang có sản phẩm kinh doanh.
+
+\reportfig{images/hinh_3_admin_menus.png}{Giao diện Quản lý Danh mục \& Menu đa cấp (Admin/ManageMenus.aspx) hiển thị cây phân cấp 2 tầng và trạng thái.}{fig:admin_menus}
 
 \subsection{Quản lý Đơn hàng (Admin/ManageOrders.aspx)}
-Hiển thị danh sách đơn hàng mới nhất kèm phân trang và bộ lọc theo 5 trạng thái (Chờ xử lý, Đã xác nhận, Đang giao, Đã hoàn tất, Đã hủy). Quản trị viên có thể mở xem chi tiết đầy đủ thông tin khách hàng, địa chỉ giao hàng, ghi chú thanh toán/mã giảm giá, danh sách sản phẩm trong đơn và cập nhật trạng thái xử lý trực tiếp.
+Trang Quản lý Đơn hàng (\texttt{Admin/ManageOrders.aspx}) hiển thị danh sách toàn bộ đơn đặt hàng theo thời gian thực kèm phân trang, nhãn màu trạng thái trực quan và hộp lọc nhanh theo 5 trạng thái (Chờ xử lý, Đã xác nhận, Đang giao, Đã hoàn tất, Đã hủy). Khi bấm nút \texttt{Xem Chi Tiết} trên bất kỳ đơn hàng nào (ví dụ Đơn hàng \#43), hệ thống mở khung chi tiết hiển thị đầy đủ thông tin khách hàng, số điện thoại, email, địa chỉ giao hàng, ghi chú đơn hàng, bảng sản phẩm kèm hình ảnh thực tế, số lượng, đơn giá, thành tiền và hộp chọn cập nhật trạng thái xử lý trực tiếp ngay trên trang.
+
+\reportfig{images/hinh_3_admin_orders.png}{Danh sách Đơn đặt hàng (Admin/ManageOrders.aspx) với bộ lọc 5 trạng thái và nhãn màu trực quan.}{fig:admin_orders}
+
+\reportfig{images/hinh_3_admin_order_detail.png}{Chi tiết Đơn hàng \#43 trong trang Quản trị kèm danh sách sản phẩm và công cụ cập nhật trạng thái trực tiếp.}{fig:admin_order_detail}
 
 \subsection{Quản lý Tài khoản (Admin/ManageAccounts.aspx)}
-Liệt kê toàn bộ tài khoản người dùng (phân trang), cho phép tạo tài khoản mới (phân quyền Admin hoặc Member, tự động băm SHA-256), khóa/mở khóa tài khoản (có cơ chế bảo vệ cấm Admin tự khóa chính mình) và đặt lại mật khẩu nhanh về giá trị mặc định \texttt{123456} (đã băm SHA-256).
+Trang Quản lý Tài khoản (\texttt{Admin/ManageAccounts.aspx}) gồm hai khu vực rõ ràng: biểu mẫu \textit{Tạo Tài Khoản Mới} cho phép quản trị viên cấp tài khoản mới với phân quyền Khách Hàng (\texttt{Permission = 2}) hoặc Quản Trị Viên (\texttt{Permission = 1}) kèm tự động băm mật khẩu SHA-256; và bảng \textit{Danh Sách Tài Khoản \& Phân Quyền} (phân trang) hiển thị Tên đăng nhập, Họ tên, Email, Quyền hạn, Trạng thái hoạt động cùng các thao tác \texttt{Khóa Lại} / \texttt{Mở Khóa} (có cơ chế bảo vệ cấm Admin tự khóa chính mình) và \texttt{Reset Pass} nhanh về mật khẩu mặc định \texttt{123456} (đã băm SHA-256).
+
+\reportfig{images/hinh_3_admin_accounts.png}{Giao diện Quản lý Tài khoản \& Phân quyền (Admin/ManageAccounts.aspx) với chức năng Khóa/Mở khóa và Reset mật khẩu.}{fig:admin_accounts}
 
 \subsection{Thống kê doanh thu, Biểu đồ và Xuất báo cáo CSV (Admin/Statistics.aspx)}
 Trang thống kê chuyên sâu cho phép lọc linh hoạt theo 5 mốc thời gian nhanh (7 ngày, 30 ngày, 6 tháng, Năm nay, Toàn bộ) hoặc tùy chọn khoảng Từ ngày -- Đến ngày. Hệ thống tính toán loạt chỉ số KPI quan trọng (Doanh thu hợp lệ, Doanh thu hoàn tất, Tỷ lệ hoàn tất, Giá trị đơn hàng trung bình AOV, Số đồng hồ đã bán, Tổng giá trị tồn kho, Tỷ lệ hủy đơn) và trực quan hóa qua Biểu đồ Doanh thu theo thời gian, Biểu đồ Donut cơ cấu Trạng thái đơn hàng, biểu đồ phân tích theo Thương hiệu, Giới tính và Phân khúc giá. Ngoài ra, quản trị viên có thể nhấn nút \textbf{Xuất CSV} để tải về bảng dữ liệu đơn hàng chuẩn UTF-8 BOM mở trực tiếp trên Microsoft Excel không bị lỗi phông tiếng Việt.

@@ -2,16 +2,32 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Giao diện Trang chủ KevLouis Watch với Hero Đồng hồ Cơ 3D tương tác (web live).}}{11}{figure.3.1}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Công cụ Fit Advisor — Đo chu vi cổ tay và gợi ý đồng hồ phù hợp theo Tỷ lệ vàng.}}{12}{figure.3.2}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Giao diện Danh sách sản phẩm với hệ thống lọc đa tiêu chí và sắp xếp.}}{13}{figure.3.3}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Trang Chi tiết sản phẩm Rolex Datejust 36mm tích hợp Trình xem 3D WebGL $360^\circ $.}}{14}{figure.3.4}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Studio Thử Đồng Hồ Trên Cổ Tay 3D (3D Wrist Studio) với mô hình bàn tay 3D và tùy biến dây đeo.}}{15}{figure.3.5}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Trang So sánh đồng hồ trực diện với 14 tiêu chí kỹ thuật và bộ lọc điểm khác biệt.}}{16}{figure.3.6}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Giao diện Giỏ hàng AJAX đã áp dụng mã giảm giá KEV10 (-10\%).}}{17}{figure.3.7}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Giao diện Đăng nhập hệ thống (Member \& Admin Portal).}}{18}{figure.3.8}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Giao diện Bảng điều khiển Quản trị (Admin Dashboard) trên web live.}}{19}{figure.3.9}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Giao diện Quản lý Sản phẩm (CRUD, lọc thương hiệu, tồn kho và phân trang).}}{20}{figure.3.10}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Giao diện Thống kê doanh thu, Biểu đồ trực quan và chức năng Xuất CSV.}}{21}{figure.3.11}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Thanh điều hướng đa cấp (Menu Thương hiệu thả xuống từ CSDL) và khu vực Đồng hồ Nam tuyển chọn trên Trang chủ.}}{12}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Giao diện Trang chủ KevLouis Watch với Hero Đồng hồ Cơ 3D tương tác (web live).}}{13}{figure.3.2}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Công cụ Fit Advisor --- Đo chu vi cổ tay và gợi ý đồng hồ phù hợp theo Tỷ lệ vàng.}}{14}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Khu vực Tuyệt Tác Mới Về Boutique (New Arrivals 2026) hiển thị trạng thái tồn kho thời gian thực và nút thêm nhanh vào giỏ hàng.}}{15}{figure.3.4}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Giao diện Danh sách sản phẩm với hệ thống lọc đa tiêu chí và sắp xếp.}}{16}{figure.3.5}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Trang Chi tiết sản phẩm Rolex Datejust 36mm tích hợp Trình xem 3D WebGL $360^\circ $.}}{17}{figure.3.6}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Studio Thử Đồng Hồ Trên Cổ Tay 3D (3D Wrist Studio) với mô hình bàn tay 3D và tùy biến dây đeo.}}{18}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Khu vực Đánh giá sản phẩm (Reviews.ascx) khi đã đăng nhập với chọn 1--5 sao, khung viết nhận xét và gợi ý sản phẩm cùng phân khúc.}}{19}{figure.3.8}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Trang So sánh đồng hồ trực diện với 14 tiêu chí kỹ thuật và bộ lọc điểm khác biệt.}}{20}{figure.3.9}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Giao diện Giỏ hàng AJAX đã áp dụng mã giảm giá KEV10 (-10\%).}}{21}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Giao diện Thanh toán (Checkout.aspx) với biểu mẫu thông tin nhận hàng và bảng Tóm tắt đơn hàng.}}{22}{figure.3.11}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Tùy chọn phương thức thanh toán linh hoạt giữa COD (Thanh toán khi nhận hàng) và Chuyển khoản Ngân hàng (VietQR).}}{22}{figure.3.12}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Tra cứu tiến độ Đơn hàng \#43 (TrackOrder.aspx) với thanh tiến trình Stepper Timeline 4 bước và chi tiết sản phẩm kèm ảnh thực tế.}}{23}{figure.3.13}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Giao diện Lịch sử mua hàng cá nhân (MyOrders.aspx) cùng thanh tiện ích nhận diện phiên đăng nhập trên Top Bar.}}{24}{figure.3.14}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Giao diện Đăng nhập hệ thống (Member \& Admin Portal).}}{25}{figure.3.15}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Giao diện Đăng ký tài khoản thành viên mới (Register.aspx) thuộc KevLouis Privilege Club.}}{25}{figure.3.16}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Giao diện Khôi phục mật khẩu qua Email SMTP (Recovery.aspx) với liên kết xác thực hiệu lực 15 phút.}}{26}{figure.3.17}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces Trang Tin tức chuyên ngành (NewsList.aspx) kết hợp bài viết CSDL và Cổng 17 kênh tạp chí đồng hồ với 4 tab lọc.}}{27}{figure.3.18}%
+\contentsline {figure}{\numberline {3.19}{\ignorespaces Trang Chi tiết bài viết (NewsDetail.aspx) với cẩm nang kiểm định đồng hồ và sidebar liên kết báo chí quốc tế.}}{28}{figure.3.19}%
+\contentsline {figure}{\numberline {3.20}{\ignorespaces Trang Liên hệ (Contact.aspx) hiển thị hệ thống 4 Showroom chính thức và biểu mẫu gửi yêu cầu tư vấn AJAX.}}{29}{figure.3.20}%
+\contentsline {figure}{\numberline {3.21}{\ignorespaces Giao diện Bảng điều khiển Quản trị (Admin Dashboard) trên web live.}}{30}{figure.3.21}%
+\contentsline {figure}{\numberline {3.22}{\ignorespaces Giao diện Quản lý Sản phẩm (CRUD, lọc thương hiệu, tồn kho và phân trang).}}{31}{figure.3.22}%
+\contentsline {figure}{\numberline {3.23}{\ignorespaces Giao diện Quản lý Danh mục \& Menu đa cấp (Admin/ManageMenus.aspx) hiển thị cây phân cấp 2 tầng và trạng thái.}}{32}{figure.3.23}%
+\contentsline {figure}{\numberline {3.24}{\ignorespaces Danh sách Đơn đặt hàng (Admin/ManageOrders.aspx) với bộ lọc 5 trạng thái và nhãn màu trực quan.}}{33}{figure.3.24}%
+\contentsline {figure}{\numberline {3.25}{\ignorespaces Chi tiết Đơn hàng \#43 trong trang Quản trị kèm danh sách sản phẩm và công cụ cập nhật trạng thái trực tiếp.}}{33}{figure.3.25}%
+\contentsline {figure}{\numberline {3.26}{\ignorespaces Giao diện Quản lý Tài khoản \& Phân quyền (Admin/ManageAccounts.aspx) với chức năng Khóa/Mở khóa và Reset mật khẩu.}}{34}{figure.3.26}%
+\contentsline {figure}{\numberline {3.27}{\ignorespaces Giao diện Thống kê doanh thu, Biểu đồ trực quan và chức năng Xuất CSV.}}{35}{figure.3.27}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
