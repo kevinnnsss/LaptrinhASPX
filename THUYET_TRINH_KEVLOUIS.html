@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KevLouis Watch · Tóm tắt thuyết trình</title>
+<style>
+* {box-sizing:border-box}
+html {background:#f6f4ee;color:#172e29;font:100%/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body {max-width:56rem;margin:auto;padding:clamp(.85rem,4vw,2.5rem);overflow-wrap:break-word}
+header {background:#153b32;color:#fff;border-radius:1rem;padding:clamp(1.25rem,5vw,3rem)}
+header p {margin:0;color:#e2ede6}
+header strong {color:#eed196;letter-spacing:.05em}
+h1 {font-size:clamp(1.9rem,6vw,3rem);line-height:1.16;margin:.55rem 0 .85rem}
+nav {display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+nav a {display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border:1px solid #c3cfc6;border-radius:2rem;color:#194a3e;text-decoration:none;background:white}
+section {margin:.9rem 0;background:#fff;border:1px solid #d5dbd3;border-radius:.85rem;padding:clamp(1rem,3vw,1.65rem);scroll-margin-top:.7rem}
+h2 {font-size:1.35rem;line-height:1.3;margin:0 0 .85rem}
+ul {margin:0;padding-left:1.25rem}
+li+li {margin-top:.55rem}
+li::marker {color:#887034}
+@media print {nav {display:none} section {break-inside:avoid} body {padding:0} header {color:#172e29;background:white} header p,header strong {color:inherit}}
+.features {display:grid;gap:.75rem;margin-top:1.2rem}
+.features article {padding:1rem;background:#fff9ec;border-top:4px solid #c39950;border-radius:.5rem;color:#163b32}
+.features h2 {margin:0 0 .45rem;font-size:1.2rem}
+.features p {color:#293e36}
+.tech {margin-top:1rem;font-size:.92rem}
+@media (min-width:40rem) {.features {grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header id="thu">
+<strong>KevLouis Watch · Website bán đồng hồ</strong>
+<h1>Hai tính năng 3D nổi bật</h1>
+<div class="features">
+<article><h2>Thử đồng hồ trên cổ tay 3D</h2><p>Chọn chu vi tay từ <b>14 đến 21 cm</b> để xem mặt đồng hồ trông lớn hay nhỏ trên cổ tay mô phỏng.</p></article>
+<article><h2>Xoay đồng hồ 360°</h2><p>Xoay và phóng to để xem mặt số, dây đeo và mặt đáy. <b>Kim đồng hồ chạy theo giờ thật</b> trên thiết bị.</p></article>
+</div>
+<p class="tech">Cả hai dùng Three.js để hiển thị mô hình ngay trên trang ASP.NET Web Forms.</p>
+</header>
+<nav aria-label="Mục lục"><a href="#thu">Tính năng 3D</a><a href="#chon">Chọn đồng hồ</a><a href="#mua">Đặt mua</a><a href="#quan-tri">Quản trị</a><a href="#bao-mat">Bảo mật</a><a href="#deploy">Triển khai</a></nav>
+<main>
+<section id="chon"><h2>Tìm và so sánh đồng hồ</h2><ul>
+<li><strong>Lọc sản phẩm.</strong> Chọn thương hiệu, khoảng giá và kích thước mặt, sau đó sắp xếp theo giá hoặc mẫu mới nhất.</li>
+<li><strong>So sánh.</strong> Đặt tối đa ba mẫu cạnh nhau để đối chiếu giá và thông số trước khi chọn.</li>
+</ul></section>
+<section id="mua"><h2>Đặt mua và theo dõi đơn</h2><ul>
+<li><strong>Giỏ hàng.</strong> Khách thêm đồng hồ, đổi số lượng hoặc bỏ mẫu trước khi đặt.</li>
+<li><strong>Thanh toán.</strong> Nhập thông tin giao hàng rồi chọn trả tiền khi nhận hàng hoặc chuyển khoản ngân hàng.</li>
+<li><strong>Tra cứu đơn.</strong> Nhập mã đơn hoặc số điện thoại để xem trạng thái. Khách đã đăng nhập có thể xem lịch sử mua hàng.</li>
+<li><strong>Tài khoản.</strong> Khách có thể đăng ký, đăng nhập và yêu cầu liên kết đặt lại mật khẩu qua email.</li>
+<li><strong>Tin tức và liên hệ.</strong> Khách đọc bài viết về đồng hồ và gửi câu hỏi cho cửa hàng qua biểu mẫu.</li>
+</ul></section>
+<section id="quan-tri"><h2>Quản trị cửa hàng</h2><ul>
+<li><strong>Sản phẩm và danh mục.</strong> Quản trị viên cập nhật thông tin đồng hồ và quản lý menu để khách tìm đúng nhóm sản phẩm.</li>
+<li><strong>Đơn hàng và tài khoản.</strong> Xem đơn, cập nhật trạng thái xử lý và quản lý tài khoản người dùng.</li>
+<li><strong>Thống kê.</strong> Chọn khoảng thời gian để xem doanh thu, các mẫu bán chạy và xuất báo cáo CSV.</li>
+</ul></section>
+<section id="bao-mat"><h2>Bảo mật trong dự án</h2><ul>
+<li><strong>Mật khẩu.</strong> Dự án dùng SHA-256 để băm mật khẩu. Tài khoản cũ được cập nhật sau lần đăng nhập thành công.</li>
+<li><strong>Dữ liệu nhập.</strong> Truy vấn có tham số giúp ngăn chèn lệnh SQL. Mã hóa HTML khi hiển thị giúp hạn chế XSS.</li>
+<li><strong>Giá và tồn kho.</strong> Khi chốt đơn, máy chủ đọc lại giá và kiểm tra số lượng còn trong cơ sở dữ liệu.</li>
+</ul></section>
+<section id="deploy"><h2>Đưa website lên Azure</h2><ul>
+<li><strong>Cập nhật mã nguồn.</strong> Khi đẩy thay đổi lên nhánh main của GitHub, GitHub Actions dùng MSBuild để biên dịch dự án.</li>
+<li><strong>Triển khai.</strong> Workflow đưa bản đã biên dịch lên Azure App Service. Website sử dụng Azure SQL Database để lưu dữ liệu.</li>
+</ul></section>
+</main>
+</body>
+</html>
+

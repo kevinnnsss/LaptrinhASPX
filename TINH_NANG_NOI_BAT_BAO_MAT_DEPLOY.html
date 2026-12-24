@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Năng Nổi Bật, Bảo Mật &amp; Deploy — KevLouis Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #b4862e;
+      --accent-bg: #fef9ec;
+      --accent-border: #ebd49c;
+      --blue-bg: #eff6ff;
+      --blue-tx: #1d4ed8;
+      --blue-bd: #bfdbfe;
+      --green-bg: #f0fdf4;
+      --green-tx: #15803d;
+      --green-bd: #bbf7d0;
+      --amber-bg: #fffbeb;
+      --amber-tx: #b45309;
+      --amber-bd: #fde68a;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --sidebar-w: 270px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-soft: #1c2536;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263248;
+      --accent: #e5b85c;
+      --accent-bg: rgba(229, 184, 92, 0.12);
+      --accent-border: rgba(229, 184, 92, 0.35);
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --blue-tx: #93c5fd;
+      --blue-bd: rgba(59, 130, 246, 0.3);
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --green-tx: #86efac;
+      --green-bd: rgba(34, 197, 94, 0.3);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-tx: #fcd34d;
+      --amber-bd: rgba(245, 158, 11, 0.3);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15.5px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-tool {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-tool:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 58px);
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 16px;
+      position: sticky;
+      top: 58px;
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+    }
+
+    .toc-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      padding: 0 10px;
+      margin-bottom: 10px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 3px solid transparent;
+      transition: 0.15s;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .toc-link.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .toc-sub {
+      padding-left: 22px;
+      font-size: 13px;
+    }
+
+    /* Main Content */
+    .content-wrap {
+      flex: 1;
+      padding: 34px 24px 70px;
+    }
+
+    .content {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+
+    .summary-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .summary-item {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .summary-item span {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Sections */
+    .doc-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .doc-section h2 {
+      font-size: 21px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--bg);
+      scroll-margin-top: 80px;
+    }
+
+    .feature-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-box h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Tool Pills */
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .row-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-tx);
+      border: 1px solid var(--blue-bd);
+    }
+
+    .pill-green {
+      background: var(--green-bg);
+      color: var(--green-tx);
+      border-color: var(--green-bd);
+    }
+
+    /* Short Step List */
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .steps li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .steps li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    /* Table */
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .clean-table th,
+    .clean-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .clean-table th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      width: 30%;
+    }
+
+    /* Callouts */
+    .callout {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      border: 1px solid;
+    }
+
+    .callout-tip {
+      background: var(--green-bg);
+      color: var(--green-tx);
+      border-color: var(--green-bd);
+    }
+
+    .callout-info {
+      background: var(--amber-bg);
+      color: var(--amber-tx);
+      border-color: var(--amber-bd);
+    }
+
+    /* Mermaid Wrapper */
+    .diagram-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Accordion */
+    details {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 11px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface-soft);
+    }
+
+    details .details-body {
+      padding: 12px 15px;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive & Print */
+    @media (max-width: 860px) {
+      .menu-toggle { display: inline-block; }
+      .sidebar {
+        position: fixed;
+        left: -290px;
+        z-index: 60;
+        transition: left 0.25s ease;
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open { left: 0; }
+    }
+
+    @media print {
+      .topbar, .sidebar { display: none !important; }
+      .content-wrap { padding: 0; }
+      .doc-section, .summary-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh công cụ trên cùng -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="menu-toggle" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Mục lục</button>
+      <span class="brand-dot"></span>
+      <span>KEVLOUIS WATCH • TÓM TẮT BẢO VỆ ĐỒ ÁN</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn-tool" type="button" id="themeBtn" onclick="toggleTheme()">🌙 Giao diện tối</button>
+      <button class="btn-tool" type="button" onclick="window.print()">🖨️ In / Lưu PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar Mục lục -->
+    <aside class="sidebar" id="sidebar">
+      <div class="toc-label">Mục lục nhanh</div>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#tong-quan">Tóm tắt cốt lõi</a></li>
+        <li><a class="toc-link" href="#tinh-nang">1. Hai tính năng nổi bật</a></li>
+        <li><a class="toc-link toc-sub" href="#tn-1">1.1. Thử cổ tay 3D &amp; Tư vấn size</a></li>
+        <li><a class="toc-link toc-sub" href="#tn-2">1.2. Mô hình đồng hồ 3D 360°</a></li>
+        <li><a class="toc-link" href="#bao-mat">2. Điểm nổi bật về Bảo mật</a></li>
+        <li><a class="toc-link toc-sub" href="#bm-1">2.1. Băm SHA-256 &amp; Tự nâng cấp</a></li>
+        <li><a class="toc-link toc-sub" href="#bm-2">2.2. Chống SQLi, XSS &amp; Sửa giá</a></li>
+        <li><a class="toc-link" href="#deploy">3. Deploy lên Internet</a></li>
+      </ul>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <main class="content-wrap">
+      <div class="content">
+
+        <div class="page-header" id="tong-quan">
+          <span class="eyebrow">Tài liệu tóm tắt dễ nhớ</span>
+          <h1>Điểm Nhấn Dự Án Website Bán Đồng Hồ KevLouis</h1>
+          <p>Tổng hợp ngắn gọn công cụ sử dụng và nguyên lý hoạt động của 2 tính năng 3D, 2 cơ chế bảo mật và quy trình đưa web lên Internet.</p>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="summary-card">
+          <div class="summary-title">⚡ Nhìn nhanh trong 15 giây</div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>⌚ 2 Tính năng 3D nổi bật</strong>
+              <span>Thử đồng hồ lên cổ tay 3D theo chu vi tay thật &amp; Xem đồng hồ 3D 360° chạy đúng giờ thực tế.</span>
+            </div>
+            <div class="summary-item">
+              <strong>🛡️ 2 Lớp bảo mật cốt lõi</strong>
+              <span>Mật khẩu băm một chiều SHA-256 tự nâng cấp &amp; Chống SQL Injection, XSS, sửa giá giỏ hàng.</span>
+            </div>
+            <div class="summary-item">
+              <strong>☁️ Deploy tự động (CI/CD)</strong>
+              <span>Đẩy code lên GitHub &rarr; GitHub Actions tự build &rarr; Chạy online trên Microsoft Azure miễn phí.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHẦN 1: TÍNH NĂNG NỔI BẬT -->
+        <section class="doc-section" id="tinh-nang">
+          <div class="section-tag">Phần 01</div>
+          <h2>Hai Tính Năng Nổi Bật Nhất Dự Án</h2>
+
+          <!-- Tính năng 1 -->
+          <div class="feature-box" id="tn-1">
+            <h3><span class="badge-num">1</span> Phòng Thử Đồng Hồ Lên Cổ Tay 3D &amp; Tư Vấn Chọn Size</h3>
+            <div class="tool-row">
+              <span class="row-label">Công cụ sử dụng:</span>
+              <span class="pill">C# (ASP.NET Web Forms)</span>
+              <span class="pill">LINQ to SQL</span>
+              <span class="pill">Three.js (WebGL 3D)</span>
+              <span class="pill">HTML5 Canvas</span>
+              <span class="pill">AJAX UpdatePanel</span>
+            </div>
+            <ul class="steps">
+              <li><strong>Lấy kích thước thật từ Server:</strong> Code C# đọc thông tin sản phẩm trong SQL Server, tự tách đường kính mặt đồng hồ (<code>mm</code>) rồi truyền xuống giao diện.</li>
+              <li><strong>Dựng bàn tay 3D đúng tỷ lệ:</strong> Dùng <code>Three.js</code> vẽ cẳng tay và bàn tay 3D (có mẫu tay Nam/Nữ, đổi màu da, thử kèm tay áo). Khi khách kéo thanh chu vi cổ tay (<code>14 – 21 cm</code>), cổ tay to/nhỏ theo đúng tỷ lệ thật còn mặt đồng hồ giữ nguyên kích thước nhà sản xuất.</li>
+              <li><strong>Tư vấn độ vừa &amp; Mua ngay:</strong> Tự tính tỷ lệ mặt đồng hồ chia cho bề ngang cổ tay để báo <em>Vừa đẹp / Hơi nhỏ / Hơi to</em>, cho phép <strong>lưu ảnh <code>.PNG</code></strong> về máy hoặc bấm <strong>Thêm vào giỏ hàng</strong> ngay trong phòng thử.</li>
+            </ul>
+          </div>
+
+          <!-- Tính năng 2 -->
+          <div class="feature-box" id="tn-2">
+            <h3><span class="badge-num">2</span> Trình Xem Mô Hình Đồng Hồ 3D 360° Chạy Giờ Thực Tế</h3>
+            <div class="tool-row">
+              <span class="row-label">Công cụ sử dụng:</span>
+              <span class="pill">Three.js (WebGL 100% Offline)</span>
+              <span class="pill">JavaScript thuần</span>
+              <span class="pill">HTML5 Canvas 2D</span>
+              <span class="pill">Dữ liệu ảnh &amp; mã SP từ C#</span>
+            </div>
+            <ul class="steps">
+              <li><strong>Dựng mô hình 3D riêng cho từng mẫu:</strong> Kết hợp mặt số thật của từng đồng hồ với khung vỏ, vành bezel, dây đeo (dây thép, dây da, cao su), khóa gập và mặt đáy lộ cơ bánh răng chuyển động bằng <code>Three.js</code>.</li>
+              <li><strong>Đồng bộ giờ thực tế (Real-time):</strong> Dùng đối tượng <code>Date()</code> của JavaScript để điều khiển kim giờ, phút, giây quay đúng theo giờ hiện tại trên máy người xem (hoặc bấm chuyển nhanh về góc kim chuẩn <code>10:10</code>).</li>
+              <li><strong>Xoay đa góc mượt mà:</strong> Hỗ trợ kéo chuột xoay 360°, cuộn zoom, bấm chuyển nhanh 5 góc (<em>Chính diện, Nghiêng 3D, Cạnh núm, Mặt đáy, Dây &amp; Khóa</em>) và đổi qua lại với ảnh chụp thực tế.</li>
+            </ul>
+          </div>
+
+          <details>
+            <summary>💬 Câu nói mẫu ngắn gọn khi thầy/cô hỏi về 2 tính năng này</summary>
+            <div class="details-body">
+              "Dạ điểm nhấn lớn nhất của web tụi em là tích hợp <strong>Three.js WebGL</strong> ngay trên nền <strong>ASP.NET Web Forms</strong>: khách vừa xem được mô hình đồng hồ 3D xoay 360° có kim chạy theo giờ thật, vừa ướm thử lên cổ tay 3D theo số đo tay từ 14 đến 21 cm để biết đeo có vừa không trước khi đặt mua ạ."
+            </div>
+          </details>
+        </section>
+
+        <!-- PHẦN 2: BẢO MẬT -->
+        <section class="doc-section" id="bao-mat">
+          <div class="section-tag">Phần 02</div>
+          <h2>Điểm Nổi Bật Về Bảo Mật Hệ Thống</h2>
+
+          <!-- Bảo mật 1 -->
+          <div class="feature-box" id="bm-1">
+            <h3><span class="badge-num">1</span> Băm Mật Khẩu SHA-256 Kèm Cơ Chế Tự Động Nâng Cấp</h3>
+            <div class="tool-row">
+              <span class="row-label">Công cụ sử dụng:</span>
+              <span class="pill pill-green">Thư viện C# System.Security.Cryptography (SHA256)</span>
+              <span class="pill pill-green">Lớp SecurityHelper.cs</span>
+            </div>
+            <ul class="steps">
+              <li><strong>Không lưu mật khẩu gốc:</strong> Mọi mật khẩu khi đăng ký hoặc tạo mới đều được băm một chiều bằng thuật toán <code>SHA-256</code> thành chuỗi 64 ký tự Hex không thể dịch ngược.</li>
+              <li><strong>Tự động nâng cấp (Auto-Migration):</strong> Khi đăng nhập tại <code>Login.aspx.cs</code>, nếu hệ thống phát hiện tài khoản cũ trong DB chưa được băm, ngay khi người dùng nhập đúng mật khẩu, hệ thống tự động băm sang <code>SHA-256</code> và cập nhật luôn vào CSDL.</li>
+            </ul>
+          </div>
+
+          <!-- Bảo mật 2 -->
+          <div class="feature-box" id="bm-2">
+            <h3><span class="badge-num">2</span> Phòng Thủ SQL Injection, XSS &amp; Chống Gian Lận Phía Server</h3>
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Nguy cơ tấn công</th>
+                  <th>Công cụ &amp; Cách phòng chống ngắn gọn</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SQL Injection</strong><br /><small>(Chèn mã độc vào câu SQL)</small></td>
+                  <td>Dùng <strong>LINQ to SQL</strong> và truy vấn tham số hóa (<code>@p0, @p1</code>). Dữ liệu người dùng nhập chỉ được coi là chuỗi văn bản thuần, không thể phá vỡ câu lệnh SQL.</td>
+                </tr>
+                <tr>
+                  <td><strong>XSS</strong><br /><small>(Chèn thẻ <code>&lt;script&gt;</code> độc hại)</small></td>
+                  <td>Dùng hàm <code>HttpUtility.HtmlEncode()</code> và cú pháp <code>&lt;%: ... %&gt;</code> để biến mọi dấu <code>&lt; &gt;</code> thành ký tự hiển thị an toàn, trình duyệt không tự chạy script.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sửa giá &amp; Vượt tồn kho</strong><br /><small>(Gian lận khi đặt hàng)</small></td>
+                  <td>Ở bước thanh toán (<code>Checkout.aspx.cs</code>), Server <strong>lấy lại giá bán và số lượng tồn kho trực tiếp từ SQL Server</strong> bên trong một <code>Transaction</code> (giao dịch nguyên tử), không tin dữ liệu sửa từ trình duyệt.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PHẦN 3: DEPLOY LÊN INTERNET -->
+        <section class="doc-section" id="deploy">
+          <div class="section-tag">Phần 03</div>
+          <h2>Đưa Website Lên Internet (GitHub + Microsoft Azure Miễn Phí)</h2>
+
+          <div class="tool-row">
+            <span class="row-label">Công cụ sử dụng:</span>
+            <span class="pill">Git &amp; GitHub</span>
+            <span class="pill">GitHub Actions (CI/CD tự động)</span>
+            <span class="pill">Microsoft Azure App Service (Miễn phí / Sinh viên)</span>
+            <span class="pill">Azure SQL Database</span>
+          </div>
+
+          <!-- Sơ đồ quy trình Deploy -->
+          <div class="diagram-box">
+            <pre class="mermaid">
+flowchart LR
+    A["💻 Code trên máy<br/>(Visual Studio)"] -->|"git push"| B["🐙 GitHub<br/>(Kho chứa code)"]
+    B -->|"Tự kích hoạt"| C["⚙️ GitHub Actions<br/>(Tự Build bằng MSBuild)"]
+    C -->|"Tự đẩy bản chạy"| D["☁️ Azure App Service<br/>+ Azure SQL Database"]
+    D --> E["🌐 Website Online<br/>(Có sẵn HTTPS)"]
+            </pre>
+          </div>
+
+          <ul class="steps">
+            <li><strong>Bước 1 — Quản lý mã nguồn trên GitHub:</strong> Toàn bộ code dự án được lưu trên kho <strong>GitHub</strong> để quản lý phiên bản và làm việc nhóm.</li>
+            <li><strong>Bước 2 — Tạo máy chủ đám mây trên Azure (gói miễn phí):</strong> Tạo một <strong>Azure App Service</strong> (tên <code>kevlouis-watch</code>) để chạy web ASP.NET và một <strong>Azure SQL Database</strong> để lưu dữ liệu trên đám mây, được cấp sẵn tên miền và bảo mật <code>HTTPS</code>.</li>
+            <li><strong>Bước 3 — Tự động hóa cập nhật bằng GitHub Actions:</strong> Kết nối Azure với GitHub qua file cấu hình workflow (<code>.yml</code>). Mỗi khi sửa code trên máy rồi gõ lệnh <code>git push origin main</code>, GitHub sẽ tự biên dịch dự án (<code>MSBuild</code>) và tự cập nhật thẳng lên Azure trong vài phút mà không cần copy file thủ công.</li>
+          </ul>
+
+          <div class="callout callout-tip">
+            <strong>💡 Điểm cộng bảo mật khi Deploy:</strong> Các thông tin nhạy cảm (như mật khẩu gửi email SMTP hay khóa kết nối Publish Profile) đều được giấu an toàn trong <strong>GitHub Secrets</strong> và <strong>Azure Environment Variables</strong>, tuyệt đối không để lộ trong code công khai.
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Khởi tạo sơ đồ Mermaid
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+
+    // Chuyển đổi Dark / Light Mode
+    function toggleTheme() {
+      var html = document.documentElement;
+      var btn = document.getElementById('themeBtn');
+      var isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        btn.textContent = '🌙 Giao diện tối';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️ Giao diện sáng';
+      }
+    }
+
+    // Tự động highlight mục lục bên trái khi cuộn trang
+    var sections = document.querySelectorAll('#tong-quan, #tinh-nang, #tn-1, #tn-2, #bao-mat, #bm-1, #bm-2, #deploy');
+    var navLinks = document.querySelectorAll('.toc-link');
+
+    window.addEventListener('scroll', function () {
+      var currentId = 'tong-quan';
+      sections.forEach(function (sec) {
+        var rect = sec.getBoundingClientRect();
+        if (rect.top <= 130) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach(function (link) {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    });
+
+    // Đóng menu mobile sau khi chọn mục
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        document.getElementById('sidebar').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

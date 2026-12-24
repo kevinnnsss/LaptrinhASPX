@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KevLouis Watch — Hệ Thống Website Bán Đồng Hồ Cao Cấp | Project Showcase</title>
+  <meta name="description" content="Trang giới thiệu và cổng triển khai đồ án Website Bán Đồng Hồ Cao Cấp Chính Hãng KevLouis Watch — ASP.NET Web Forms, Azure App Service, 3D Wrist Studio & Admin CMS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a0f;
+      --bg-elevated: #0d131d;
+      --surface: #111824;
+      --surface-hover: #172030;
+      --border: rgba(197, 160, 89, 0.2);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #c5a059;
+      --gold-light: #ebd093;
+      --gold-dim: rgba(197, 160, 89, 0.14);
+      --emerald: #22c55e;
+      --emerald-dim: rgba(34, 197, 94, 0.14);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      --nav-bg: rgba(7, 10, 15, 0.82);
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f5f0;
+      --bg-elevated: #ffffff;
+      --surface: #ffffff;
+      --surface-hover: #faf8f4;
+      --border: rgba(154, 117, 46, 0.24);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --gold: #9a752e;
+      --gold-light: #7c5c1f;
+      --gold-dim: rgba(154, 117, 46, 0.1);
+      --emerald: #15803d;
+      --emerald-dim: rgba(21, 128, 61, 0.12);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(247, 245, 240, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Ambient Background Glow */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(197, 160, 89, 0.12), transparent 36%),
+        radial-gradient(circle at 84% 24%, rgba(56, 189, 248, 0.06), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(197, 160, 89, 0.07), transparent 42%);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e8c97e, #9a7228);
+      color: #090c12;
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 6px 20px rgba(197, 160, 89, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c372 0%, #c5a059 55%, #a78038 100%);
+      color: #090c12;
+      box-shadow: 0 8px 24px rgba(197, 160, 89, 0.3);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 12px 30px rgba(197, 160, 89, 0.45);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: var(--surface-hover);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: var(--emerald);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(36px, 4.8vw, 56px);
+      line-height: 1.12;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #f5dfa2, #c5a059);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-num {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Browser Preview Card */
+    .preview-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #22c55e; }
+
+    .url-bar {
+      margin-left: 8px;
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-img-wrap {
+      position: relative;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .preview-img-wrap img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.45s ease;
+    }
+
+    .preview-img-wrap:hover img {
+      transform: scale(1.025);
+    }
+
+    .preview-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Tech Stack Strip */
+    .tech-strip {
+      padding: 20px 0 56px;
+    }
+
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tech-pill span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Section Header */
+    section.block {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 3.4vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border);
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Screenshot Showcase */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .shot-card.hidden { display: none; }
+
+    .shot-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.35s ease;
+    }
+
+    .shot-card:hover .shot-thumb img { transform: scale(1.04); }
+
+    .shot-meta {
+      padding: 14px 16px;
+    }
+
+    .shot-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .shot-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .shot-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Watch Showcase Strip */
+    .watch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .watch-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .watch-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .watch-img {
+      aspect-ratio: 1 / 1;
+      background: #0d1118;
+      overflow: hidden;
+    }
+
+    .watch-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .watch-card:hover .watch-img img { transform: scale(1.06); }
+
+    .watch-info {
+      padding: 14px 16px;
+    }
+
+    .watch-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .watch-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* Demo Accounts & Vouchers */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .code-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .code-chip:hover { border-color: var(--gold); }
+
+    .role-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .role-admin {
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .role-member {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    [data-theme="light"] .role-member { color: #0369a1; }
+
+    .voucher-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .voucher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--gold-dim);
+      border: 1px dashed var(--gold);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold-light);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .voucher-pill:hover { transform: scale(1.04); }
+
+    /* Docs Hub */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .doc-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .doc-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .doc-type {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .doc-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Architecture Note Banner */
+    .arch-banner {
+      margin-top: 28px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0 48px;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 8, 13, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 1040px;
+      width: 100%;
+      background: #0d131d;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .lightbox-body {
+      max-height: 78vh;
+      overflow: auto;
+      background: #070a0f;
+    }
+
+    .lightbox-body img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #111824;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .demo-grid { grid-template-columns: 1fr; }
+      .features-grid, .gallery-grid, .docs-grid { grid-template-columns: repeat(2, 1fr); }
+      .watch-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .features-grid, .gallery-grid, .docs-grid { grid-template-columns: 1fr; }
+      .hero { padding: 40px 0 36px; }
+      .hero-stats { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">K</div>
+        <div class="brand-text">
+          <span class="brand-name">KevLouis Watch</span>
+          <span class="brand-sub">Haute Horlogerie • ASP.NET</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#giao-dien">Giao diện thực tế</a>
+        <a href="#bo-suu-tap">Bộ sưu tập</a>
+        <a href="#tai-khoan-demo">Tài khoản Demo</a>
+        <a href="#tai-lieu">Tài liệu</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-icon" id="themeToggle" title="Chuyển giao diện Sáng/Tối" aria-label="Chuyển giao diện Sáng/Tối">☀️</button>
+        <a class="btn btn-gold" href="https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/" target="_blank" rel="noopener">
+          Mở Web Live ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            Đang hoạt động trực tuyến trên Azure App Service (East Asia)
+          </div>
+          <h1 class="hero-title">
+            Hệ Thống Website Bán Đồng Hồ Cao Cấp <span>KevLouis Watch</span>
+          </h1>
+          <p class="hero-desc">
+            Đồ án Học phần <strong>Lập trình Web Nâng cao (ASP.NET Web Forms)</strong> — tích hợp
+            <strong>3D Wrist Studio WebGL</strong> thử đồng hồ trên cổ tay 1:1 mm, <strong>Fit Advisor</strong>,
+            so sánh 14 tiêu chí kỹ thuật, giỏ hàng <strong>AJAX</strong>, thanh toán <strong>VietQR / COD</strong>,
+            và hệ thống quản trị <strong>Admin CMS</strong> chuẩn hóa trên SQL Server.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/" target="_blank" rel="noopener">
+              🚀 Trải Nghiệm Website Live
+            </a>
+            <a class="btn btn-outline" href="https://github.com/kevinnnsss/LaptrinhASPX" target="_blank" rel="noopener">
+              💻 Mã Nguồn GitHub
+            </a>
+            <a class="btn btn-outline" href="BaoCao/BaoCao_LaTeX/main.pdf" target="_blank" rel="noopener">
+              📄 Báo Cáo PDF
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">21+</div>
+              <div class="stat-label">Mẫu đồng hồ chính hãng HD</div>
+            </div>
+            <div>
+              <div class="stat-num">12.320</div>
+              <div class="stat-label">Đỉnh lưới bàn tay 3D WebGL</div>
+            </div>
+            <div>
+              <div class="stat-num">16 / 16</div>
+              <div class="stat-label">Test Case bảo mật đạt chuẩn</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-frame">
+          <div class="browser-bar">
+            <span class="dot dot-r"></span>
+            <span class="dot dot-y"></span>
+            <span class="dot dot-g"></span>
+            <div class="url-bar">https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/</div>
+          </div>
+          <div class="preview-img-wrap" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_1.png" data-caption="Giao diện Trang chủ KevLouis Watch với Hero Đồng hồ Cơ 3D tương tác (web live)">
+            <img src="BaoCao/BaoCao_LaTeX/images/hinh_3_1.png" alt="Trang chủ KevLouis Watch trên Azure" />
+          </div>
+          <div class="preview-caption">
+            <span>Ảnh chụp thực tế từ bản triển khai Azure Live</span>
+            <span>Nhấn ảnh để phóng to 🔍</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="tech-strip">
+      <div class="container">
+        <div class="tech-grid">
+          <div class="tech-pill"><span>◆</span> ASP.NET Web Forms (.NET 4.8)</div>
+          <div class="tech-pill"><span>◆</span> C# 7.3 &amp; LINQ to SQL</div>
+          <div class="tech-pill"><span>◆</span> Azure App Service &amp; Azure SQL</div>
+          <div class="tech-pill"><span>◆</span> GitHub Actions CI/CD</div>
+          <div class="tech-pill"><span>◆</span> Three.js / WebGL 3D Wrist Studio</div>
+          <div class="tech-pill"><span>◆</span> ASP.NET AJAX UpdatePanel</div>
+          <div class="tech-pill"><span>◆</span> SHA-256 + XSS / SQLi Protection</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="block" id="tinh-nang">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Kiến trúc &amp; Nghiệp vụ</span>
+          <h2 class="section-title">Tính Năng Nổi Bật Của Hệ Thống</h2>
+          <p class="section-sub">
+            Xây dựng đầy đủ 2 phân hệ Khách hàng (Storefront) và Quản trị (Admin CMS) với quy trình CI/CD tự động lên Azure.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon">⌚</div>
+            <h3>3D Wrist Studio &amp; Fit Advisor</h3>
+            <p>Thử đồng hồ trên mô hình bàn tay giải phẫu 3D Nam/Nữ (12.320 đỉnh) theo tỷ lệ 1:1 mm, đổi 3 tông da, 3 trang phục, 7 loại dây đeo và xuất ảnh PNG.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⚖️</div>
+            <h3>So Sánh 14 Tiêu Chí &amp; Đánh Giá</h3>
+            <p>Đặt cạnh nhau nhiều mẫu đồng hồ với bộ lọc làm nổi bật điểm khác biệt. Thành viên đăng nhập có thể chấm 1–5 sao và viết nhận xét thực tế.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🛒</div>
+            <h3>Giỏ Hàng AJAX &amp; VietQR / COD</h3>
+            <p>Cập nhật số lượng mượt mà bằng UpdatePanel, tự đồng bộ giá &amp; tồn kho SQL Server, áp dụng mã giảm giá 10% và thanh toán linh hoạt COD hoặc VietQR.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📦</div>
+            <h3>Tra Cứu Đơn Hàng 4 Bước</h3>
+            <p>Theo dõi tiến độ đơn hàng thời gian thực qua Stepper Timeline (Chờ xác nhận → Đóng gói → Đang giao → Hoàn tất) và xem lịch sử mua hàng cá nhân.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📊</div>
+            <h3>Phân Hệ Quản Trị Admin CMS</h3>
+            <p>Dashboard KPI, quản lý sản phẩm CRUD kèm upload ảnh, cây Menu đa cấp, xử lý đơn hàng 5 trạng thái, quản lý tài khoản và biểu đồ thống kê xuất CSV.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔐</div>
+            <h3>Bảo Mật Đa Tầng &amp; SMTP Recovery</h3>
+            <p>Băm mật khẩu SHA-256, chống SQL Injection qua LINQ Parameterized Query, lọc XSS bằng HtmlEncode và khôi phục mật khẩu qua Email SMTP hiệu lực 15 phút.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="block" id="giao-dien">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ảnh Chụp Thực Tế</span>
+          <h2 class="section-title">Khám Phá Giao Diện Trên Web Live</h2>
+          <p class="section-sub">
+            Lọc theo phân hệ hoặc nhấn vào bất kỳ ảnh nào để xem chi tiết toàn màn hình.
+          </p>
+        </div>
+
+        <div class="filter-tabs" role="tablist">
+          <button class="tab-btn active" data-filter="all">Tất cả (9)</button>
+          <button class="tab-btn" data-filter="storefront">Storefront &amp; 3D</button>
+          <button class="tab-btn" data-filter="commerce">Mua sắm &amp; Đơn hàng</button>
+          <button class="tab-btn" data-filter="admin">Quản trị Admin CMS</button>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="shot-card" data-category="storefront" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_5.png" data-caption="Studio Thử Đồng Hồ Trên Cổ Tay 3D (3D Wrist Studio) với mô hình bàn tay 3D và tùy biến dây đeo">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_5.png" alt="3D Wrist Studio" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Trải nghiệm 3D</div>
+              <div class="shot-title">3D Wrist Studio (WebGL)</div>
+              <div class="shot-desc">Thử đồng hồ tỷ lệ thực 1:1 mm, đổi tông da, trang phục và 7 kiểu dây đeo.</div>
+            </div>
+          </div>
+
+          <div class="shot-card" data-category="storefront" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_2.png" data-caption="Công cụ Fit Advisor — Đo chu vi cổ tay và gợi ý đồng hồ phù hợp theo Tỷ lệ vàng">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_2.png" alt="Fit Advisor" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Storefront</div>
+              <div class="shot-title">Công Cụ Fit Advisor</div>
+              <div class="shot-desc">Đo chu vi cổ tay và đề xuất kích thước mặt số theo Tỷ lệ vàng.</div>
+            </div>
+          </div>
+
+          <div class="shot-card" data-category="storefront" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_4.png" data-caption="Trang Chi tiết sản phẩm Rolex Datejust 36mm tích hợp Trình xem 3D WebGL 360 độ">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_4.png" alt="Chi tiết sản phẩm 360 độ" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Storefront</div>
+              <div class="shot-title">Chi Tiết Sản Phẩm &amp; 3D 360°</div>
+              <div class="shot-desc">Thư viện ảnh đa góc chụp, kiểm tra tồn kho thực và bảo hành 5 năm.</div>
+            </div>
+          </div>
+
+          <div class="shot-card" data-category="commerce" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_6.png" data-caption="Trang So sánh đồng hồ trực diện với 14 tiêu chí kỹ thuật và bộ lọc điểm khác biệt">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_6.png" alt="So sánh đồng hồ" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Mua sắm</div>
+              <div class="shot-title">So Sánh 14 Tiêu Chí Kỹ Thuật</div>
+              <div class="shot-desc">Đối chiếu thông số trực diện và lọc nhanh các điểm khác biệt.</div>
+            </div>
+          </div>
+
+          <div class="shot-card" data-category="commerce" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_7.png" data-caption="Giao diện Giỏ hàng AJAX đã áp dụng mã giảm giá KEV10 (-10%)">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_7.png" alt="Giỏ hàng AJAX" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Mua sắm</div>
+              <div class="shot-title">Giỏ Hàng AJAX &amp; Voucher</div>
+              <div class="shot-desc">Cập nhật số lượng không tải lại trang, áp dụng mã giảm giá tức thì.</div>
+            </div>
+          </div>
+
+          <div class="shot-card" data-category="commerce" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_track_order.png" data-caption="Tra cứu tiến độ Đơn hàng (TrackOrder.aspx) với Stepper Timeline 4 bước và ảnh sản phẩm thực tế">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_track_order.png" alt="Tra cứu đơn hàng" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Đơn hàng</div>
+              <div class="shot-title">Tra Cứu Đơn Hàng 4 Bước</div>
+              <div class="shot-desc">Stepper Timeline trực quan kèm chi tiết từng mẫu đồng hồ đã đặt.</div>
+            </div>
+          </div>
+
+          <div class="shot-card" data-category="admin" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_9.png" data-caption="Giao diện Bảng điều khiển Quản trị (Admin Dashboard) trên web live">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_9.png" alt="Admin Dashboard" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Admin CMS</div>
+              <div class="shot-title">Bảng Điều Khiển Admin</div>
+              <div class="shot-desc">Tổng quan 4 chỉ số KPI doanh thu, đơn hàng, sản phẩm và thành viên.</div>
+            </div>
+          </div>
+
+          <div class="shot-card" data-category="admin" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_10.png" data-caption="Giao diện Quản lý Sản phẩm (CRUD, lọc thương hiệu, tồn kho và phân trang)">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_10.png" alt="Quản lý sản phẩm" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Admin CMS</div>
+              <div class="shot-title">Quản Lý Sản Phẩm (CRUD)</div>
+              <div class="shot-desc">Thêm/sửa/xóa sản phẩm, upload ảnh trực tiếp lên máy chủ và lọc hãng.</div>
+            </div>
+          </div>
+
+          <div class="shot-card" data-category="admin" data-lightbox="BaoCao/BaoCao_LaTeX/images/hinh_3_11.png" data-caption="Giao diện Thống kê doanh thu, Biểu đồ trực quan và chức năng Xuất CSV">
+            <div class="shot-thumb"><img src="BaoCao/BaoCao_LaTeX/images/hinh_3_11.png" alt="Thống kê doanh thu" loading="lazy" /></div>
+            <div class="shot-meta">
+              <div class="shot-tag">Admin CMS</div>
+              <div class="shot-title">Thống Kê &amp; Xuất Báo Cáo CSV</div>
+              <div class="shot-desc">Biểu đồ trực quan phân tích doanh thu theo thời gian và thương hiệu.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watch Showcase -->
+    <section class="block" id="bo-suu-tap">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Boutique Showcase</span>
+          <h2 class="section-title">Một Số Tuyệt Tác Trong CSDL</h2>
+          <p class="section-sub">
+            Hình ảnh sản phẩm HD được lưu trữ đồng bộ trong hệ thống — nhấn để xem trực tiếp trên KevLouis Watch.
+          </p>
+        </div>
+
+        <div class="watch-grid">
+          <a class="watch-card" href="https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/" target="_blank" rel="noopener">
+            <div class="watch-img"><img src="BCBTL/Assets/images/products/sp_rolex_submariner_hd.jpg" alt="Rolex Submariner" loading="lazy" /></div>
+            <div class="watch-info">
+              <div class="watch-brand">Rolex</div>
+              <div class="watch-name">Rolex Submariner Date</div>
+            </div>
+          </a>
+
+          <a class="watch-card" href="https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/" target="_blank" rel="noopener">
+            <div class="watch-img"><img src="BCBTL/Assets/images/products/sp_rolex_datejust_hd.jpg" alt="Rolex Datejust" loading="lazy" /></div>
+            <div class="watch-info">
+              <div class="watch-brand">Rolex</div>
+              <div class="watch-name">Rolex Datejust 36mm</div>
+            </div>
+          </a>
+
+          <a class="watch-card" href="https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/" target="_blank" rel="noopener">
+            <div class="watch-img"><img src="BCBTL/Assets/images/products/sp_grandseiko_snowflake_hd.jpg" alt="Grand Seiko Snowflake" loading="lazy" /></div>
+            <div class="watch-info">
+              <div class="watch-brand">Grand Seiko</div>
+              <div class="watch-name">Grand Seiko Snowflake</div>
+            </div>
+          </a>
+
+          <a class="watch-card" href="https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/" target="_blank" rel="noopener">
+            <div class="watch-img"><img src="BCBTL/Assets/images/products/sp_citizen_tsuyosa_hd.jpg" alt="Citizen Tsuyosa" loading="lazy" /></div>
+            <div class="watch-info">
+              <div class="watch-brand">Citizen</div>
+              <div class="watch-name">Citizen Tsuyosa Automatic</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Accounts & Vouchers -->
+    <section class="block" id="tai-khoan-demo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Trải Nghiệm Nhanh</span>
+          <h2 class="section-title">Tài Khoản Mẫu &amp; Mã Giảm Giá</h2>
+          <p class="section-sub">
+            Nhấn vào tên đăng nhập, mật khẩu hoặc mã voucher để sao chép nhanh khi kiểm thử trên web live.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="card">
+            <h3 style="margin-bottom: 14px;">🔑 Tài khoản đăng nhập mẫu (SHA-256)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tài khoản</th>
+                    <th>Mật khẩu</th>
+                    <th>Vai trò</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="code-chip" data-copy="admin">admin 📋</span></td>
+                    <td><span class="code-chip" data-copy="123456">123456 📋</span></td>
+                    <td><span class="role-badge role-admin">Quản trị Admin</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="code-chip" data-copy="anhloi">anhloi 📋</span></td>
+                    <td><span class="code-chip" data-copy="123456">123456 📋</span></td>
+                    <td><span class="role-badge role-member">Khách hàng</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="code-chip" data-copy="member">member 📋</span></td>
+                    <td><span class="code-chip" data-copy="123456">123456 📋</span></td>
+                    <td><span class="role-badge role-member">Khách hàng mẫu</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 8px;">🎟️ Mã Voucher Giảm 10%</h3>
+            <p>Nhập trực tiếp tại trang Giỏ hàng (<code>Cart.aspx</code>) để nhận ưu đãi giảm 10% tổng giá trị đơn hàng:</p>
+            <div class="voucher-list">
+              <span class="voucher-pill" data-copy="KEV10">KEV10</span>
+              <span class="voucher-pill" data-copy="CHAOBAN">CHAOBAN</span>
+              <span class="voucher-pill" data-copy="GIAM10">GIAM10</span>
+              <span class="voucher-pill" data-copy="VIP10">VIP10</span>
+              <span class="voucher-pill" data-copy="SALE2026">SALE2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Docs Hub -->
+    <section class="block" id="tai-lieu">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tài Liệu &amp; Triển Khai</span>
+          <h2 class="section-title">Kho Tài Liệu Đồ Án</h2>
+          <p class="section-sub">
+            Truy cập nhanh báo cáo đồ án, sơ đồ cơ sở dữ liệu, tài liệu giải thích 3D và hướng dẫn cài đặt cục bộ.
+          </p>
+        </div>
+
+        <div class="docs-grid">
+          <a class="doc-card" href="BaoCao/BaoCao_LaTeX/main.pdf" target="_blank" rel="noopener">
+            <div>
+              <div class="doc-type">Báo cáo PDF</div>
+              <h3>Báo Cáo Đồ Án Hoàn Chỉnh</h3>
+              <p>Bản PDF biên dịch từ LaTeX gồm phân tích yêu cầu, thiết kế CSDL, 27 hình minh họa thực tế và kết quả kiểm thử.</p>
+            </div>
+            <span class="doc-link">Mở báo cáo PDF →</span>
+          </a>
+
+          <a class="doc-card" href="GIAI_THICH_BAO_VE_THU_CO_TAY_3D.html" target="_blank" rel="noopener">
+            <div>
+              <div class="doc-type">Tài liệu Web tương tác</div>
+              <h3>Giải Thích 3D Wrist Studio</h3>
+              <p>Phân tích chi tiết thuật toán tỷ lệ 1:1 mm, mô hình bàn tay 3D và công cụ Fit Advisor phục vụ bảo vệ đồ án.</p>
+            </div>
+            <span class="doc-link">Xem tài liệu 3D →</span>
+          </a>
+
+          <a class="doc-card" href="Giaidoan1/So_Do_Co_So_Du_Lieu_Web_Dong_Ho.html" target="_blank" rel="noopener">
+            <div>
+              <div class="doc-type">Kiến trúc dữ liệu</div>
+              <h3>Sơ Đồ Cơ Sở Dữ Liệu (ERD)</h3>
+              <p>Biểu đồ quan hệ giữa các bảng Acounts, Menus, PageItems, ProductPrices, Orders, OrderDetails, WatchReviews.</p>
+            </div>
+            <span class="doc-link">Xem sơ đồ CSDL →</span>
+          </a>
+
+          <a class="doc-card" href="https://github.com/kevinnnsss/LaptrinhASPX/blob/main/README.md" target="_blank" rel="noopener">
+            <div>
+              <div class="doc-type">Hướng dẫn Local</div>
+              <h3>Cài Đặt Visual Studio &amp; SQL</h3>
+              <p>3 bước nạp file Database_layout.sql / .bak vào SSMS và chạy dự án BCBTL.sln trên máy tính cá nhân.</p>
+            </div>
+            <span class="doc-link">Đọc README.md →</span>
+          </a>
+
+          <a class="doc-card" href="https://github.com/kevinnnsss/LaptrinhASPX/blob/main/UPDATE-AZURE.md" target="_blank" rel="noopener">
+            <div>
+              <div class="doc-type">Cloud &amp; CI/CD</div>
+              <h3>Triển Khai Azure App Service</h3>
+              <p>Quy trình build tự động bằng GitHub Actions, nâng cấp schema UpgradeWatch.sql và cấu hình SMTP Email.</p>
+            </div>
+            <span class="doc-link">Xem hướng dẫn Azure →</span>
+          </a>
+
+          <a class="doc-card" href="https://github.com/kevinnnsss/LaptrinhASPX" target="_blank" rel="noopener">
+            <div>
+              <div class="doc-type">Repository</div>
+              <h3>Mã Nguồn Đầy Đủ Trên GitHub</h3>
+              <p>Toàn bộ mã nguồn ASP.NET Web Forms, thư viện ảnh thật, script kiểm thử 16 Test Cases và workflow CI/CD.</p>
+            </div>
+            <span class="doc-link">Mở GitHub Repo →</span>
+          </a>
+        </div>
+
+        <div class="arch-banner">
+          <div>
+            <strong>ℹ️ Kiến trúc triển khai kép:</strong> Trang này được host trên <strong>GitHub Pages</strong> làm cổng giới thiệu tĩnh siêu nhanh; toàn bộ ứng dụng <strong>ASP.NET Web Forms + SQL Server</strong> chạy thực tế trên <strong>Microsoft Azure App Service</strong>.
+          </div>
+          <a class="btn btn-gold" href="https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/" target="_blank" rel="noopener">
+            Truy cập Azure Live ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text);">KevLouis Watch</strong> — Khoa Công nghệ Thông tin, Trường Đại học Đồng Tháp (12/2026)
+      </div>
+      <div>
+        Thực hiện bởi: <strong style="color: var(--text);">Nguyễn Quốc Lợi</strong> &amp; <strong style="color: var(--text);">Trần Phước Sang</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lightboxCaption">Ảnh giao diện KevLouis Watch</span>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Đã sao chép!</div>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("kevlouis-page-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      root.setAttribute("data-theme", savedTheme);
+    }
+    function syncThemeIcon() {
+      const isLight = root.getAttribute("data-theme") === "light";
+      themeToggle.textContent = isLight ? "🌙" : "☀️";
+    }
+    syncThemeIcon();
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("kevlouis-page-theme", next);
+      syncThemeIcon();
+    });
+
+    // Category filter tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const shotCards = document.querySelectorAll(".shot-card");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        shotCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll("[data-lightbox]").forEach((el) => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.dataset.lightbox;
+        lightboxImg.alt = el.dataset.caption || "";
+        lightboxCaption.textContent = el.dataset.caption || "KevLouis Watch";
+        lightbox.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Copy to clipboard with toast
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((el) => {
+      el.addEventListener("click", async () => {
+        const text = el.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Đã sao chép: ${text}`);
+        } catch {
+          showToast(`Giá trị: ${text}`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
