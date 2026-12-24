@@ -7,13 +7,15 @@
 \usepackage[vietnamese]{babel}
 \usepackage{mathptmx} % Phông chữ kiểu Times New Roman
 \usepackage{microtype}
+\usepackage{indentfirst}
 
 % ================== BỐ CỤC TRANG & LỀ CHUẨN ĐẠI HỌC ==================
 \usepackage[a4paper, left=3cm, right=2cm, top=2cm, bottom=2cm]{geometry}
 \usepackage{setspace}
 \onehalfspacing
-\setlength{\parskip}{5pt}
-\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0.8cm}
+\setlength{\emergencystretch}{2.5em}
 
 % ================== MÀU SẮC, BẢNG BIỂU, HÌNH ẢNH, KHUNG ==================
 \usepackage[table]{xcolor}
@@ -22,25 +24,43 @@
 \definecolor{LightBg}{HTML}{F2F5F9}
 \definecolor{DarkText}{HTML}{1F2937}
 \definecolor{MutedText}{HTML}{5A6577}
+\definecolor{SoftBorder}{HTML}{C5D1E0}
 
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{needspace}
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{longtable}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\setlist[itemize]{label={--}}
 \usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, fit, calc}
 \usepackage{eso-pic}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
+\usepackage{caption}
+\captionsetup{font={small,it}, labelfont={bf,color=Navy}, skip=5pt}
+\usepackage{xurl}
 \usepackage[hidelinks, unicode]{hyperref}
+
+% Macro mã/tệp/đường dẫn tự động ngắt dòng sạch (không tràn lề phải)
+\DeclareUrlCommand\code{\def\UrlFont{\small\ttfamily}}
+
+% Giảm khoảng trắng quanh hình/bảng để bố cục gọn gàng
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
 
 % ================== KHUNG VIỀN TRANG (CHỈ HIỂN THỊ TRANG BÌA) ==================
 \newcommand{\drawcoverborder}{%
   \AddToShipoutPictureBG*{%
     \begin{tikzpicture}[remember picture, overlay]
-      \draw[line width=1.6pt, color=black]
+      \draw[line width=1.6pt, color=Navy]
         ([xshift=1.1cm, yshift=-1.1cm]current page.north west)
         rectangle
         ([xshift=-1.1cm, yshift=1.1cm]current page.south east);
@@ -49,6 +69,7 @@
 }
 
 % ================== HEADER & FOOTER ==================
+\setlength{\headheight}{15pt}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[R]{\small\itshape\color{MutedText} Báo cáo Đồ án Lập trình Web ASPX — Website Bán Đồng Hồ KevLouis Watch}
@@ -69,17 +90,17 @@
   {CHƯƠNG \thechapter:\ }{0pt}
   {\MakeUppercase}
   [\vspace{3pt}{\color{Gold}\titlerule[1.2pt]}]
-\titlespacing*{\chapter}{0pt}{-10pt}{14pt}
+\titlespacing*{\chapter}{0pt}{-12pt}{12pt}
 
 \titleformat{\section}
   {\normalfont\large\bfseries\color{Navy}}
   {\thesection.\ }{0pt}{}
-\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
 
 \titleformat{\subsection}
   {\normalfont\normalsize\bfseries\color{Gold}}
   {\thesubsection.\ }{0pt}{}
-\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
 
 % Định dạng Mục lục
 \renewcommand{\contentsname}{MỤC LỤC}
@@ -87,19 +108,19 @@
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
 
-% Cột căn trái cho bảng
+% Cột căn trái/giữa cho bảng
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 
-% Định nghĩa macro hình ảnh
-\newcommand{\reportfig}[3]{%
-  \begin{figure}[H]
+% Định nghĩa macro hình ảnh (tùy chỉnh độ rộng mặc định 0.84\textwidth để hạn chế khoảng trắng)
+\newcommand{\reportfig}[4][0.80\textwidth]{%
+  \begin{figure}[htbp]
     \centering
     \fboxsep=1pt
     \fboxrule=0.4pt
-    \textcolor{gray!40}{\fbox{\includegraphics[width=0.95\textwidth]{#1}}}
-    \caption{#2}
-    \label{#3}
+    \textcolor{gray!40}{\fbox{\includegraphics[width=#1]{#2}}}
+    \caption{#3}
+    \label{#4}
   \end{figure}
 }
 
@@ -121,31 +142,18 @@
     \includegraphics[width=4.3cm]{images/logo_dthu.png}\\[16pt]
 
     {\fontsize{17}{22}\selectfont\bfseries\color{Navy} BÁO CÁO MÔN HỌC}\\[4pt]
-    {\fontsize{17}{22}\selectfont\bfseries\color{Navy} LẬP TRÌNH WEB ASPX}\\[18pt]
+    {\fontsize{17}{22}\selectfont\bfseries\color{Navy} LẬP TRÌNH WEB ASPX}\\[22pt]
 
-    % Khung tiêu đề đề tài
-    \begin{tikzpicture}
-      \node[
-        draw=Navy,
-        double=white,
-        double distance=1.5pt,
-        line width=1.2pt,
-        fill=LightBg,
-        inner sep=16pt,
-        text width=13.5cm,
-        align=center
-      ] {
-        {\fontsize{13}{16}\selectfont\bfseries\color{Gold} ĐỀ TÀI:}\\[8pt]
-        {\fontsize{16}{21}\selectfont\bfseries\color{Navy} XÂY DỰNG WEBSITE CỬA HÀNG ĐỒNG HỒ}
-      };
-    \end{tikzpicture}\\[28pt]
+    % Tiêu đề đề tài (không khung viền)
+    {\fontsize{13}{16}\selectfont\bfseries\color{Gold} ĐỀ TÀI:}\\[8pt]
+    {\fontsize{16}{21}\selectfont\bfseries\color{Navy} XÂY DỰNG WEBSITE CỬA HÀNG ĐỒNG HỒ}\\[30pt]
 
-    % Thông tin giảng viên và sinh viên
+    % Thông tin giảng viên và sinh viên (không lặp nhãn)
     \renewcommand{\arraystretch}{1.45}
     \begin{tabular}{@{}L{4.8cm} L{9.6cm}@{}}
-      \textbf{\color{Navy} Giảng viên hướng dẫn:} & Họ và tên: Lương Thái Ngọc \\
-      \textbf{\color{Navy} Sinh viên thực hiện:} & Họ và tên: Nguyễn Quốc Lợi, Trần Phước Sang \\
-      \textbf{\color{Navy} Mã số sinh viên:} & MSSV: 0024419238, 0024417900 \\
+      \textbf{\color{Navy} Giảng viên hướng dẫn:} & Lương Thái Ngọc \\
+      \textbf{\color{Navy} Sinh viên thực hiện:} & Nguyễn Quốc Lợi, Trần Phước Sang \\
+      \textbf{\color{Navy} Mã số sinh viên:} & 0024419238, 0024417900 \\
       \textbf{\color{Navy} Lớp / Học phần:} & 2026-HK1-IN4309N10- ĐHCNTT24B-CS-LT ASPX \\
       \textbf{\color{Navy} Website triển khai live:} & \url{https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/} \\
       \textbf{\color{Navy} Mã nguồn GitHub:} & \url{https://github.com/kevinnnsss/LaptrinhASPX} \\
@@ -173,18 +181,83 @@
 \section{Đặt vấn đề và Mục tiêu đề tài}
 Trong bối cảnh thương mại điện tử phát triển mạnh mẽ, nhu cầu mua sắm các sản phẩm thời trang và phụ kiện cao cấp như đồng hồ chính hãng trực tuyến ngày càng tăng cao. Tuy nhiên, đặc thù của mặt hàng đồng hồ là khách hàng thường gặp khó khăn khi đánh giá kích thước thực tế trên cổ tay (đường kính mặt số, khoảng cách càng Lug-to-Lug, độ dày) cũng như khó so sánh chi tiết thông số kỹ thuật giữa nhiều mẫu khác nhau qua hình ảnh 2D tĩnh truyền thống.
 
-Đề tài \textbf{``Xây dựng Website Cửa Hàng Đồng Hồ''} (hệ thống \textbf{KevLouis Watch}, mã dự án \texttt{BCBTL}) được thực hiện trên nền tảng \textbf{ASP.NET Web Forms (.NET Framework 4.8)} kết hợp \textbf{SQL Server} và công nghệ đồ họa \textbf{3D WebGL (Three.js)} nhằm giải quyết đồng thời cả nhu cầu mua sắm trực quan của khách hàng lẫn nhu cầu quản trị vận hành, thống kê doanh thu chuyên sâu của cửa hàng. Hệ thống đã được triển khai thực tế lên môi trường đám mây \textbf{Microsoft Azure App Service} thông qua quy trình CI/CD tự động trên GitHub Actions.
+Đề tài \textbf{``Xây dựng Website Cửa Hàng Đồng Hồ''} (hệ thống \textbf{KevLouis Watch}, mã dự án \code{BCBTL}) được thực hiện trên nền tảng \textbf{ASP.NET Web Forms (.NET Framework 4.8)} kết hợp \textbf{SQL Server} và công nghệ đồ họa \textbf{3D WebGL (Three.js)} nhằm giải quyết đồng thời cả nhu cầu mua sắm trực quan của khách hàng lẫn nhu cầu quản trị vận hành, thống kê doanh thu chuyên sâu của cửa hàng. Hệ thống đã được triển khai thực tế lên môi trường đám mây \textbf{Microsoft Azure App Service} thông qua quy trình CI/CD trên GitHub Actions.
 
 \section{Đối tượng sử dụng và Phạm vi hệ thống}
-\begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Khách vãng lai (Guest):} Xem trang chủ, trải nghiệm Hero 3D, đo cổ tay bằng Fit Advisor, tìm kiếm và lọc sản phẩm, xem mô hình 3D WebGL $360^\circ$, thử đồng hồ lên cổ tay 3D, so sánh tối đa 3 mẫu đồng hồ, đọc đánh giá, thêm giỏ hàng, áp dụng mã giảm giá, đặt hàng không cần tài khoản và tra cứu tiến độ đơn hàng.
-  \item \textbf{Thành viên đăng nhập (Member — \texttt{Permission = 2}):} Có đầy đủ quyền của khách vãng lai, đồng thời có thể đăng ký/đăng nhập, quản lý lịch sử đơn hàng cá nhân (\texttt{MyOrders.aspx}), viết và chỉnh sửa đánh giá sản phẩm (1--5 sao), cũng như khôi phục mật khẩu an toàn qua email SMTP.
-  \item \textbf{Quản trị viên (Admin — \texttt{Permission = 1}):} Truy cập khu vực quản trị bảo mật (\texttt{/Admin/*}) để theo dõi bảng điều khiển KPI, quản lý sản phẩm (CRUD + upload ảnh), quản lý cây danh mục/menu 2 cấp, xử lý trạng thái đơn hàng, quản lý tài khoản người dùng, xem biểu đồ thống kê doanh thu và xuất báo cáo CSV.
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{Khách vãng lai (Guest):} Xem trang chủ, trải nghiệm Hero 3D, nhập hoặc chọn chu vi cổ tay trong Fit Advisor để nhận gợi ý đồng hồ, tìm kiếm và lọc sản phẩm, xem mô hình 3D WebGL $360^\circ$, thử đồng hồ lên cổ tay 3D, so sánh tối đa 3 mẫu đồng hồ, đọc đánh giá, thêm giỏ hàng, áp dụng mã giảm giá, đặt hàng không cần tài khoản và tra cứu tiến độ đơn hàng.
+  \item \textbf{Thành viên đăng nhập (Member --- {\small\texttt{Permission = 2}}):} Có đầy đủ quyền của khách vãng lai, đồng thời có thể đăng ký/đăng nhập, quản lý lịch sử đơn hàng cá nhân (\code{MyOrders.aspx}), viết và chỉnh sửa đánh giá sản phẩm (1--5 sao), cũng như khôi phục mật khẩu an toàn qua email SMTP.
+  \item \textbf{Quản trị viên (Admin --- {\small\texttt{Permission = 1}}):} Truy cập khu vực quản trị bảo mật (\code{/Admin/*}) để theo dõi bảng điều khiển KPI, quản lý sản phẩm (CRUD và tải lên ảnh), quản lý cây danh mục/menu 2 cấp, xử lý trạng thái đơn hàng, quản lý tài khoản người dùng, xem biểu đồ thống kê doanh thu và xuất báo cáo CSV.
 \end{itemize}
 
+\needspace{8\baselineskip}
 \section{Kiến trúc hệ thống và Công nghệ sử dụng}
-\renewcommand{\arraystretch}{1.35}
-\begin{longtable}{|L{2.8cm}|L{4.8cm}|L{7.2cm}|}
+Hệ thống KevLouis Watch được tổ chức theo mô hình kiến trúc nhiều tầng (Client -- Ứng dụng ASP.NET Web Forms -- Lớp truy cập dữ liệu -- Cơ sở dữ liệu SQL Server), giúp tách biệt rõ giao diện người dùng, nghiệp vụ xử lý phía máy chủ và lớp lưu trữ dữ liệu như minh họa ở Hình~\ref{fig:arch}.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.98\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.55cm and 0.6cm,
+    layer/.style={
+      rectangle, rounded corners=4pt, draw=Navy, line width=0.9pt,
+      fill=LightBg, text width=14.4cm, align=center, inner sep=6pt, font=\small
+    },
+    subbox/.style={
+      rectangle, rounded corners=3pt, draw=Navy!70, line width=0.7pt,
+      fill=white, align=center, inner sep=4pt, font=\footnotesize
+    },
+    titlelbl/.style={font=\footnotesize\bfseries\color{Navy}},
+    arr/.style={<->, >=Stealth, line width=1pt, color=Gold}
+  ]
+    % Tầng 1: Trình duyệt
+    \node[layer, fill=Navy!6] (client) {
+      {\color{Navy}\textbf{Tầng Trình duyệt (Client Browser)}}\\[3pt]
+      \begin{tabular}{@{}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{}}
+        \fcolorbox{Navy!50}{white}{\parbox{4.2cm}{\centering\scriptsize Giao diện HTML5 / CSS3 / JS\\(\code{main.js}, Fit Advisor)}} &
+        \fcolorbox{Navy!50}{white}{\parbox{4.4cm}{\centering\scriptsize Đồ họa 3D WebGL (Three.js)\\(3D Viewer $360^\circ$, 3D Wrist Studio)}} &
+        \fcolorbox{Navy!50}{white}{\parbox{4.2cm}{\centering\scriptsize Tương tác bất đồng bộ AJAX\\(\code{UpdatePanel}, Giỏ hàng mini)}}
+      \end{tabular}
+    };
+
+    % Tầng 2: ASP.NET Web Forms
+    \node[layer, below=0.65cm of client, fill=LightBg] (web) {
+      {\color{Navy}\textbf{Tầng Ứng dụng Máy chủ --- ASP.NET Web Forms (.NET Framework 4.8 / IIS / Azure App Service)}}\\[3pt]
+      \begin{tabular}{@{}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{}}
+        \fcolorbox{Navy!50}{white}{\parbox{4.2cm}{\centering\scriptsize Phân hệ Khách hàng (\code{Site.Master})\\\code{Default}, \code{ProductList}, \code{Detail}, \code{Compare}, \code{Cart}, \code{Checkout}...}} &
+        \fcolorbox{Navy!50}{white}{\parbox{4.4cm}{\centering\scriptsize Phân hệ Quản trị (\code{Admin.Master})\\\code{Dashboard}, \code{ManageProducts}, \code{Menus}, \code{Orders}, \code{Accounts}, \code{Statistics}}} &
+        \fcolorbox{Navy!50}{white}{\parbox{4.2cm}{\centering\scriptsize Tiện ích \& Bảo mật (\code{App_Code/})\\\code{SecurityHelper} (SHA-256, XSS), \code{WatchSpecHelper}, \code{CartItem}}}
+      \end{tabular}
+    };
+
+    % Tầng 3: Truy cập dữ liệu
+    \node[layer, below=0.65cm of web, fill=Navy!4] (dal) {
+      {\color{Navy}\textbf{Tầng Truy cập Dữ liệu \& Dịch vụ Ngoài}}\\[3pt]
+      \begin{tabular}{@{}c@{\hspace{8pt}}c@{\hspace{8pt}}c@{}}
+        \fcolorbox{Navy!50}{white}{\parbox{4.3cm}{\centering\scriptsize LINQ to SQL (\code{WatchStore.dbml})\\\code{WatchStoreDataContext} (6 bảng lõi)}} &
+        \fcolorbox{Navy!50}{white}{\parbox{4.7cm}{\centering\scriptsize ADO.NET Parameterized Query\\\code{Helpers/CustomerTools.cs} (2 bảng mở rộng \& \code{EnsureSchema()})}} &
+        \fcolorbox{Gold!80}{white}{\parbox{3.6cm}{\centering\scriptsize Dịch vụ Email ngoài\\SMTP STARTTLS (cổng 587)\\gửi liên kết khôi phục}}
+      \end{tabular}
+    };
+
+    % Tầng 4: SQL Server
+    \node[layer, below=0.65cm of dal, fill=Navy!10, draw=Navy, line width=1.1pt] (db) {
+      {\color{Navy}\textbf{Tầng Cơ sở dữ liệu --- Microsoft SQL Server / Azure SQL Database}}\\[2pt]
+      {\scriptsize 6 bảng nghiệp vụ lõi (\code{Acounts}, \code{Menus}, \code{PageItems}, \code{ProductPrices}, \code{Orders}, \code{OrderDetails}) + 2 bảng mở rộng (\code{WatchReviews}, \code{WatchRecovery})}
+    };
+
+    % Mũi tên kết nối
+    \draw[arr] (client.south) -- node[right=4pt, font=\scriptsize\color{MutedText}]{HTTP/HTTPS (PostBack, AJAX, JSON)} (web.north);
+    \draw[arr] (web.south) -- node[right=4pt, font=\scriptsize\color{MutedText}]{Lời gọi nghiệp vụ C\# \& Session/RBAC} (dal.north);
+    \draw[arr] (dal.south) -- node[right=4pt, font=\scriptsize\color{MutedText}]{Truy vấn SQL tham số hóa \& SQL Transaction} (db.north);
+  \end{tikzpicture}}
+  \caption{Sơ đồ kiến trúc tổng thể hệ thống KevLouis Watch theo mô hình nhiều tầng.}
+  \label{fig:arch}
+\end{figure}
+
+Bảng tóm tắt các công nghệ và công cụ chính được sử dụng trong từng tầng của hệ thống:
+
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{|L{2.7cm}|L{4.7cm}|L{7.2cm}|}
   \hline
   \rowcolor{Navy}
   \textbf{\color{white} Thành phần} & \textbf{\color{white} Công nghệ / Công cụ} & \textbf{\color{white} Vai trò trong hệ thống} \\
@@ -195,31 +268,31 @@ Trong bối cảnh thương mại điện tử phát triển mạnh mẽ, nhu c�
   \textbf{\color{white} Thành phần} & \textbf{\color{white} Công nghệ / Công cụ} & \textbf{\color{white} Vai trò trong hệ thống} \\
   \hline
   \endhead
-  \textbf{\color{Navy} Backend} & ASP.NET Web Forms (.NET Framework 4.8, C\#) & Xử lý nghiệp vụ máy chủ, Master Page, Web Controls, AJAX Partial Rendering (\texttt{ScriptManager} \& \texttt{UpdatePanel}). \\
+  \textbf{\color{Navy} Backend} & ASP.NET Web Forms (.NET Framework 4.8, C\#) & Xử lý nghiệp vụ máy chủ, Master Page, Web Controls, AJAX Partial Rendering (\code{ScriptManager} \& \code{UpdatePanel}). \\
   \hline
   \rowcolor{LightBg}
-  \textbf{\color{Navy} Truy cập dữ liệu} & LINQ to SQL (\texttt{WatchStore.dbml}) \& ADO.NET Parameterized Query & Ánh xạ dữ liệu 6 bảng lõi qua \texttt{WatchStoreDataContext}; truy vấn tham số hóa qua \texttt{Helpers/CustomerTools.cs} cho các bảng mở rộng. \\
+  \textbf{\color{Navy} Truy cập dữ liệu} & LINQ to SQL (\code{WatchStore.dbml}) \& ADO.NET Parameterized Query & Ánh xạ dữ liệu 6 bảng lõi qua \code{WatchStoreDataContext}; truy vấn tham số hóa qua \code{Helpers/CustomerTools.cs} cho các bảng mở rộng. \\
   \hline
-  \textbf{\color{Navy} Cơ sở dữ liệu} & Microsoft SQL Server / Azure SQL Database & Lưu trữ 8 bảng dữ liệu (6 bảng lõi + 2 bảng mở rộng), hỗ trợ ràng buộc \texttt{CHECK}, khóa ngoại, SQL Transaction và tự động migration. \\
+  \textbf{\color{Navy} Cơ sở dữ liệu} & Microsoft SQL Server / Azure SQL Database & Lưu trữ 8 bảng dữ liệu (6 bảng lõi + 2 bảng mở rộng), hỗ trợ ràng buộc \code{CHECK}, khóa ngoại, SQL Transaction và tự động migration. \\
   \hline
   \rowcolor{LightBg}
   \textbf{\color{Navy} Frontend \& 3D} & HTML5, CSS3, JavaScript thuần, Three.js \& OrbitControls (offline) & Xây dựng giao diện responsive, Hero đồng hồ cơ 3D CSS/SVG, Trình xem 3D WebGL $360^\circ$ và Studio Thử Cổ Tay 3D (12.320 đỉnh). \\
   \hline
-  \textbf{\color{Navy} Email \& Bảo mật} & SHA-256, SMTP STARTTLS (cổng 587), RBAC, \texttt{SanitizeXss} & Băm mật khẩu một chiều, gửi email khôi phục mật khẩu dùng token 256-bit, chống SQL Injection, XSS và truy cập trái phép. \\
+  \textbf{\color{Navy} Email \& Bảo mật} & SHA-256, SMTP STARTTLS (cổng 587), RBAC, \code{SanitizeXss} & Băm mật khẩu một chiều, gửi email khôi phục mật khẩu dùng token 256-bit, chống SQL Injection, XSS và truy cập trái phép. \\
   \hline
   \rowcolor{LightBg}
-  \textbf{\color{Navy} Triển khai CI/CD} & Microsoft Azure App Service \& GitHub Actions & Tự động restore NuGet, build MSBuild và deploy lên slot Production của \texttt{kevlouis-watch} mỗi khi đẩy mã lên nhánh \texttt{main}. \\
+  \textbf{\color{Navy} Triển khai CI/CD} & Microsoft Azure App Service \& GitHub Actions & Tự động restore NuGet, build MSBuild và deploy lên slot Production của \code{kevlouis-watch} mỗi khi đẩy mã lên nhánh \code{main}. \\
   \hline
 \end{longtable}
 
 \section{Cấu trúc mã nguồn dự án}
-Dự án được tổ chức rõ ràng theo mô hình phân lớp logic trong thư mục \texttt{BCBTL/}:
-\begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Thư mục gốc \texttt{BCBTL/} (Phân hệ Khách hàng):} \texttt{Site.Master}, \texttt{Default.aspx}, \texttt{ProductList.aspx}, \texttt{ProductDetail.aspx}, \texttt{Compare.aspx}, \texttt{Cart.aspx}, \texttt{Checkout.aspx}, \texttt{OrderSuccess.aspx}, \texttt{TrackOrder.aspx}, \texttt{MyOrders.aspx}, \texttt{Login.aspx}, \texttt{Register.aspx}, \texttt{Logout.aspx}, \texttt{Recovery.aspx}, \texttt{NewsList.aspx}, \texttt{NewsDetail.aspx}, \texttt{Contact.aspx}, \texttt{Reviews.ascx}.
-  \item \textbf{Thư mục \texttt{BCBTL/Admin/} (Phân hệ Quản trị):} \texttt{Admin.Master}, \texttt{Dashboard.aspx}, \texttt{ManageProducts.aspx}, \texttt{ManageMenus.aspx}, \texttt{ManageOrders.aspx}, \texttt{ManageAccounts.aspx}, \texttt{Statistics.aspx}.
-  \item \textbf{Thư mục \texttt{App\_Code/} \& \texttt{Helpers/}:} \texttt{DbContextHelper.cs}, \texttt{SecurityHelper.cs}, \texttt{WatchSpecHelper.cs}, \texttt{CartItem.cs} và \texttt{Helpers/CustomerTools.cs} (truy vấn ADO.NET, gửi mail SMTP, tự động chạy \texttt{UpgradeWatch.sql}).
-  \item \textbf{Thư mục \texttt{Assets/js/} \& \texttt{Assets/css/}:} \texttt{main.js}, \texttt{watch-3d-catalog.js}, \texttt{watch-3d-viewer.js}, \texttt{wrist-tryon-3d.js}, \texttt{wrist-watch-finder.js}, \texttt{hand-3d-mesh.js}, \texttt{hand-3d-female-mesh.js} cùng thư viện \texttt{three.min.js} và \texttt{OrbitControls.js}.
-  \item \textbf{Tệp cấu hình, CSDL \& Triển khai:} \texttt{Database\_layout.sql} (CSDL lõi), \texttt{UpgradeWatch.sql} (CSDL mở rộng), \texttt{.github/workflows/main\_kevlouis-watch.yml} (CI/CD Azure), \texttt{UPDATE-AZURE.md} và \texttt{test\_gd8\_full\_suite.py} (16 test case bảo mật \& nghiệp vụ).
+Dự án được tổ chức rõ ràng theo mô hình phân lớp logic trong thư mục \code{BCBTL/}:
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{Thư mục gốc \code{BCBTL/} (Phân hệ Khách hàng):} \code{Site.Master}, \code{Default.aspx}, \code{ProductList.aspx}, \code{ProductDetail.aspx}, \code{Compare.aspx}, \code{Cart.aspx}, \code{Checkout.aspx}, \code{OrderSuccess.aspx}, \code{TrackOrder.aspx}, \code{MyOrders.aspx}, \code{Login.aspx}, \code{Register.aspx}, \code{Logout.aspx}, \code{Recovery.aspx}, \code{NewsList.aspx}, \code{NewsDetail.aspx}, \code{Contact.aspx}, \code{Reviews.ascx}.
+  \item \textbf{Thư mục \code{BCBTL/Admin/} (Phân hệ Quản trị):} \code{Admin.Master}, \code{Dashboard.aspx}, \code{ManageProducts.aspx}, \code{ManageMenus.aspx}, \code{ManageOrders.aspx}, \code{ManageAccounts.aspx}, \code{Statistics.aspx}.
+  \item \textbf{Thư mục \code{App_Code/} \& \code{Helpers/}:} \code{DbContextHelper.cs}, \code{SecurityHelper.cs}, \code{WatchSpecHelper.cs}, \code{CartItem.cs} và \code{Helpers/CustomerTools.cs} (truy vấn ADO.NET, gửi mail SMTP, tự động chạy \code{UpgradeWatch.sql}).
+  \item \textbf{Thư mục \code{Assets/js/} \& \code{Assets/css/}:} \code{main.js}, \code{watch-3d-catalog.js}, \code{watch-3d-viewer.js}, \code{wrist-tryon-3d.js}, \code{wrist-watch-finder.js}, \code{hand-3d-mesh.js}, \code{hand-3d-female-mesh.js} cùng thư viện \code{three.min.js} và \code{OrbitControls.js}.
+  \item \textbf{Tệp cấu hình, CSDL \& Triển khai:} \code{Database_layout.sql} (CSDL lõi), \code{UpgradeWatch.sql} (CSDL mở rộng), \code{.github/workflows/main_kevlouis-watch.yml} (CI/CD Azure), \code{UPDATE-AZURE.md} và \code{test_gd8_full_suite.py} (16 ca kiểm thử bảo mật và nghiệp vụ).
 \end{itemize}
 
 % =====================================================================
@@ -227,11 +300,12 @@ Dự án được tổ chức rõ ràng theo mô hình phân lớp logic trong t
 % =====================================================================
 \chapter{Phân tích và thiết kế hệ thống}
 
+\needspace{7\baselineskip}
 \section{Phân rã chức năng hệ thống}
-Hệ thống KevLouis Watch được chia thành hai phân hệ chính với 18 nhóm chức năng bao phủ trọn vẹn quy trình bán lẻ đồng hồ trực tuyến:
+Hệ thống KevLouis Watch được chia thành hai phân hệ chính với \textbf{12 nhóm chức năng} (8 nhóm thuộc phân hệ Khách hàng và 4 nhóm thuộc phân hệ Quản trị), bao phủ trọn vẹn quy trình bán lẻ và vận hành đồng hồ trực tuyến:
 
-\renewcommand{\arraystretch}{1.3}
-\begin{longtable}{|L{2.0cm}|L{3.1cm}|L{4.0cm}|L{5.5cm}|}
+\renewcommand{\arraystretch}{1.24}
+\begin{longtable}{|L{1.8cm}|L{2.6cm}|L{4.4cm}|L{5.4cm}|}
   \hline
   \rowcolor{Navy}
   \textbf{\color{white} Phân hệ} & \textbf{\color{white} Nhóm chức năng} & \textbf{\color{white} Trang / tệp thực thi} & \textbf{\color{white} Mô tả tóm tắt} \\
@@ -242,42 +316,42 @@ Hệ thống KevLouis Watch được chia thành hai phân hệ chính với 18 
   \textbf{\color{white} Phân hệ} & \textbf{\color{white} Nhóm chức năng} & \textbf{\color{white} Trang / tệp thực thi} & \textbf{\color{white} Mô tả tóm tắt} \\
   \hline
   \endhead
-  \textbf{\color{Navy} Khách hàng} & Giao diện \& Điều hướng & \texttt{Site.Master}, \texttt{main.js} & Menu đa cấp từ CSDL, tìm kiếm toàn trang, giỏ hàng mini AJAX, trạng thái tài khoản. \\
+  \textbf{\color{Navy} Khách hàng} & Giao diện \& Điều hướng & \code{Site.Master}, \code{main.js} & Menu đa cấp từ CSDL, tìm kiếm toàn trang, giỏ hàng mini AJAX, trạng thái tài khoản. \\
   \hline
   \rowcolor{LightBg}
-  \textbf{\color{Navy} Khách hàng} & Trang chủ \& Fit Advisor & \texttt{Default.aspx}, \texttt{wrist-watch-finder.js} & Hero 3D tương tác, đo chu vi cổ tay tìm đồng hồ hợp tay, trưng bày 3 nhóm sản phẩm. \\
+  \textbf{\color{Navy} Khách hàng} & Trang chủ \& Fit Advisor & \code{Default.aspx}, \code{wrist-watch-finder.js} & Hero 3D tương tác, chọn/nhập chu vi cổ tay để gợi ý đồng hồ phù hợp, trưng bày 3 nhóm sản phẩm. \\
   \hline
-  \textbf{\color{Navy} Khách hàng} & Danh mục \& Lọc nâng cao & \texttt{ProductList.aspx} & Lọc theo giới tính, thương hiệu, đường kính mặt, khoảng giá, từ khóa và sắp xếp. \\
-  \hline
-  \rowcolor{LightBg}
-  \textbf{\color{Navy} Khách hàng} & Chi tiết \& Mô phỏng 3D & \texttt{ProductDetail.aspx}, \texttt{watch-3d-viewer.js}, \texttt{wrist-tryon-3d.js} & Xem 3D $360^\circ$ 19 mẫu đồng hồ, Studio thử lên cổ tay 3D Nam/Nữ, gallery ảnh, bảo hành. \\
-  \hline
-  \textbf{\color{Navy} Khách hàng} & Đánh giá \& So sánh & \texttt{Reviews.ascx}, \texttt{Compare.aspx} & Đánh giá 1--5 sao (upsert), so sánh tối đa 3 mẫu theo 14 tiêu chí \& lọc điểm khác biệt. \\
+  \textbf{\color{Navy} Khách hàng} & Danh mục \& Lọc nâng cao & \code{ProductList.aspx} & Lọc theo giới tính, thương hiệu, đường kính mặt, khoảng giá, từ khóa và sắp xếp. \\
   \hline
   \rowcolor{LightBg}
-  \textbf{\color{Navy} Khách hàng} & Giỏ hàng \& Thanh toán & \texttt{Cart.aspx}, \texttt{Checkout.aspx}, \texttt{OrderSuccess.aspx} & Giỏ hàng AJAX, mã giảm giá 10\%, thanh toán COD/VietQR, trừ tồn kho bằng Transaction. \\
+  \textbf{\color{Navy} Khách hàng} & Chi tiết \& Mô phỏng 3D & \code{ProductDetail.aspx}, \code{watch-3d-viewer.js}, \code{wrist-tryon-3d.js} & Xem 3D $360^\circ$ 19 mẫu đồng hồ, Studio thử lên cổ tay 3D Nam/Nữ, gallery ảnh, bảo hành. \\
   \hline
-  \textbf{\color{Navy} Khách hàng} & Đơn hàng \& Tài khoản & \texttt{TrackOrder.aspx}, \texttt{MyOrders.aspx}, \texttt{Login/Register/Recovery} & Tra cứu đơn công khai, lịch sử mua hàng cá nhân, đăng nhập SHA-256, quên mật khẩu SMTP. \\
-  \hline
-  \rowcolor{LightBg}
-  \textbf{\color{Navy} Khách hàng} & Tin tức \& Liên hệ & \texttt{NewsList.aspx}, \texttt{NewsDetail.aspx}, \texttt{Contact.aspx} & Bài viết chuyên ngành, cổng 17 kênh báo đồng hồ, 4 showroom và form tư vấn AJAX. \\
-  \hline
-  \textbf{\color{Navy} Quản trị} & Tổng quan \& Gatekeeper & \texttt{Admin.Master}, \texttt{Dashboard.aspx} & Chặn truy cập trái phép, 4 KPI tổng quan, top sản phẩm, đơn mới và cảnh báo tồn kho. \\
+  \textbf{\color{Navy} Khách hàng} & Đánh giá \& So sánh & \code{Reviews.ascx}, \code{Compare.aspx} & Đánh giá 1--5 sao (upsert), so sánh tối đa 3 mẫu theo bộ 14 tiêu chí định nghĩa sẵn \& lọc điểm khác biệt. \\
   \hline
   \rowcolor{LightBg}
-  \textbf{\color{Navy} Quản trị} & Sản phẩm \& Danh mục & \texttt{ManageProducts.aspx}, \texttt{ManageMenus.aspx} & CRUD sản phẩm, upload ảnh GUID, xóa mềm, quản lý cây menu 2 cấp có ràng buộc bảo vệ. \\
+  \textbf{\color{Navy} Khách hàng} & Giỏ hàng \& Thanh toán & \code{Cart.aspx}, \code{Checkout.aspx}, \code{OrderSuccess.aspx} & Giỏ hàng AJAX, mã giảm giá 10\%, thanh toán COD/VietQR, trừ tồn kho bằng Transaction. \\
   \hline
-  \textbf{\color{Navy} Quản trị} & Đơn hàng \& Tài khoản & \texttt{ManageOrders.aspx}, \texttt{ManageAccounts.aspx} & Lọc 5 trạng thái đơn, cập nhật trạng thái, tạo tài khoản, khóa/mở khóa, reset mật khẩu. \\
+  \textbf{\color{Navy} Khách hàng} & Đơn hàng \& Tài khoản & \code{TrackOrder.aspx}, \code{MyOrders.aspx}, \code{Login.aspx}, \code{Register.aspx}, \code{Recovery.aspx} & Tra cứu đơn công khai, lịch sử mua hàng cá nhân, đăng nhập băm SHA-256, quên mật khẩu SMTP. \\
   \hline
   \rowcolor{LightBg}
-  \textbf{\color{Navy} Quản trị} & Thống kê \& Xuất CSV & \texttt{Statistics.aspx} & Lọc thời gian, biểu đồ doanh thu \& Donut trạng thái, phân tích thương hiệu/giá, xuất CSV. \\
+  \textbf{\color{Navy} Khách hàng} & Tin tức \& Liên hệ & \code{NewsList.aspx}, \code{NewsDetail.aspx}, \code{Contact.aspx} & Bài viết chuyên ngành, cổng 17 kênh báo đồng hồ, 4 showroom và biểu mẫu tư vấn AJAX. \\
+  \hline
+  \textbf{\color{Navy} Quản trị} & Tổng quan \& Gatekeeper & \code{Admin.Master}, \code{Dashboard.aspx} & Chặn truy cập trái phép, 4 KPI tổng quan, top sản phẩm, đơn mới và cảnh báo tồn kho. \\
+  \hline
+  \rowcolor{LightBg}
+  \textbf{\color{Navy} Quản trị} & Sản phẩm \& Danh mục & \code{ManageProducts.aspx}, \code{ManageMenus.aspx} & CRUD sản phẩm, tải lên ảnh GUID, xóa mềm, quản lý cây menu 2 cấp có ràng buộc bảo vệ. \\
+  \hline
+  \textbf{\color{Navy} Quản trị} & Đơn hàng \& Tài khoản & \code{ManageOrders.aspx}, \code{ManageAccounts.aspx} & Lọc 5 trạng thái đơn, cập nhật trạng thái, tạo tài khoản, khóa/mở khóa, đặt lại mật khẩu. \\
+  \hline
+  \rowcolor{LightBg}
+  \textbf{\color{Navy} Quản trị} & Thống kê \& Xuất CSV & \code{Statistics.aspx} & Lọc thời gian, biểu đồ doanh thu \& Donut trạng thái, phân tích thương hiệu/giá, xuất CSV. \\
   \hline
 \end{longtable}
 
 \section{Thiết kế Cơ sở dữ liệu (8 bảng SQL Server)}
-Cơ sở dữ liệu của hệ thống gồm 8 bảng được thiết kế chuẩn hóa, tách bạch giữa 6 bảng nghiệp vụ lõi (\texttt{Database\_layout.sql}) và 2 bảng mở rộng cho trải nghiệm khách hàng (\texttt{UpgradeWatch.sql}):
+Cơ sở dữ liệu của hệ thống gồm 8 bảng được thiết kế chuẩn hóa, tách bạch giữa 6 bảng nghiệp vụ lõi (\code{Database_layout.sql}) và 2 bảng mở rộng cho trải nghiệm khách hàng (\code{UpgradeWatch.sql}). Tên các định danh bảng và cột được giữ đúng theo lược đồ SQL thực tế trong dự án (bao gồm bảng \code{dbo.Acounts} và cột \code{Lable}, \code{Sumary}). Sơ đồ quan hệ giữa 8 bảng được trình bày tại Hình~\ref{fig:erd}.
 
-\begin{longtable}{|C{0.9cm}|L{3.0cm}|L{3.5cm}|L{7.2cm}|}
+\begin{longtable}{|C{0.75cm}|L{3.6cm}|L{3.5cm}|L{6.35cm}|}
   \hline
   \rowcolor{Navy}
   \textbf{\color{white} STT} & \textbf{\color{white} Tên bảng} & \textbf{\color{white} Khóa chính / Khóa ngoại} & \textbf{\color{white} Vai trò và các thuộc tính chính} \\
@@ -288,30 +362,148 @@ Cơ sở dữ liệu của hệ thống gồm 8 bảng được thiết kế chu
   \textbf{\color{white} STT} & \textbf{\color{white} Tên bảng} & \textbf{\color{white} Khóa chính / Khóa ngoại} & \textbf{\color{white} Vai trò và các thuộc tính chính} \\
   \hline
   \endhead
-  \textbf{1} & \texttt{dbo.Acounts} & PK: \texttt{Username} & Quản lý tài khoản người dùng: \texttt{Password} (SHA-256 64 hex), \texttt{Fullname}, \texttt{Permission} (1=Admin, 2=Member), \texttt{Email}, \texttt{Lock}, \texttt{Active}. \\
+  \textbf{1} & \code{dbo.Acounts} & PK: \code{Username} & Quản lý tài khoản người dùng: \code{Password} (băm SHA-256 64 hex), \code{Fullname}, \code{Permission} (1=Admin, 2=Member), \code{Email}, \code{Lock}, \code{Active}. \\
   \hline
   \rowcolor{LightBg}
-  \textbf{2} & \texttt{dbo.Menus} & PK: \texttt{ID\_MN} & Lưu cấu trúc menu đa cấp \& thương hiệu: \texttt{Parent} (0=gốc, >0=con), \texttt{Pos} (1/2/3), \texttt{Lable}, \texttt{UrlLink}, \texttt{OrderKey}, \texttt{Hide}. \\
+  \textbf{2} & \code{dbo.Menus} & PK: \code{ID_MN}\newline FK: \code{UserAdd} $\rightarrow$ \code{Acounts} & Lưu cấu trúc menu đa cấp \& thương hiệu: \code{Parent} (0=gốc, >0=con), \code{Pos} (1/2/3), \code{Lable}, \code{UrlLink}, \code{OrderKey}, \code{Hide}. \\
   \hline
-  \textbf{3} & \texttt{dbo.PageItems} & PK: \texttt{ID\_P}\newline FK: \texttt{ID\_MN} $\rightarrow$ \texttt{Menus} & Lưu đồng thời Sản phẩm đồng hồ (\texttt{ItemType=1}) và Bài viết tin tức (\texttt{ItemType=2}): \texttt{Title}, \texttt{Sumary}, \texttt{Contents}, \texttt{Image}, \texttt{Gender} (0/1/2), \texttt{Hide}, \texttt{CreaDate}. \\
-  \hline
-  \rowcolor{LightBg}
-  \textbf{4} & \texttt{dbo.ProductPrices} & PK \& FK: \texttt{ID\_P} $\rightarrow$ \texttt{PageItems} & Lưu thông tin thương mại tách biệt: \texttt{Price}, \texttt{OriginalPrice}, \texttt{StockQuantity}, \texttt{DiscountPercent} kèm ràng buộc \texttt{CHECK} không âm. \\
-  \hline
-  \textbf{5} & \texttt{dbo.Orders} & PK: \texttt{OrderID}\newline FK: \texttt{Username} $\rightarrow$ \texttt{Acounts} (NULL) & Lưu đơn đặt hàng: \texttt{CustomerName}, \texttt{CustomerPhone}, \texttt{CustomerEmail}, \texttt{DeliveryAddress}, \texttt{OrderNotes}, \texttt{TotalAmount}, \texttt{OrderDate}, \texttt{Status} (5 trạng thái). \\
+  \textbf{3} & \code{dbo.PageItems} & PK: \code{ID_P}\newline FK: \code{ID_MN} $\rightarrow$ \code{Menus} & Lưu đồng thời Sản phẩm đồng hồ (\code{ItemType=1}) và Bài viết tin tức (\code{ItemType=2}): \code{Title}, \code{Sumary}, \code{Contents}, \code{Image}, \code{Gender} (0/1/2), \code{Hide}, \code{CreaDate}. \\
   \hline
   \rowcolor{LightBg}
-  \textbf{6} & \texttt{dbo.OrderDetails} & PK: \texttt{DetailID}\newline FK: \texttt{OrderID}, \texttt{ID\_P} & Lưu từng dòng sản phẩm của đơn hàng: \texttt{Quantity}, \texttt{UnitPrice}, cột tính toán \texttt{LineTotal = Quantity * UnitPrice}, ràng buộc \texttt{UNIQUE(OrderID, ID\_P)}. \\
+  \textbf{4} & \code{dbo.ProductPrices} & PK \& FK: \code{ID_P} $\rightarrow$ \code{PageItems} & Lưu thông tin thương mại tách biệt (quan hệ 1--1): \code{Price}, \code{OriginalPrice}, \code{StockQuantity}, \code{DiscountPercent} kèm ràng buộc \code{CHECK} không âm. \\
   \hline
-  \textbf{7} & \texttt{dbo.WatchReviews} & PK: (\texttt{ProductId}, \texttt{Username})\newline FK: \texttt{ProductId}, \texttt{Username} & Bảng mở rộng lưu đánh giá sản phẩm: \texttt{Stars} (\texttt{CHECK} 1--5), \texttt{Body} (tối đa 1.000 ký tự), \texttt{Updated} (UTC). Đảm bảo mỗi tài khoản chỉ 1 đánh giá/SP. \\
+  \textbf{5} & \code{dbo.Orders} & PK: \code{OrderID}\newline FK: \code{Username} $\rightarrow$ \code{Acounts} (NULL) & Lưu đơn đặt hàng: \code{CustomerName}, \code{CustomerPhone}, \code{CustomerEmail}, \code{DeliveryAddress}, \code{OrderNotes}, \code{TotalAmount}, \code{OrderDate}, \code{Status} (5 trạng thái). \\
   \hline
   \rowcolor{LightBg}
-  \textbf{8} & \texttt{dbo.WatchRecovery} & PK \& FK: \texttt{Username} $\rightarrow$ \texttt{Acounts} & Bảng mở rộng lưu phiên khôi phục mật khẩu: \texttt{TokenHash} (\texttt{binary(32) UNIQUE}), \texttt{Issued} (UTC), \texttt{Mail}, \texttt{PasswordStamp} (\texttt{varbinary(32)}). \\
+  \textbf{6} & \code{dbo.OrderDetails} & PK: \code{DetailID}\newline FK: \code{OrderID} $\rightarrow$ \code{Orders},\newline FK: \code{ID_P} $\rightarrow$ \code{PageItems} & Lưu từng dòng sản phẩm của đơn hàng: \code{Quantity}, \code{UnitPrice}, cột tính toán {\small\texttt{LineTotal = Quantity * UnitPrice}}, ràng buộc {\small\texttt{UNIQUE(OrderID, ID\_P)}}. \\
+  \hline
+  \textbf{7} & \code{dbo.WatchReviews} & PK: (\code{ProductId}, \code{Username})\newline Liên kết logic tới \code{PageItems}, \code{Acounts} & Bảng mở rộng lưu đánh giá sản phẩm: \code{Stars} (\code{CHECK} 1--5), \code{Body} (tối đa 1.000 ký tự), \code{Updated} (UTC). Đảm bảo mỗi tài khoản chỉ 1 đánh giá/sản phẩm. \\
+  \hline
+  \rowcolor{LightBg}
+  \textbf{8} & \code{dbo.WatchRecovery} & PK: \code{Username}\newline Liên kết logic tới \code{Acounts} & Bảng mở rộng lưu phiên khôi phục mật khẩu: \code{TokenHash} ({\small\texttt{binary(32) UNIQUE}}), \code{Issued} (UTC), \code{Mail}, \code{PasswordStamp} (\code{varbinary(32)}). \\
   \hline
 \end{longtable}
 
+\begin{figure}[H]
+  \centering
+  \resizebox{0.98\textwidth}{!}{\begin{tikzpicture}[
+    tbl/.style={
+      rectangle, rounded corners=2pt, draw=Navy, line width=0.8pt,
+      fill=white, inner sep=0pt, font=\scriptsize, align=left
+    },
+    exttbl/.style={
+      rectangle, rounded corners=2pt, draw=Gold, line width=0.8pt,
+      fill=white, inner sep=0pt, font=\scriptsize, align=left
+    },
+    fk/.style={->, >=Stealth, line width=0.85pt, color=Navy},
+    logfk/.style={->, >=Stealth, dashed, line width=0.85pt, color=Gold},
+    card/.style={font=\tiny\bfseries, fill=white, inner sep=1pt}
+  ]
+    % Hàng 1: Acounts (giữa-trái), Menus (giữa), WatchRecovery (phải)
+    \node[tbl] (acounts) at (0, 0) {%
+      \begin{tabular}{@{}l@{}}
+        \rowcolor{Navy}\multicolumn{1}{c}{\textbf{\color{white} dbo.Acounts}} \\
+        \textbf{PK} \code{Username} \\
+        \code{Password}, \code{Fullname} \\
+        \code{Permission}, \code{Email} \\
+        \code{Lock}, \code{Active}
+      \end{tabular}%
+    };
+
+    \node[tbl] (menus) at (5.4, 0) {%
+      \begin{tabular}{@{}l@{}}
+        \rowcolor{Navy}\multicolumn{1}{c}{\textbf{\color{white} dbo.Menus}} \\
+        \textbf{PK} \code{ID_MN} \\
+        \textbf{FK} \code{UserAdd} (NULL) \\
+        \code{Parent}, \code{Pos}, \code{Lable} \\
+        \code{UrlLink}, \code{OrderKey}, \code{Hide}
+      \end{tabular}%
+    };
+
+    \node[exttbl] (recovery) at (11.1, 0) {%
+      \begin{tabular}{@{}l@{}}
+        \rowcolor{Gold}\multicolumn{1}{c}{\textbf{\color{white} dbo.WatchRecovery}} \\
+        \textbf{PK} \code{Username} (logic FK) \\
+        \code{TokenHash} (UNIQUE) \\
+        \code{Issued}, \code{Mail} \\
+        \code{PasswordStamp}
+      \end{tabular}%
+    };
+
+    % Hàng 2: Orders (trái), PageItems (giữa), ProductPrices (phải)
+    \node[tbl] (orders) at (0, -3.5) {%
+      \begin{tabular}{@{}l@{}}
+        \rowcolor{Navy}\multicolumn{1}{c}{\textbf{\color{white} dbo.Orders}} \\
+        \textbf{PK} \code{OrderID} \\
+        \textbf{FK} \code{Username} (NULL) \\
+        \code{CustomerName}, \code{Phone} \\
+        \code{DeliveryAddress}, \code{Status} \\
+        \code{TotalAmount}, \code{OrderDate}
+      \end{tabular}%
+    };
+
+    \node[tbl] (pageitems) at (5.4, -3.5) {%
+      \begin{tabular}{@{}l@{}}
+        \rowcolor{Navy}\multicolumn{1}{c}{\textbf{\color{white} dbo.PageItems}} \\
+        \textbf{PK} \code{ID_P} \\
+        \textbf{FK} \code{ID_MN} \\
+        \code{Title}, \code{Sumary}, \code{Contents} \\
+        \code{Image}, \code{Gender}, \code{ItemType} \\
+        \code{Hide}, \code{CreaDate}
+      \end{tabular}%
+    };
+
+    \node[tbl] (prices) at (11.1, -3.5) {%
+      \begin{tabular}{@{}l@{}}
+        \rowcolor{Navy}\multicolumn{1}{c}{\textbf{\color{white} dbo.ProductPrices}} \\
+        \textbf{PK, FK} \code{ID_P} \\
+        \code{Price}, \code{OriginalPrice} \\
+        \code{StockQuantity} \\
+        \code{DiscountPercent}
+      \end{tabular}%
+    };
+
+    % Hàng 3: OrderDetails (trái-giữa), WatchReviews (phải-giữa)
+    \node[tbl] (details) at (2.4, -7.1) {%
+      \begin{tabular}{@{}l@{}}
+        \rowcolor{Navy}\multicolumn{1}{c}{\textbf{\color{white} dbo.OrderDetails}} \\
+        \textbf{PK} \code{DetailID} \\
+        \textbf{FK} \code{OrderID}, \textbf{FK} \code{ID_P} \\
+        {\small\texttt{UNIQUE(OrderID, ID\_P)}} \\
+        \code{Quantity}, \code{UnitPrice}, \code{LineTotal}
+      \end{tabular}%
+    };
+
+    \node[exttbl] (reviews) at (9.4, -7.1) {%
+      \begin{tabular}{@{}l@{}}
+        \rowcolor{Gold}\multicolumn{1}{c}{\textbf{\color{white} dbo.WatchReviews}} \\
+        \textbf{PK} (\code{ProductId}, \code{Username}) \\
+        \code{Stars} (1..5), \code{Body} \\
+        \code{Updated} (UTC)
+      \end{tabular}%
+    };
+
+    % Quan hệ FK cứng (Database_layout.sql)
+    \draw[fk] (menus.west) -- node[above, card]{0..N : 1} (acounts.east);
+    \draw[fk] (orders.north) -- node[right=2pt, card]{0..N : 0..1} (acounts.south);
+    \draw[fk] (pageitems.north) -- node[right=2pt, card]{N : 1} (menus.south);
+    \draw[fk] (prices.west) -- node[above, card]{0..1 : 1} (pageitems.east);
+    \draw[fk] (details.north west) -- ++(0,0.45) -| node[pos=0.25, above, card]{N : 1} (orders.south);
+    \draw[fk] (details.north east) -- ++(0,0.45) -| node[pos=0.25, above, card]{N : 1} (pageitems.south west);
+
+    % Quan hệ logic (UpgradeWatch.sql - không khai báo FK cứng)
+    \draw[logfk] (recovery.north) -- ++(0,0.45) -| node[pos=0.25, above, card, color=Gold]{0..1 : 1 (logic)} (acounts.north);
+    \draw[logfk] (reviews.north west) -- ++(0,0.45) -| node[pos=0.22, above, card, color=Gold]{N : 1 (logic)} (pageitems.south east);
+    \draw[logfk] (reviews.south) -- ++(0,-0.55) -| node[pos=0.25, below, card, color=Gold]{N : 1 (logic theo Username)} ([xshift=-0.7cm]orders.west) |- (acounts.west);
+  \end{tikzpicture}}
+  \vspace{2pt}
+  {\scriptsize\color{MutedText}\textit{Chú thích:} Mũi tên nét liền màu xanh là khóa ngoại khai báo trực tiếp trong \code{Database_layout.sql}; mũi tên nét đứt màu vàng là liên kết logic của 2 bảng mở rộng trong \code{UpgradeWatch.sql}.}
+  \caption{Sơ đồ quan hệ giữa 8 bảng Cơ sở dữ liệu (SQL Server) của hệ thống KevLouis Watch.}
+  \label{fig:erd}
+\end{figure}
+
 \section{Cơ chế tự động nâng cấp CSDL (Additive Migration)}
-Một điểm kỹ thuật đáng chú ý của dự án là tệp \texttt{UpgradeWatch.sql} được cấu hình nhúng dạng \textit{Embedded Resource} trực tiếp vào \texttt{BCBTL.dll}. Khi ứng dụng thực thi truy vấn đầu tiên thông qua lớp \texttt{Helpers/CustomerTools.cs}, phương thức \texttt{EnsureSchema()} sẽ kiểm tra và tự động khởi tạo hai bảng \texttt{WatchReviews} và \texttt{WatchRecovery} bằng câu lệnh \texttt{IF OBJECT\_ID(...) IS NULL}. Thiết kế này đảm bảo script có thể chạy lặp lại an toàn (\textit{idempotent}), không làm mất dữ liệu hiện có khi triển khai lên Azure SQL Database.
+Một điểm kỹ thuật đáng chú ý của dự án là tệp \code{UpgradeWatch.sql} được cấu hình nhúng dạng \textit{Embedded Resource} trực tiếp vào \code{BCBTL.dll}. Khi ứng dụng thực thi truy vấn đầu tiên thông qua lớp \code{Helpers/CustomerTools.cs}, phương thức \code{EnsureSchema()} sẽ kiểm tra và tự động khởi tạo hai bảng \code{WatchReviews} và \code{WatchRecovery} bằng câu lệnh {\small\texttt{IF OBJECT\_ID(...) IS NULL}}. Thiết kế này đảm bảo script có thể chạy lặp lại an toàn (\textit{idempotent}), không làm mất dữ liệu hiện có khi triển khai lên Azure SQL Database.
 
 % =====================================================================
 % CHƯƠNG 3
@@ -321,7 +513,7 @@ Một điểm kỹ thuật đáng chú ý của dự án là tệp \texttt{Upgra
 \section{Phân hệ Khách hàng (Client)}
 
 \subsection{Khung giao diện chung (Site.Master) và Điều hướng động}
-Toàn bộ các trang khách hàng kế thừa từ \texttt{Site.Master}, đảm bảo tính nhất quán nhận diện thương hiệu cao cấp (tông đen -- vàng đồng -- trắng ngà). Thanh Top Bar hiển thị hotline \texttt{1900 2117} cùng các liên kết nhanh (Tra cứu đơn hàng, So sánh, Bộ sưu tập). Hệ thống tự động nhận diện Session đăng nhập để hiển thị liên kết Đăng nhập/Đăng ký hoặc lời chào cá nhân hóa, nút Đơn của tôi, Đăng xuất và lối tắt \texttt{[Trang Quản Trị]} nếu tài khoản là Admin. Thanh điều hướng dính (Sticky Header) đọc động từ bảng \texttt{dbo.Menus} gồm 6 mục cấp 1 (Trang chủ, Thương hiệu, Đồng hồ Nam, Đồng hồ Nữ, Tin tức \& Đánh giá, Liên hệ); khi di chuột vào mục Thương hiệu sẽ xổ xuống menu đa cấp 4 thương hiệu chính (Casio Nhật Bản, Seiko Huyền thoại, Citizen Eco-Drive, Rolex Thụy Sĩ). Giỏ hàng mini sử dụng \texttt{UpdatePanel} giúp cập nhật tức thì số lượng và tổng tiền mà không phải tải lại trang, kèm nút cuộn nhanh lên đầu trang và Footer 4 cột giới thiệu hệ thống Boutique cùng chính sách bảo hành 5 năm Red Guarantee.
+Toàn bộ các trang khách hàng kế thừa từ \code{Site.Master}, đảm bảo tính nhất quán nhận diện thương hiệu cao cấp (tông đen -- vàng đồng -- trắng ngà). Thanh Top Bar hiển thị hotline {\small\texttt{1900 2117}} cùng các liên kết nhanh (Tra cứu đơn hàng, So sánh, Bộ sưu tập). Hệ thống tự động nhận diện Session đăng nhập để hiển thị liên kết Đăng nhập/Đăng ký hoặc lời chào cá nhân hóa, nút Đơn của tôi, Đăng xuất và lối tắt \textbf{[Trang Quản Trị]} nếu tài khoản là Admin. Thanh điều hướng dính (Sticky Header) đọc động từ bảng \code{dbo.Menus} gồm 6 mục cấp 1 (Trang chủ, Thương hiệu, Đồng hồ Nam, Đồng hồ Nữ, Tin tức \& Đánh giá, Liên hệ); khi di chuột vào mục Thương hiệu sẽ xổ xuống menu đa cấp 4 thương hiệu chính (Casio Nhật Bản, Seiko Huyền thoại, Citizen Eco-Drive, Rolex Thụy Sĩ). Giỏ hàng mini sử dụng \code{UpdatePanel} giúp cập nhật tức thì số lượng và tổng tiền mà không phải tải lại trang, kèm nút cuộn nhanh lên đầu trang và Footer 4 cột giới thiệu hệ thống Boutique cùng chính sách bảo hành 5 năm Red Guarantee.
 
 \reportfig{images/hinh_3_nav.png}{Thanh điều hướng đa cấp (Menu Thương hiệu thả xuống từ CSDL) và khu vực Đồng hồ Nam tuyển chọn trên Trang chủ.}{fig:nav_home}
 
@@ -330,69 +522,69 @@ Trang chủ được xây dựng như một showroom trực tuyến sống độ
 
 \reportfig{images/hinh_3_1.png}{Giao diện Trang chủ KevLouis Watch với Hero Đồng hồ Cơ 3D tương tác (web live).}{fig:home}
 
-Ngay bên dưới khu vực Hero là công cụ \textbf{Kiểm tra độ vừa cổ tay Fit Advisor} (\texttt{Assets/js/wrist-watch-finder.js}). Dữ liệu 19 mẫu đồng hồ được nạp từ SQL Server sang JSON phía client. Khách hàng chọn nhanh mức chu vi cổ tay (15.2 / 16.5 / 17.8 cm) hoặc mở Modal kéo thước đo từ 13.5 đến 21.5 cm. Hệ thống tự động quy đổi sang bề ngang cổ tay (mm), tính khoảng đường kính mặt và Lug-to-Lug lý tưởng theo Tỷ lệ vàng Thụy Sĩ (72\% -- 85\%), lọc theo giới tính, chấm điểm hợp tay trên thang 100 và cung cấp đường dẫn trực tiếp (deep-link) sang trang chi tiết mở sẵn Studio 3D.
+Ngay bên dưới khu vực Hero là công cụ \textbf{Kiểm tra độ vừa cổ tay Fit Advisor} (\code{Assets/js/wrist-watch-finder.js}). Dữ liệu 19 mẫu đồng hồ được nạp từ SQL Server sang JSON phía client. Khách hàng chủ động chọn nhanh các mức chu vi cổ tay có sẵn (15,2 cm; 16,5 cm; 17,8 cm) hoặc mở hộp thoại Modal kéo thanh trượt nhập chu vi cổ tay từ 13,5 cm đến 21,5 cm. Dựa trên giá trị người dùng cung cấp, hệ thống quy đổi sang bề ngang cổ tay ước lượng (tính theo công thức bề ngang $\approx$ chu vi (mm) / 3,05), sau đó đối chiếu tỷ lệ giữa chiều dài càng (\textit{Lug-to-Lug}) và bề ngang cổ tay theo \textbf{ngưỡng gợi ý do nhóm thiết lập}: khoảng 72\%--85\% tương ứng mức vừa vặn cân đối (nhãn giao diện gọi là \textit{Tỷ lệ vàng}, chấm điểm theo độ lệch so với tâm 78,5\%), khoảng 64\%--72\% cho phong cách gọn tay (\textit{Dress Watch}) và 85\%--93\% cho phong cách thể thao (\textit{Sport}). Hệ thống đồng thời cho phép lọc theo giới tính, chấm điểm phù hợp trên thang 100 và cung cấp đường dẫn trực tiếp (\textit{deep-link}) sang trang chi tiết mở sẵn Studio 3D.
 
-\reportfig{images/hinh_3_2.png}{Công cụ Fit Advisor --- Đo chu vi cổ tay và gợi ý đồng hồ phù hợp theo Tỷ lệ vàng.}{fig:fit}
+\reportfig{images/hinh_3_2.png}{Công cụ Fit Advisor --- Chọn/nhập chu vi cổ tay và gợi ý kích thước đồng hồ phù hợp theo ngưỡng tỷ lệ 72\%--85\%.}{fig:fit}
 
-Ngoài ra, trang chủ còn trưng bày 3 khu vực sản phẩm chọn lọc (Đồng Hồ Nam Tuyển Chọn, Tuyệt Tác Mới Về Boutique -- New Arrivals 2026, Đồng Hồ Nữ Cao Cấp) kèm khu vực Tạp chí \& Tin tức đồng hồ. Mỗi thẻ sản phẩm hiển thị trực quan nhãn phần trăm giảm giá, tem \texttt{CHÍNH HÃNG}, đường kính mặt số (mm), giá bán cạnh giá niêm yết gạch ngang, trạng thái tồn kho thời gian thực (Sẵn hàng kèm số lượng hoặc Tạm hết hàng tự động vô hiệu hóa nút thêm giỏ) cùng 2 nút thao tác nhanh \texttt{CHI TIẾT} và \texttt{+ GIỎ HÀNG}.
+Ngoài ra, trang chủ còn trưng bày 3 khu vực sản phẩm chọn lọc (Đồng Hồ Nam Tuyển Chọn, Tuyệt Tác Mới Về Boutique -- New Arrivals 2026, Đồng Hồ Nữ Cao Cấp) kèm khu vực Tạp chí \& Tin tức đồng hồ. Mỗi thẻ sản phẩm hiển thị trực quan nhãn phần trăm giảm giá, tem \textbf{CHÍNH HÃNG}, đường kính mặt số (mm), giá bán cạnh giá niêm yết gạch ngang, trạng thái tồn kho thời gian thực (Sẵn hàng kèm số lượng hoặc Tạm hết hàng tự động vô hiệu hóa nút thêm giỏ) cùng 2 nút thao tác nhanh \textbf{CHI TIẾT} và \textbf{+ GIỎ HÀNG}.
 
 \reportfig{images/hinh_3_new_arrivals.png}{Khu vực Tuyệt Tác Mới Về Boutique (New Arrivals 2026) hiển thị trạng thái tồn kho thời gian thực và nút thêm nhanh vào giỏ hàng.}{fig:new_arrivals}
 
 \subsection{Danh sách, Tìm kiếm, Lọc đa tiêu chí và Sắp xếp (ProductList.aspx)}
-Trang danh sách hiển thị toàn bộ 19 mẫu đồng hồ hiện có và hỗ trợ kết hợp đồng thời nhiều bộ lọc mà vẫn giữ nguyên ngữ cảnh trên URL (Query String): lọc theo Giới tính (Nam/Nữ/Unisex), Thương hiệu (Rolex, Seiko, Citizen, Casio kèm bộ đếm số lượng), Đường kính mặt số (< 36mm, 36--40mm, > 40mm trích xuất bằng \texttt{WatchSpecHelper}), Khoảng giá (4 mức từ dưới 3 triệu đến trên 10 triệu) và Từ khóa tìm kiếm. Người dùng có thể sắp xếp theo Mới nhất, Giá tăng dần, Giá giảm dần hoặc Tên A--Z.
+Trang danh sách hiển thị toàn bộ 19 mẫu đồng hồ hiện có và hỗ trợ kết hợp đồng thời nhiều bộ lọc mà vẫn giữ nguyên ngữ cảnh trên URL (Query String): lọc theo Giới tính (Nam/Nữ/Unisex), Thương hiệu (Rolex, Seiko, Citizen, Casio kèm bộ đếm số lượng), Đường kính mặt số (< 36 mm, 36--40 mm, > 40 mm trích xuất bằng \code{WatchSpecHelper}), Khoảng giá (4 mức từ dưới 3 triệu đồng đến trên 10 triệu đồng) và Từ khóa tìm kiếm. Người dùng có thể sắp xếp theo Mới nhất, Giá tăng dần, Giá giảm dần hoặc Tên A--Z.
 
 \reportfig{images/hinh_3_3.png}{Giao diện Danh sách sản phẩm với hệ thống lọc đa tiêu chí và sắp xếp.}{fig:list}
 
 \subsection{Chi tiết sản phẩm, Trình xem 3D WebGL 360° và Studio Thử Cổ Tay 3D}
-Đây là trang trọng tâm và giàu tính năng nhất của phân hệ khách hàng. Trình xem 3D WebGL (\texttt{watch-3d-viewer.js} kết hợp Three.js offline) dựng mô hình 3D chuẩn tỷ lệ cho từng mẫu đồng hồ với chuyển động kim mô phỏng đúng đặc trưng từng loại bộ máy (Quartz, Automatic, Spring Drive, Ana-Digi LCD), mặt đáy lộ cơ rotor xoay, 5 góc camera nhanh (Chính diện, Nghiêng 3D, Cạnh núm, Mặt đáy, Dây \& Khóa), chế độ Giờ Thực / 10:10 Gốc và chuyển đổi mượt sang chế độ Ảnh thực tế có Lightbox phóng to.
+Đây là trang trọng tâm và giàu tính năng nhất của phân hệ khách hàng. Trình xem 3D WebGL (\code{watch-3d-viewer.js} kết hợp Three.js offline) dựng mô hình 3D chuẩn tỷ lệ cho từng mẫu đồng hồ với chuyển động kim mô phỏng đúng đặc trưng từng loại bộ máy (Quartz, Automatic, Spring Drive, Ana-Digi LCD), mặt đáy lộ cơ rotor xoay, 5 góc camera nhanh (Chính diện, Nghiêng 3D, Cạnh núm, Mặt đáy, Dây \& Khóa), chế độ Giờ Thực / 10:10 Gốc và chuyển đổi mượt sang chế độ Ảnh thực tế có Lightbox phóng to.
 
-\reportfig{images/hinh_3_4.png}{Trang Chi tiết sản phẩm Rolex Datejust 36mm tích hợp Trình xem 3D WebGL $360^\circ$.}{fig:detail}
+\reportfig{images/hinh_3_4.png}{Trang Chi tiết sản phẩm Rolex Datejust 36 mm tích hợp Trình xem 3D WebGL $360^\circ$.}{fig:detail}
 
-Khi bấm nút \textbf{``Thử Lên Cổ Tay 3D''}, hệ thống mở Modal \textbf{3D Wrist Studio} (\texttt{wrist-tryon-3d.js}, \texttt{hand-3d-mesh.js}, \texttt{hand-3d-female-mesh.js}) sử dụng mô hình bàn tay giải phẫu 3D Nam và Nữ riêng biệt (12.320 đỉnh). Người dùng có thể kéo thanh chu vi cổ tay theo tỷ lệ 1:1 mm thực tế, bật/tắt thước đo mm 3D, đổi 3 tông màu da (Sáng / Tự nhiên / Ngăm), đổi 3 kiểu trang phục cổ tay (Tay trần / Sơ mi / Vest), thử phối 7 kiểu dây đeo 3D (Nguyên bản, Thép, Demi, Vàng 18K, Vàng Hồng, Da, Cao su), xem điểm đánh giá Fit Advisor và xuất ảnh chụp PNG trực tiếp từ khung 3D.
+Khi bấm nút \textbf{``Thử Lên Cổ Tay 3D''}, hệ thống mở Modal \textbf{3D Wrist Studio} (\code{wrist-tryon-3d.js}, \code{hand-3d-mesh.js}, \code{hand-3d-female-mesh.js}) sử dụng mô hình bàn tay giải phẫu 3D Nam và Nữ riêng biệt (12.320 đỉnh). Người dùng có thể kéo thanh chu vi cổ tay theo tỷ lệ 1:1 mm thực tế, bật/tắt thước đo mm 3D, đổi 3 tông màu da (Sáng / Tự nhiên / Ngăm), đổi 3 kiểu trang phục cổ tay (Tay trần / Sơ mi / Vest), thử phối 7 kiểu dây đeo 3D (Nguyên bản, Thép, Demi, Vàng 18K, Vàng Hồng, Da, Cao su), xem điểm đánh giá Fit Advisor và xuất ảnh chụp PNG trực tiếp từ khung 3D.
 
 \reportfig{images/hinh_3_5.png}{Studio Thử Đồng Hồ Trên Cổ Tay 3D (3D Wrist Studio) với mô hình bàn tay 3D và tùy biến dây đeo.}{fig:wrist}
 
 \subsection{Đánh giá sản phẩm (Reviews.ascx) và So sánh đồng hồ (Compare.aspx)}
-\begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Đánh giá sản phẩm (\texttt{Reviews.ascx}):} Tích hợp ngay bên dưới trang chi tiết sản phẩm (\texttt{ProductDetail.aspx}), phía trên khu vực gợi ý Tuyệt Tác Cùng Thương Hiệu \& Phân Khúc. Module hiển thị điểm sao trung bình (/5), tổng số lượt đánh giá và danh sách tối đa 30 nhận xét mới nhất, đồng thời phân tách rõ 2 trạng thái người dùng: khách vãng lai thấy liên kết ``Đăng nhập để viết đánh giá'', trong khi thành viên đã đăng nhập thấy đầy đủ biểu mẫu gồm hộp chọn Số sao (1--5 sao), khung nhập Nhận xét của bạn (tối đa 1.000 ký tự) và nút Lưu đánh giá. Cơ chế Upsert trên khóa chính kép (\texttt{ProductId}, \texttt{Username}) của bảng \texttt{WatchReviews} đảm bảo mỗi tài khoản chỉ lưu một đánh giá duy nhất trên mỗi sản phẩm và có thể chỉnh sửa lại bất kỳ lúc nào.
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{Đánh giá sản phẩm (\code{Reviews.ascx}):} Tích hợp ngay bên dưới trang chi tiết sản phẩm (\code{ProductDetail.aspx}), phía trên khu vực gợi ý Tuyệt Tác Cùng Thương Hiệu \& Phân Khúc. Module hiển thị điểm sao trung bình (/5), tổng số lượt đánh giá và danh sách tối đa 30 nhận xét mới nhất, đồng thời phân tách rõ 2 trạng thái người dùng: khách vãng lai thấy liên kết ``Đăng nhập để viết đánh giá'', trong khi thành viên đã đăng nhập thấy đầy đủ biểu mẫu gồm hộp chọn Số sao (1--5 sao), khung nhập Nhận xét của bạn (tối đa 1.000 ký tự) và nút Lưu đánh giá. Cơ chế Upsert trên khóa chính kép (\code{ProductId}, \code{Username}) của bảng \code{WatchReviews} đảm bảo mỗi tài khoản chỉ lưu một đánh giá duy nhất trên mỗi sản phẩm và có thể chỉnh sửa lại bất kỳ lúc nào.
 \end{itemize}
 
 \reportfig{images/hinh_3_reviews.png}{Khu vực Đánh giá sản phẩm (Reviews.ascx) khi đã đăng nhập với chọn 1--5 sao, khung viết nhận xét và gợi ý sản phẩm cùng phân khúc.}{fig:reviews}
 
-\begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{So sánh đồng hồ (\texttt{Compare.aspx}):} Cho phép đặt tối đa 3 mẫu đồng hồ cạnh nhau qua đường dẫn chia sẻ được (ví dụ \texttt{Compare.aspx?ids=9,8}). Bảng đối chiếu hiển thị giá bán cùng 14 tiêu chí kỹ thuật chuyên sâu (mã sản phẩm, đối tượng, tình trạng, đường kính, bộ máy, trữ cót, độ dày, trọng lượng, mặt kính, vỏ, dây, chống nước, đặc điểm nổi bật, mô tả). Người dùng có thể thêm/bỏ mẫu linh hoạt và bật hộp kiểm ``Chỉ hiện các điểm khác nhau'' để tập trung vào sự khác biệt.
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{So sánh đồng hồ (\code{Compare.aspx}):} Cho phép đặt tối đa 3 mẫu đồng hồ cạnh nhau qua đường dẫn chia sẻ được (ví dụ \code{Compare.aspx?ids=9,8}). Bảng đối chiếu định nghĩa sẵn bộ \textbf{14 tiêu chí kỹ thuật} (mã cửa hàng, đối tượng, tình trạng, đường kính/chiều rộng, bộ máy, trữ cót/nguồn điện, độ dày, trọng lượng, mặt kính, vỏ/hoàn thiện, dây đeo, chống nước, đặc điểm nổi bật, mô tả của cửa hàng) cùng dòng \textbf{Giá bán} ở đầu bảng và dòng liên kết \textbf{Sản phẩm} ở cuối bảng. Theo quy tắc hiển thị trong \code{Compare.aspx}, các tiêu chí mà tất cả mẫu đang so sánh đều chưa có dữ liệu sẽ tự động được ẩn đi (\code{values.All(string.IsNullOrWhiteSpace)}). Chẳng hạn với cặp \code{ids=9,8} (Rolex Datejust \code{M126234} và Rolex Submariner \code{126610LN}), có 5 tiêu chí cùng trống nên bảng hiển thị 9 dòng tiêu chí kỹ thuật có dữ liệu cộng thêm 3 dòng cố định (tiêu đề, giá bán, xem chi tiết), tổng cộng 12 dòng; khi bật hộp kiểm ``Chỉ hiện các điểm khác nhau'', 1 dòng có giá trị giống nhau (\textbf{Tình trạng: Còn hàng}) được ẩn đi, rút gọn từ 12 xuống còn 11 dòng.
 \end{itemize}
 
-\reportfig{images/hinh_3_6.png}{Trang So sánh đồng hồ trực diện với 14 tiêu chí kỹ thuật và bộ lọc điểm khác biệt.}{fig:compare}
+\reportfig{images/hinh_3_6.png}{Trang So sánh đồng hồ trực diện (định nghĩa 14 tiêu chí, tự động ẩn tiêu chí trống và lọc điểm khác biệt).}{fig:compare}
 
 \subsection{Giỏ hàng AJAX, Mã giảm giá (Cart.aspx) và Thanh toán (Checkout.aspx)}
-Giỏ hàng hoạt động hoàn toàn bằng AJAX (\texttt{UpdatePanel} kèm hiệu ứng loading) và luôn đồng bộ lại giá bán cùng trần tồn kho thực tế từ SQL Server mỗi khi tải trang nhằm ngăn chặn sai lệch dữ liệu. Khách hàng có thể tăng/giảm/nhập số lượng, xóa từng sản phẩm, xóa toàn bộ giỏ hàng và áp dụng các mã giảm giá khuyến mãi (\texttt{KEV10}, \texttt{CHAOBAN}, \texttt{GIAM10}, \texttt{VIP10}, \texttt{SALE2026} --- giảm 10\% tổng giá trị đơn hàng).
+Giỏ hàng hoạt động bằng AJAX (\code{UpdatePanel} kèm hiệu ứng loading) và luôn đồng bộ lại giá bán cùng trần tồn kho thực tế từ SQL Server mỗi khi tải trang nhằm ngăn chặn sai lệch dữ liệu. Khách hàng có thể tăng/giảm/nhập số lượng, xóa từng sản phẩm, xóa toàn bộ giỏ hàng và áp dụng các mã giảm giá khuyến mãi (\code{KEV10}, \code{CHAOBAN}, \code{GIAM10}, \code{VIP10}, \code{SALE2026} --- giảm 10\% tổng giá trị đơn hàng).
 
 \reportfig{images/hinh_3_7.png}{Giao diện Giỏ hàng AJAX đã áp dụng mã giảm giá KEV10 (-10\%).}{fig:cart}
 
-Tại bước Thanh toán (\texttt{Checkout.aspx} --- Concierge Checkout), giao diện chia thành 2 cột trực quan và hỗ trợ cả khách vãng lai (Guest Checkout) lẫn thành viên (tự động điền Họ tên, Email). Cột trái (\textit{1. Địa Chỉ Nhận Hàng \& Người Nhận}) gồm 5 trường thông tin có đầy đủ quy tắc kiểm tra hợp lệ (Required, Regex SĐT Việt Nam, Regex Email) và mục chọn phương thức thanh toán linh hoạt giữa Thanh toán khi nhận hàng (COD) hoặc Chuyển khoản Ngân hàng (VietQR / Internet Banking). Cột phải (\textit{2. Tóm Tắt Đơn Hàng}) hiển thị chi tiết sản phẩm, tạm tính, chính sách miễn phí vận chuyển toàn quốc, miễn phí bảo hiểm \& gói quà cao cấp, tổng thanh toán cùng nút \texttt{XÁC NHẬN \& ĐẶT HÀNG NGAY}. Khi xác nhận đặt hàng, toàn bộ quá trình tạo \texttt{Orders}, thêm \texttt{OrderDetails} và trừ \texttt{StockQuantity} được bọc trong một \textbf{SQL Transaction} để đảm bảo tính nguyên tử (rollback hoàn toàn nếu hết hàng hoặc có lỗi), sau đó chuyển tới \texttt{OrderSuccess.aspx} (bảo vệ bằng \texttt{Session["LastOrderID"]} chống sửa URL xem đơn người khác).
+Tại bước Thanh toán (\code{Checkout.aspx} --- Concierge Checkout), giao diện chia thành 2 cột trực quan và hỗ trợ cả khách vãng lai (Guest Checkout) lẫn thành viên (tự động điền Họ tên, Email). Cột trái (\textit{1. Địa Chỉ Nhận Hàng \& Người Nhận}) gồm 5 trường thông tin có đầy đủ quy tắc kiểm tra hợp lệ (Required, Regex SĐT Việt Nam, Regex Email) và mục chọn phương thức thanh toán linh hoạt giữa Thanh toán khi nhận hàng (COD) hoặc Chuyển khoản Ngân hàng (VietQR / Internet Banking). Cột phải (\textit{2. Tóm Tắt Đơn Hàng}) hiển thị chi tiết sản phẩm, tạm tính, chính sách miễn phí vận chuyển toàn quốc, miễn phí bảo hiểm \& gói quà cao cấp, tổng thanh toán cùng nút \textbf{XÁC NHẬN \& ĐẶT HÀNG NGAY}. Khi xác nhận đặt hàng, toàn bộ quá trình tạo \code{Orders}, thêm \code{OrderDetails} và trừ \code{StockQuantity} được bọc trong một \textbf{SQL Transaction} để đảm bảo tính nguyên tử (rollback toàn bộ nếu hết hàng hoặc có lỗi), sau đó chuyển tới \code{OrderSuccess.aspx} (bảo vệ bằng \code{Session["LastOrderID"]} chống sửa URL xem đơn người khác).
 
 \reportfig{images/hinh_3_checkout_1.png}{Giao diện Thanh toán (Checkout.aspx) với biểu mẫu thông tin nhận hàng và bảng Tóm tắt đơn hàng.}{fig:checkout1}
 
 \reportfig{images/hinh_3_checkout_2.png}{Tùy chọn phương thức thanh toán linh hoạt giữa COD (Thanh toán khi nhận hàng) và Chuyển khoản Ngân hàng (VietQR).}{fig:checkout2}
 
 \subsection{Tra cứu đơn hàng (TrackOrder.aspx) và Lịch sử mua hàng (MyOrders.aspx)}
-\begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Tra cứu đơn hàng (\texttt{TrackOrder.aspx}):} Cung cấp công cụ tra cứu công khai không cần đăng nhập bằng Mã đơn hàng hoặc Số điện thoại đặt hàng. Kết quả hiển thị trực quan qua thanh tiến trình Stepper Timeline 4 bước (\textit{1. Chờ Xử Lý} $\rightarrow$ \textit{2. Đã Xác Nhận} $\rightarrow$ \textit{3. Đang Giao} $\rightarrow$ \textit{4. Đã Hoàn Tất / Đã Hủy}), nhãn trạng thái hiện tại, thông tin người nhận, tổng thanh toán và danh sách sản phẩm trong đơn kèm hình ảnh thực tế.
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{Tra cứu đơn hàng (\code{TrackOrder.aspx}):} Cung cấp công cụ tra cứu công khai không cần đăng nhập bằng Mã đơn hàng hoặc Số điện thoại đặt hàng. Kết quả hiển thị trực quan qua thanh tiến trình Stepper Timeline 4 bước (\textit{1. Chờ Xử Lý} $\rightarrow$ \textit{2. Đã Xác Nhận} $\rightarrow$ \textit{3. Đang Giao} $\rightarrow$ \textit{4. Đã Hoàn Tất / Đã Hủy}), nhãn trạng thái hiện tại, thông tin người nhận, tổng thanh toán và danh sách sản phẩm trong đơn kèm hình ảnh thực tế.
 \end{itemize}
 
 \reportfig{images/hinh_3_track_order.png}{Tra cứu tiến độ Đơn hàng \#43 (TrackOrder.aspx) với thanh tiến trình Stepper Timeline 4 bước và chi tiết sản phẩm kèm ảnh thực tế.}{fig:track_order}
 
-\begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Lịch sử mua hàng (\texttt{MyOrders.aspx}):} Dành riêng cho thành viên đã đăng nhập (bật \texttt{NoStore} cache để bảo mật phiên), hiển thị danh sách toàn bộ đơn hàng gắn với tài khoản (phân trang 10 đơn/trang), kèm hình ảnh sản phẩm, chi tiết giao hàng dạng thu gọn (\texttt{<details>}), tạm tính, điều chỉnh giảm giá và tổng thanh toán. Trường hợp tài khoản chưa phát sinh đơn hàng khi đăng nhập, hệ thống hiển thị thông báo rõ ràng kèm nút điều hướng nhanh \texttt{Xem bộ sưu tập} sang trang sản phẩm.
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{Lịch sử mua hàng (\code{MyOrders.aspx}):} Dành riêng cho thành viên đã đăng nhập (bật \code{NoStore} cache để bảo mật phiên), hiển thị danh sách toàn bộ đơn hàng gắn với tài khoản (phân trang 10 đơn/trang), kèm hình ảnh sản phẩm, chi tiết giao hàng dạng thu gọn (\code{<details>}), tạm tính, điều chỉnh giảm giá và tổng thanh toán. Trường hợp tài khoản chưa phát sinh đơn hàng khi đăng nhập, hệ thống hiển thị thông báo rõ ràng kèm nút điều hướng nhanh \textbf{Xem bộ sưu tập} sang trang sản phẩm.
 \end{itemize}
 
 \reportfig{images/hinh_3_my_orders.png}{Giao diện Lịch sử mua hàng cá nhân (MyOrders.aspx) cùng thanh tiện ích nhận diện phiên đăng nhập trên Top Bar.}{fig:my_orders}
 
 \subsection{Tài khoản và Khôi phục mật khẩu qua Email SMTP}
-Hệ thống xác thực sử dụng cổng đăng nhập chung \texttt{Login.aspx} cho cả Thành viên và Quản trị viên (tự động phân luồng điều hướng theo \texttt{Permission}). Mật khẩu được băm một chiều bằng \textbf{SHA-256} (64 ký tự hex), hỗ trợ tự động nâng cấp mật khẩu plain-text cũ khi người dùng đăng nhập thành công. Trang Đăng ký (\texttt{Register.aspx} --- KevLouis Privilege Club) cung cấp biểu mẫu 6 trường (Tên đăng nhập, Họ và tên, Số điện thoại, Email, Mật khẩu, Xác nhận mật khẩu), kiểm tra trùng tên đăng nhập và tạo tài khoản quyền Member (\texttt{Permission = 2}).
+Hệ thống xác thực sử dụng cổng đăng nhập chung \code{Login.aspx} cho cả Thành viên và Quản trị viên (tự động phân luồng điều hướng theo \code{Permission}). Mật khẩu được băm một chiều bằng \textbf{SHA-256} (64 ký tự hex), hỗ trợ tự động nâng cấp mật khẩu dạng văn bản thuần cũ khi người dùng đăng nhập thành công. Trang Đăng ký (\code{Register.aspx} --- KevLouis Privilege Club) cung cấp biểu mẫu 6 trường (Tên đăng nhập, Họ và tên, Số điện thoại, Email, Mật khẩu, Xác nhận mật khẩu), kiểm tra trùng tên đăng nhập và tạo tài khoản quyền Member ({\small\texttt{Permission = 2}}).
 
-Chức năng Quên mật khẩu (\texttt{Recovery.aspx}) được thiết kế theo chuẩn bảo mật cao: chỉ áp dụng cho khách hàng (\texttt{Permission = 2}) đang hoạt động; sinh token ngẫu nhiên 256-bit (32 bytes), lưu bản băm SHA-256 kèm \texttt{PasswordStamp} vào bảng \texttt{WatchRecovery}; giới hạn chống spam 2 phút/lần; gửi email qua \textbf{SMTP STARTTLS cổng 587} (thông tin SMTP đọc từ biến môi trường Azure App Service); liên kết đặt lại truyền token qua URL fragment (\texttt{\#token}) để không lọt vào nhật ký máy chủ, chỉ dùng một lần và hết hạn sau 15 phút.
+Chức năng Quên mật khẩu (\code{Recovery.aspx}) được thiết kế theo chuẩn bảo mật cao: chỉ áp dụng cho khách hàng ({\small\texttt{Permission = 2}}) đang hoạt động; sinh token ngẫu nhiên 256-bit (32 bytes), lưu bản băm SHA-256 kèm \code{PasswordStamp} vào bảng \code{WatchRecovery}; giới hạn chống spam 2 phút/lần; gửi email qua \textbf{SMTP STARTTLS cổng 587} (thông tin SMTP đọc từ biến môi trường Azure App Service); liên kết đặt lại truyền token qua URL fragment ({\small\texttt{\#token}}) để không lọt vào nhật ký máy chủ, chỉ dùng một lần và hết hạn sau 15 phút.
 
 \reportfig{images/hinh_3_8.png}{Giao diện Đăng nhập hệ thống (Member \& Admin Portal).}{fig:login}
 
@@ -401,22 +593,22 @@ Chức năng Quên mật khẩu (\texttt{Recovery.aspx}) được thiết kế t
 \reportfig{images/hinh_3_recovery.png}{Giao diện Khôi phục mật khẩu qua Email SMTP (Recovery.aspx) với liên kết xác thực hiệu lực 15 phút.}{fig:recovery}
 
 \subsection{Tin tức chuyên ngành (NewsList, NewsDetail) và Liên hệ (Contact.aspx)}
-Trang Tin tức chuyên ngành (\texttt{NewsList.aspx}) kết hợp hai nguồn nội dung phong phú: (1) Khu vực \textit{Cẩm Nang Chuyên Gia KevLouis} hiển thị các bài viết chuyên sâu lưu trong CSDL (\texttt{ItemType = 2}) kèm ngày đăng, tác giả, sapo tóm tắt và nút \texttt{ĐỌC TOÀN BỘ BÀI VIẾT}; và (2) Cổng \textbf{17 Kênh Tin Tức \& Tạp Chí Đồng Hồ Uy Tín} toàn cầu có 4 tab lọc nhanh (Tất cả 17 / Tạp chí Quốc tế 9 / Tin tức Việt Nam 3 / Hãng Chính Thức 5) dẫn trực tiếp đến các ấn phẩm uy tín như Hodinkee, Monochrome, Fratello hay phòng báo chí chính hãng.
+Trang Tin tức chuyên ngành (\code{NewsList.aspx}) kết hợp hai nguồn nội dung phong phú: (1) Khu vực \textit{Cẩm Nang Chuyên Gia KevLouis} hiển thị các bài viết chuyên sâu lưu trong CSDL ({\small\texttt{ItemType = 2}}) kèm ngày đăng, tác giả, sapo tóm tắt và nút \textbf{ĐỌC TOÀN BỘ BÀI VIẾT}; và (2) Cổng \textbf{17 Kênh Tin Tức \& Tạp Chí Đồng Hồ Uy Tín} toàn cầu có 4 tab lọc nhanh (Tất cả 17 / Tạp chí Quốc tế 9 / Tin tức Việt Nam 3 / Hãng Chính Thức 5) dẫn trực tiếp đến các ấn phẩm uy tín như Hodinkee, Monochrome, Fratello hay phòng báo chí chính hãng.
 
 \reportfig{images/hinh_3_news_list.png}{Trang Tin tức chuyên ngành (NewsList.aspx) kết hợp bài viết CSDL và Cổng 17 kênh tạp chí đồng hồ với 4 tab lọc.}{fig:news_list}
 
-Khi bấm đọc chi tiết, trang \texttt{NewsDetail.aspx} hiển thị breadcrumb điều hướng, siêu dữ liệu bài viết (chuyên mục, ngày đăng, biên tập viên, thời gian đọc ước tính), khung tóm tắt, infographic minh họa và nội dung phân tích nhiều mục. Thanh bên (Sidebar) tích hợp thẻ đặt lịch \textit{Kiểm Định Miễn Phí Tại KevLouis}, 6 liên kết đọc thêm trên báo chí quốc tế và danh mục thương hiệu nổi bật.
+Khi bấm đọc chi tiết, trang \code{NewsDetail.aspx} hiển thị breadcrumb điều hướng, siêu dữ liệu bài viết (chuyên mục, ngày đăng, biên tập viên, thời gian đọc ước tính), khung tóm tắt, infographic minh họa và nội dung phân tích nhiều mục. Thanh bên (Sidebar) tích hợp thẻ đặt lịch \textit{Kiểm Định Miễn Phí Tại KevLouis}, 6 liên kết đọc thêm trên báo chí quốc tế và danh mục thương hiệu nổi bật.
 
 \reportfig{images/hinh_3_news_detail.png}{Trang Chi tiết bài viết (NewsDetail.aspx) với cẩm nang kiểm định đồng hồ và sidebar liên kết báo chí quốc tế.}{fig:news_detail}
 
-Trang Liên hệ (\texttt{Contact.aspx}) giới thiệu trực quan Hệ thống \textbf{4 Showroom chính thức} tại Đồng Tháp và Tiền Giang (Showroom Flagship TP. Cao Lãnh, Boutique TP. Sa Đéc, Boutique Lai Vung và Boutique TP. Mỹ Tho) kèm đầy đủ địa chỉ, số điện thoại hotline và giờ hoạt động. Song song bên phải là biểu mẫu \textit{Gửi Yêu Cầu Tư Vấn Chuyên Sâu} (Họ và tên, Số điện thoại, Email, Nội dung tin nhắn) xử lý bất đồng bộ bằng AJAX.
+Trang Liên hệ (\code{Contact.aspx}) giới thiệu trực quan Hệ thống \textbf{4 Showroom chính thức} tại Đồng Tháp và Tiền Giang (Showroom Flagship TP. Cao Lãnh, Boutique TP. Sa Đéc, Boutique Lai Vung và Boutique TP. Mỹ Tho) kèm đầy đủ địa chỉ, số điện thoại hotline và giờ hoạt động. Song song bên phải là biểu mẫu \textit{Gửi Yêu Cầu Tư Vấn Chuyên Sâu} (Họ và tên, Số điện thoại, Email, Nội dung tin nhắn) xử lý bất đồng bộ bằng AJAX.
 
 \reportfig{images/hinh_3_contact.png}{Trang Liên hệ (Contact.aspx) hiển thị hệ thống 4 Showroom chính thức và biểu mẫu gửi yêu cầu tư vấn AJAX.}{fig:contact}
 
 \section{Phân hệ Quản trị (Admin)}
 
 \subsection{Khung quản trị chung và Cơ chế bảo vệ (Admin.Master)}
-Mọi trang trong thư mục \texttt{/Admin/} đều sử dụng \texttt{Admin.Master} làm lớp cổng kiểm soát (Gatekeeper): kiểm tra bắt buộc \texttt{Session["Permission"] == 1}, nếu không hợp lệ sẽ lập tức chuyển hướng về trang đăng nhập. Giao diện quản trị có thanh Sidebar thu gọn/mở rộng (hỗ trợ phím tắt \texttt{[} và lưu trạng thái trên \texttt{localStorage}), hiển thị trực tiếp badge số lượng sản phẩm, danh mục, đơn hàng và chấm đỏ cảnh báo tồn kho thấp ($\le 5$ sản phẩm).
+Mọi trang trong thư mục \code{/Admin/} đều sử dụng \code{Admin.Master} làm lớp cổng kiểm soát (Gatekeeper): kiểm tra bắt buộc {\small\texttt{Session["Permission"] == 1}} (hoặc phiên \code{Session["AdminUser"]}), nếu không hợp lệ sẽ lập tức chuyển hướng về trang đăng nhập \code{Login.aspx}. Giao diện quản trị có thanh Sidebar thu gọn/mở rộng (hỗ trợ phím tắt \code{[} và lưu trạng thái trên \code{localStorage}), hiển thị trực tiếp badge số lượng sản phẩm, danh mục, đơn hàng và chấm đỏ cảnh báo tồn kho thấp ($\le 5$ sản phẩm).
 
 \subsection{Bảng điều khiển tổng quan (Admin/Dashboard.aspx)}
 Cung cấp cái nhìn toàn cảnh tình hình kinh doanh với 4 thẻ KPI chính (Tổng sản phẩm đang bán, Tổng danh mục/thương hiệu, Tổng đơn hàng, Tổng doanh thu thực loại trừ đơn đã hủy), khu vực Top sản phẩm giá trị cao nhất, bảng 5 đơn hàng gần nhất và bảng 5 sản phẩm sắp hết hàng cần nhập bổ sung.
@@ -424,24 +616,24 @@ Cung cấp cái nhìn toàn cảnh tình hình kinh doanh với 4 thẻ KPI chí
 \reportfig{images/hinh_3_9.png}{Giao diện Bảng điều khiển Quản trị (Admin Dashboard) trên web live.}{fig:admin_dash}
 
 \subsection{Quản lý Sản phẩm (Admin/ManageProducts.aspx)}
-Cho phép Quản trị viên thêm mới, chỉnh sửa và xóa mềm (\texttt{Hide = true} để bảo toàn lịch sử đơn hàng) trên cả hai bảng \texttt{PageItems} và \texttt{ProductPrices}. Biểu mẫu hỗ trợ nhập đường kính mặt số (18--55 mm, tự động chuẩn hóa), upload hình ảnh sản phẩm (\texttt{.jpg}, \texttt{.png}, \texttt{.jpeg}, \texttt{.webp} tự động gắn tiền tố GUID chống trùng tên), tìm kiếm theo từ khóa, lọc theo thương hiệu và phân trang GridView.
+Cho phép Quản trị viên thêm mới, chỉnh sửa và xóa mềm ({\small\texttt{Hide = true}} để bảo toàn lịch sử đơn hàng) trên cả hai bảng \code{PageItems} và \code{ProductPrices}. Biểu mẫu hỗ trợ nhập đường kính mặt số (18--55 mm, tự động chuẩn hóa), tải lên hình ảnh sản phẩm (\code{.jpg}, \code{.png}, \code{.jpeg}, \code{.webp} tự động gắn tiền tố GUID chống trùng tên), tìm kiếm theo từ khóa, lọc theo thương hiệu và phân trang GridView.
 
 \reportfig{images/hinh_3_10.png}{Giao diện Quản lý Sản phẩm (CRUD, lọc thương hiệu, tồn kho và phân trang).}{fig:admin_prod}
 
 \subsection{Quản lý Danh mục \& Menu (Admin/ManageMenus.aspx)}
-Trang Quản lý Danh mục \& Menu (\texttt{Admin/ManageMenus.aspx}) cho phép quản trị cây điều hướng 2 cấp (Menu cha có \texttt{Parent = 0} và Danh mục con/Thương hiệu có \texttt{Parent > 0}). Biểu mẫu \textit{Thêm Danh Mục / Thương Hiệu} hỗ trợ nhập Tên Menu/Nhãn, chọn Cấp Menu cha, Thứ tự sắp xếp (\texttt{OrderKey}), checkbox Tạm ẩn khỏi web và tự động sinh đường dẫn chuẩn \texttt{ProductList.aspx?idmn=\{ID\_MN\}}. Bảng \textit{Cây Danh Mục \& Thương Hiệu} bên dưới trình bày rõ cấu trúc phân tầng (4 thương hiệu con trực thuộc mục Thương hiệu), nhãn trạng thái hiển thị cùng các nút Sửa/Xóa có ràng buộc bảo vệ không cho phép xóa danh mục đang có sản phẩm kinh doanh.
+Trang Quản lý Danh mục \& Menu (\code{Admin/ManageMenus.aspx}) cho phép quản trị cây điều hướng 2 cấp (Menu cha có {\small\texttt{Parent = 0}} và Danh mục con/Thương hiệu có {\small\texttt{Parent > 0}}). Biểu mẫu \textit{Thêm Danh Mục / Thương Hiệu} hỗ trợ nhập Tên Menu/Nhãn, chọn Cấp Menu cha, Thứ tự sắp xếp (\code{OrderKey}), hộp kiểm Tạm ẩn khỏi web và tự động sinh đường dẫn chuẩn {\small\texttt{ProductList.aspx?idmn=\{ID\_MN\}}}. Bảng \textit{Cây Danh Mục \& Thương Hiệu} bên dưới trình bày rõ cấu trúc phân tầng (4 thương hiệu con trực thuộc mục Thương hiệu), nhãn trạng thái hiển thị cùng các nút Sửa/Xóa có ràng buộc bảo vệ không cho phép xóa danh mục đang có sản phẩm kinh doanh.
 
 \reportfig{images/hinh_3_admin_menus.png}{Giao diện Quản lý Danh mục \& Menu đa cấp (Admin/ManageMenus.aspx) hiển thị cây phân cấp 2 tầng và trạng thái.}{fig:admin_menus}
 
 \subsection{Quản lý Đơn hàng (Admin/ManageOrders.aspx)}
-Trang Quản lý Đơn hàng (\texttt{Admin/ManageOrders.aspx}) hiển thị danh sách toàn bộ đơn đặt hàng theo thời gian thực kèm phân trang, nhãn màu trạng thái trực quan và hộp lọc nhanh theo 5 trạng thái (Chờ xử lý, Đã xác nhận, Đang giao, Đã hoàn tất, Đã hủy). Khi bấm nút \texttt{Xem Chi Tiết} trên bất kỳ đơn hàng nào (ví dụ Đơn hàng \#43), hệ thống mở khung chi tiết hiển thị đầy đủ thông tin khách hàng, số điện thoại, email, địa chỉ giao hàng, ghi chú đơn hàng, bảng sản phẩm kèm hình ảnh thực tế, số lượng, đơn giá, thành tiền và hộp chọn cập nhật trạng thái xử lý trực tiếp ngay trên trang.
+Trang Quản lý Đơn hàng (\code{Admin/ManageOrders.aspx}) hiển thị danh sách toàn bộ đơn đặt hàng theo thời gian thực kèm phân trang, nhãn màu trạng thái trực quan và hộp lọc nhanh theo 5 trạng thái (Chờ xử lý, Đã xác nhận, Đang giao, Đã hoàn tất, Đã hủy). Khi bấm nút \textbf{Xem Chi Tiết} trên bất kỳ đơn hàng nào (ví dụ Đơn hàng \#43), hệ thống mở khung chi tiết hiển thị đầy đủ thông tin khách hàng, số điện thoại, email, địa chỉ giao hàng, ghi chú đơn hàng, bảng sản phẩm kèm hình ảnh thực tế, số lượng, đơn giá, thành tiền và hộp chọn cập nhật trạng thái xử lý trực tiếp ngay trên trang.
 
 \reportfig{images/hinh_3_admin_orders.png}{Danh sách Đơn đặt hàng (Admin/ManageOrders.aspx) với bộ lọc 5 trạng thái và nhãn màu trực quan.}{fig:admin_orders}
 
 \reportfig{images/hinh_3_admin_order_detail.png}{Chi tiết Đơn hàng \#43 trong trang Quản trị kèm danh sách sản phẩm và công cụ cập nhật trạng thái trực tiếp.}{fig:admin_order_detail}
 
 \subsection{Quản lý Tài khoản (Admin/ManageAccounts.aspx)}
-Trang Quản lý Tài khoản (\texttt{Admin/ManageAccounts.aspx}) gồm hai khu vực rõ ràng: biểu mẫu \textit{Tạo Tài Khoản Mới} cho phép quản trị viên cấp tài khoản mới với phân quyền Khách Hàng (\texttt{Permission = 2}) hoặc Quản Trị Viên (\texttt{Permission = 1}) kèm tự động băm mật khẩu SHA-256; và bảng \textit{Danh Sách Tài Khoản \& Phân Quyền} (phân trang) hiển thị Tên đăng nhập, Họ tên, Email, Quyền hạn, Trạng thái hoạt động cùng các thao tác \texttt{Khóa Lại} / \texttt{Mở Khóa} (có cơ chế bảo vệ cấm Admin tự khóa chính mình) và \texttt{Reset Pass} nhanh về mật khẩu mặc định \texttt{123456} (đã băm SHA-256).
+Trang Quản lý Tài khoản (\code{Admin/ManageAccounts.aspx}) gồm hai khu vực rõ ràng: biểu mẫu \textit{Tạo Tài Khoản Mới} cho phép quản trị viên cấp tài khoản mới với phân quyền Khách Hàng ({\small\texttt{Permission = 2}}) hoặc Quản Trị Viên ({\small\texttt{Permission = 1}}) kèm tự động băm mật khẩu bằng SHA-256; và bảng \textit{Danh Sách Tài Khoản \& Phân Quyền} (phân trang) hiển thị Tên đăng nhập, Họ tên, Email, Quyền hạn, Trạng thái hoạt động cùng các thao tác \textbf{Khóa Lại} / \textbf{Mở Khóa} (có cơ chế bảo vệ cấm Admin tự khóa chính mình) và {\small\texttt{Reset Pass}} đặt lại tài khoản về mật khẩu mặc định \code{123456} (đã băm SHA-256).
 
 \reportfig{images/hinh_3_admin_accounts.png}{Giao diện Quản lý Tài khoản \& Phân quyền (Admin/ManageAccounts.aspx) với chức năng Khóa/Mở khóa và Reset mật khẩu.}{fig:admin_accounts}
 
@@ -456,28 +648,29 @@ Trang thống kê chuyên sâu cho phép lọc linh hoạt theo 5 mốc thời g
 \chapter{Bảo mật, kiểm thử và triển khai lên Internet (Azure)}
 
 \section{Các cơ chế bảo mật và toàn vẹn dữ liệu}
-\begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Mã hóa mật khẩu SHA-256:} Mật khẩu người dùng được băm một chiều bằng thuật toán SHA-256 (\texttt{SecurityHelper.cs}), không lưu dạng văn bản thuần trong CSDL.
-  \item \textbf{Chống SQL Injection:} 100\% truy vấn dữ liệu sử dụng LINQ to SQL hoặc ADO.NET Parameterized Query (\texttt{@p0}, \texttt{@p1}...), loại bỏ hoàn toàn nguy cơ chèn mã SQL.
-  \item \textbf{Chống tấn công XSS:} Dữ liệu hiển thị ra HTML và JavaScript được mã hóa bằng \texttt{Server.HtmlEncode}, cú pháp \texttt{<\%: ... \%>}, \texttt{HttpUtility.JavaScriptStringEncode} và \texttt{SecurityHelper.SanitizeXss}.
-  \item \textbf{Phân quyền truy cập (RBAC):} Mọi trang trong \texttt{/Admin/*} được bảo vệ tập trung tại \texttt{Admin.Master.cs}; truy cập thư mục gốc \texttt{/Admin/} bị IIS/Azure chặn với mã HTTP 403 Forbidden.
-  \item \textbf{Toàn vẹn giao dịch \& Chống giả mạo:} Giá bán và tồn kho luôn được xác thực lại từ SQL Server trước khi thanh toán; quá trình tạo đơn và trừ tồn kho bọc trong SQL Transaction; trang \texttt{OrderSuccess.aspx} đối chiếu \texttt{Session["LastOrderID"]} chống xem trộm đơn hàng; khôi phục mật khẩu dùng token 256-bit hết hạn 15 phút và truyền qua URL fragment (\texttt{\#}).
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{Băm mật khẩu bằng SHA-256:} Mật khẩu người dùng được băm một chiều bằng thuật toán SHA-256 (\code{SecurityHelper.cs}), không lưu dạng văn bản thuần trong CSDL.
+  \item \textbf{Chống SQL Injection:} Toàn bộ truy vấn dữ liệu sử dụng LINQ to SQL hoặc ADO.NET Parameterized Query (\code{@p0}, \code{@p1}...), giúp phòng ngừa nguy cơ chèn mã SQL trong phạm vi các truy vấn và ca kiểm thử đã thực hiện (bao gồm kịch bản \code{SEC01} trong \code{test_gd8_full_suite.py}).
+  \item \textbf{Chống tấn công XSS:} Dữ liệu hiển thị ra HTML và JavaScript được mã hóa bằng \code{Server.HtmlEncode}, cú pháp {\small\texttt{<\%: ... \%>}}, \code{HttpUtility.JavaScriptStringEncode} và \code{SecurityHelper.SanitizeXss}.
+  \item \textbf{Phân quyền truy cập (RBAC):} Cần phân biệt hai lớp bảo vệ độc lập: (1) ở tầng máy chủ IIS/Azure, yêu cầu duyệt trực tiếp đường dẫn thư mục \code{/Admin/} bị chặn với mã HTTP 403 Forbidden (tắt Directory Browsing); (2) ở tầng ứng dụng, mọi trang quản trị \code{/Admin/*.aspx} kế thừa \code{Admin.Master.cs} kiểm tra phiên {\small\texttt{Session["Permission"] == 1}} và chuyển hướng về \code{Login.aspx} nếu không hợp lệ.
+  \item \textbf{Toàn vẹn giao dịch \& Chống giả mạo:} Giá bán và tồn kho luôn được xác thực lại từ SQL Server trước khi thanh toán; quá trình tạo đơn và trừ tồn kho bọc trong SQL Transaction; trang \code{OrderSuccess.aspx} đối chiếu \code{Session["LastOrderID"]} chống xem trộm đơn hàng; khôi phục mật khẩu dùng token 256-bit hết hạn 15 phút và truyền qua URL fragment ({\small\texttt{\#}}).
 \end{itemize}
 
 \section{Quy trình Triển khai tự động (CI/CD) lên Microsoft Azure}
-Dự án được triển khai thực tế lên Internet tại địa chỉ \url{https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/} (Azure App Service — khu vực East Asia, kết nối Azure SQL Database). Quy trình CI/CD được tự động hóa hoàn toàn bằng GitHub Actions (\texttt{.github/workflows/main\_kevlouis-watch.yml}):
-\begin{itemize}[leftmargin=0.8cm]
-  \item \textbf{Bước 1 — Kích hoạt \& Chuẩn bị môi trường:} Mỗi khi có commit mới đẩy lên nhánh \texttt{main} (hoặc kích hoạt thủ công \texttt{workflow\_dispatch}), runner \texttt{windows-latest} tự động checkout mã nguồn, cài đặt MSBuild và NuGet.
-  \item \textbf{Bước 2 — Biên dịch \& Đóng gói (Build Job):} Chạy lệnh \texttt{nuget restore} để khôi phục các gói thư viện, sau đó build và đóng gói ứng dụng bằng MSBuild (nhúng sẵn \texttt{UpgradeWatch.sql} vào \texttt{BCBTL.dll}) rồi tải artifact lên hệ thống.
-  \item \textbf{Bước 3 — Triển khai tự động (Deploy Job):} Tải artifact và triển khai tự động lên slot Production của Azure Web App (\texttt{kevlouis-watch}) thông qua action \texttt{azure/webapps-deploy@v3} sử dụng Publish Profile bảo mật trong GitHub Secrets.
+Dự án được triển khai thực tế lên Internet tại địa chỉ \url{https://kevlouis-watch-e2h4g4exeshqcpfj.eastasia-01.azurewebsites.net/} (Azure App Service --- khu vực East Asia, kết nối Azure SQL Database). Quy trình CI/CD được tự động hóa bằng GitHub Actions (\code{.github/workflows/main_kevlouis-watch.yml}):
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{Bước 1 --- Kích hoạt \& Chuẩn bị môi trường:} Mỗi khi có commit mới đẩy lên nhánh \code{main} (hoặc kích hoạt thủ công \code{workflow_dispatch}), runner \code{windows-latest} tự động checkout mã nguồn, cài đặt MSBuild và NuGet.
+  \item \textbf{Bước 2 --- Biên dịch \& Đóng gói (Build Job):} Chạy lệnh {\small\texttt{nuget restore}} để khôi phục các gói thư viện, sau đó build và đóng gói ứng dụng bằng MSBuild (nhúng sẵn \code{UpgradeWatch.sql} vào \code{BCBTL.dll}) rồi tải artifact lên hệ thống.
+  \item \textbf{Bước 3 --- Triển khai tự động (Deploy Job):} Tải artifact và triển khai tự động lên slot Production của Azure Web App (\code{kevlouis-watch}) thông qua action \code{azure/webapps-deploy@v3} sử dụng Publish Profile lưu bảo mật trong GitHub Secrets.
 \end{itemize}
-Các thông tin nhạy cảm phục vụ gửi email khôi phục mật khẩu (\texttt{WATCH\_SITE\_URL}, \texttt{WATCH\_SMTP\_HOST}, \texttt{WATCH\_SMTP\_USER}, \texttt{WATCH\_SMTP\_PASSWORD}) được cấu hình tách biệt trong \textit{Environment Variables (App Settings)} của Azure App Service, tuyệt đối không lưu trong mã nguồn GitHub.
+Các thông tin nhạy cảm phục vụ gửi email khôi phục mật khẩu (\code{WATCH_SITE_URL}, \code{WATCH_SMTP_HOST}, \code{WATCH_SMTP_USER}, \code{WATCH_SMTP_PASSWORD}) được cấu hình tách biệt trong \textit{Environment Variables (App Settings)} của Azure App Service, không lưu trực tiếp trong mã nguồn GitHub.
 
+\needspace{7\baselineskip}
 \section{Kết quả kiểm thử thực tế trên Website triển khai Internet}
-Ngoài bộ kiểm thử tự động Python (\texttt{test\_gd8\_full\_suite.py} gồm 16 test case), nhóm đã tiến hành kiểm thử trực tiếp trên địa chỉ Azure live (commit \texttt{cff7ff3}) với kết quả tổng hợp như sau:
+Ngoài bộ kiểm thử tự động Python (\code{test_gd8_full_suite.py} gồm 16 ca kiểm thử chạy trên môi trường cục bộ), nhóm đã tiến hành kiểm thử trực tiếp trên địa chỉ Azure live (commit \code{cff7ff3}) với kết quả tổng hợp như bảng dưới đây:
 
-\renewcommand{\arraystretch}{1.28}
-\begin{longtable}{|C{0.9cm}|L{3.9cm}|L{6.8cm}|L{3.0cm}|}
+\renewcommand{\arraystretch}{1.24}
+\begin{longtable}{|C{0.8cm}|L{3.6cm}|L{6.3cm}|L{3.5cm}|}
   \hline
   \rowcolor{Navy}
   \textbf{\color{white} STT} & \textbf{\color{white} Hạng mục kiểm thử} & \textbf{\color{white} Kịch bản kiểm thử thực tế} & \textbf{\color{white} Kết quả} \\
@@ -488,35 +681,40 @@ Ngoài bộ kiểm thử tự động Python (\texttt{test\_gd8\_full\_suite.py}
   \textbf{\color{white} STT} & \textbf{\color{white} Hạng mục kiểm thử} & \textbf{\color{white} Kịch bản kiểm thử thực tế} & \textbf{\color{white} Kết quả} \\
   \hline
   \endhead
-  \textbf{1} & Trang chủ (\texttt{/}) & Tải trang (HTTP 200), xoay/đổi màu Hero 3D, kiểm tra 3 khu vực sản phẩm \& Footer. & Đạt (Hoạt động tốt) \\
+  \textbf{1} & Trang chủ (\code{/}) & Tải trang (HTTP 200), xoay/đổi màu Hero 3D, kiểm tra 3 khu vực sản phẩm \& Footer. & Đạt (hoạt động ổn định) \\
   \hline
   \rowcolor{LightBg}
-  \textbf{2} & Fit Advisor (Trang chủ) & Chọn preset 16.5cm $\rightarrow$ đổi 14.2cm $\rightarrow$ lọc Đồng hồ Nữ \& Tỷ lệ vàng $\rightarrow$ đóng Modal. & Đạt (Tính toán chính xác) \\
+  \textbf{2} & Fit Advisor (Trang chủ) & Chọn mức 16,5 cm $\rightarrow$ kéo sang 14,2 cm $\rightarrow$ lọc Đồng hồ Nữ theo ngưỡng gợi ý 72\%--85\% $\rightarrow$ đóng Modal. & Đạt (tính toán đúng theo công thức quy đổi) \\
   \hline
-  \textbf{3} & Tìm kiếm \& Lọc (\texttt{/ProductList.aspx}) & Tìm ``Seiko'' (5 mẫu); lọc kết hợp Rolex + 36--40mm + >10tr (4 mẫu); sắp xếp giá tăng dần. & Đạt (Chính xác 100\%) \\
-  \hline
-  \rowcolor{LightBg}
-  \textbf{4} & Chi tiết \& 3D Viewer (\texttt{/ProductDetail.aspx?id=9}) & Tải mô hình 3D WebGL $360^\circ$, chuyển ảnh thực tế, thêm giỏ hàng AJAX, chuyển sang So sánh. & Đạt (Không lỗi JS) \\
-  \hline
-  \textbf{5} & 3D Wrist Studio (Modal) & Mở thử cổ tay 3D, chuyển Cổ tay Nữ, đổi trang phục Sơ mi, đổi dây Vàng 18K. & Đạt (Lưu ý nhỏ: nhãn 40mm) \\
+  \textbf{3} & Tìm kiếm \& Lọc (\code{/ProductList.aspx}) & Tìm ``Seiko'' (5 mẫu); lọc kết hợp Rolex + 36--40 mm + trên 10 triệu đồng (4 mẫu); sắp xếp giá tăng dần. & Đạt (khớp số lượng và thứ tự theo các tiêu chí đã thử) \\
   \hline
   \rowcolor{LightBg}
-  \textbf{6} & So sánh đồng hồ (\texttt{/Compare.aspx}) & So sánh 2 mẫu (\texttt{?ids=9,8}), bật lọc ``Chỉ hiện điểm khác nhau'' (12 $\rightarrow$ 11 dòng), xóa mẫu. & Đạt (Hoạt động tốt) \\
+  \textbf{4} & Chi tiết \& 3D Viewer (\code{/ProductDetail.aspx?id=9}) & Tải mô hình 3D WebGL $360^\circ$, chuyển ảnh thực tế, thêm giỏ hàng AJAX, chuyển sang So sánh. & Đạt (không phát sinh lỗi Console trong luồng thử) \\
   \hline
-  \textbf{7} & Giỏ hàng \& Voucher (\texttt{/Cart.aspx}) & Tăng SL 1 $\rightarrow$ 2 (570tr), áp mã \texttt{KEV10} giảm 10\% (-57tr còn 513tr), kiểm tra nút Hủy mã. & Đạt (Tính toán chuẩn) \\
-  \hline
-  \rowcolor{LightBg}
-  \textbf{8} & Thanh toán (\texttt{/Checkout.aspx}) & Kiểm tra Guest Checkout, giữ nguyên mức giảm \texttt{KEV10}, chọn COD / VietQR \& validation. & Đạt (Hoạt động tốt) \\
-  \hline
-  \textbf{9} & Tài khoản \& Đơn hàng (\texttt{/Login}, \texttt{/Register}, \texttt{/Recovery}, \texttt{/MyOrders}, \texttt{/TrackOrder}) & Kiểm tra đầy đủ 5 trang; TrackOrder báo rõ khi sai mã; MyOrders yêu cầu đăng nhập. & Đạt (Hoạt động tốt) \\
+  \textbf{5a} & 3D Wrist Studio --- Tương tác 3D & Mở Modal thử cổ tay 3D, chuyển Cổ tay Nữ, đổi trang phục Sơ mi, đổi dây Vàng 18K. & Đạt (các thao tác tùy biến hoạt động đúng) \\
   \hline
   \rowcolor{LightBg}
-  \textbf{10} & Tin tức \& Liên hệ (\texttt{/NewsList}, \texttt{/NewsDetail}, \texttt{/Contact}) & Lọc 3 kênh Tin tức Việt Nam, đọc chi tiết bài viết id=10, kiểm tra 4 showroom \& form tư vấn. & Đạt (Hoạt động tốt) \\
+  \textbf{5b} & 3D Wrist Studio --- Hiển thị đường kính & Đối chiếu nhãn đường kính của mẫu Rolex Datejust 36 mm trong khung 3D Wrist Studio. & \textbf{\color{Gold} Chưa đạt} (đang hiển thị nhãn 40 mm thay vì 36 mm) \\
   \hline
-  \textbf{11} & Bảo mật \& Đăng nhập Admin (\texttt{/Admin/*}) & Chặn duyệt thư mục \texttt{/Admin/} (403); đăng nhập admin thành công vào Dashboard, Products, Statistics. & Đạt (Hoạt động tốt) \\
+  \textbf{6} & So sánh đồng hồ (\code{/Compare.aspx}) & So sánh 2 mẫu (\code{?ids=9,8}), bật lọc ``Chỉ hiện các điểm khác nhau'' (12 $\rightarrow$ 11 dòng do ẩn 1 dòng trùng nhau), xóa mẫu. & Đạt (đúng quy tắc ẩn tiêu chí trống và lọc khác biệt) \\
   \hline
   \rowcolor{LightBg}
-  \textbf{12} & Console \& Tài nguyên mạng & Kiểm tra lỗi JavaScript Console và tải tài nguyên ảnh/3D trên toàn bộ luồng kiểm thử. & Đạt (0 lỗi JS crash) \\
+  \textbf{7} & Giỏ hàng \& Voucher (\code{/Cart.aspx}) & Tăng số lượng 1 $\rightarrow$ 2 (570 triệu đồng), áp mã \code{KEV10} giảm 10\% (giảm 57 triệu đồng, còn 513 triệu đồng), kiểm tra nút Hủy mã. & Đạt (tính toán khớp công thức giảm giá) \\
+  \hline
+  \textbf{8} & Thanh toán (\code{/Checkout.aspx}) & Kiểm tra Guest Checkout, giữ nguyên mức giảm \code{KEV10}, chọn COD / VietQR \& kiểm tra hợp lệ biểu mẫu. & Đạt (hoạt động ổn định) \\
+  \hline
+  \rowcolor{LightBg}
+  \textbf{9} & Tài khoản \& Đơn hàng (\code{/Login}, \code{/Register}, \code{/Recovery}, \code{/MyOrders}, \code{/TrackOrder}) & Kiểm tra 5 trang nghiệp vụ; \code{TrackOrder} báo rõ khi sai mã; \code{MyOrders} yêu cầu đăng nhập. & Đạt (hoạt động đúng theo từng kịch bản) \\
+  \hline
+  \textbf{10} & Tin tức \& Liên hệ (\code{/NewsList}, \code{/NewsDetail}, \code{/Contact}) & Lọc 3 kênh Tin tức Việt Nam, đọc chi tiết bài viết \code{id=10}, kiểm tra 4 showroom \& biểu mẫu tư vấn. & Đạt (hoạt động ổn định) \\
+  \hline
+  \rowcolor{LightBg}
+  \textbf{11a} & Bảo mật thư mục \& Đăng nhập Admin & Truy cập thư mục \code{/Admin/} trả về HTTP 403 (chặn liệt kê thư mục IIS/Azure); đăng nhập tài khoản Admin vào \code{Dashboard}, \code{ManageProducts}, \code{Statistics}. & Đạt (đúng hành vi cho 2 tình huống đã thử) \\
+  \hline
+  \textbf{11b} & Phân quyền truy cập từng trang \code{/Admin/*.aspx} trên bản live & Kiểm tra truy cập trực tiếp từng trang quản trị (ví dụ \code{Dashboard.aspx}, \code{ManageProducts.aspx}, \code{ManageAccounts.aspx}) với phiên Khách vãng lai và Thành viên ({\small\texttt{Permission = 2}}) trên Azure live. & \textbf{\color{Gold} Cần kiểm thử bổ sung} (trên cục bộ mới có \code{TC04} thử khách vãng lai ở \code{ManageProducts.aspx}) \\
+  \hline
+  \rowcolor{LightBg}
+  \textbf{12} & Console \& Tài nguyên mạng & Kiểm tra nhật ký JavaScript Console và trạng thái tải tài nguyên ảnh/3D trong các luồng kiểm thử đã chạy. & Đạt (không ghi nhận lỗi Console hay lỗi tải ảnh/3D trong phạm vi đã thử) \\
   \hline
 \end{longtable}
 
@@ -526,29 +724,31 @@ Ngoài bộ kiểm thử tự động Python (\texttt{test\_gd8\_full\_suite.py}
 \chapter{Kết luận, hạn chế và hướng phát triển}
 
 \section{Kết quả đạt được}
-Website Thương mại điện tử bán đồng hồ chính hãng KevLouis Watch đã hoàn thiện đầy đủ quy trình mua sắm và quản trị trên nền tảng ASP.NET Web Forms và SQL Server, đồng thời vượt ra khỏi khuôn khổ một website bán hàng thông thường nhờ tích hợp thành công các tính năng trải nghiệm nâng cao:
-\begin{itemize}[leftmargin=0.8cm]
-  \item Hệ thống mô phỏng 3D WebGL $360^\circ$ offline cho toàn bộ 19 mẫu đồng hồ, kết hợp Studio Thử Đồng Hồ Trên Cổ Tay 3D (Nam/Nữ) và công cụ Fit Advisor đo cổ tay theo Tỷ lệ vàng Thụy Sĩ.
-  \item Đầy đủ chuỗi tính năng thương mại hiện đại: lọc đa tiêu chí, so sánh 14 thông số kỹ thuật, đánh giá sản phẩm (upsert), giỏ hàng AJAX, mã giảm giá, đặt hàng dùng SQL Transaction, tra cứu đơn hàng 4 bước, lịch sử mua hàng và khôi phục mật khẩu qua email SMTP bảo mật.
-  \item Phân hệ quản trị trực quan với 6 module hoàn chỉnh, biểu đồ thống kê doanh thu tương tác và khả năng xuất báo cáo CSV chuẩn Excel.
+Website Thương mại điện tử bán đồng hồ chính hãng KevLouis Watch đã hoàn thiện đầy đủ quy trình mua sắm và quản trị trên nền tảng ASP.NET Web Forms và SQL Server, đồng thời mở rộng trải nghiệm người dùng nhờ tích hợp các tính năng tương tác trực quan:
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item Hệ thống mô phỏng 3D WebGL $360^\circ$ offline cho toàn bộ 19 mẫu đồng hồ, kết hợp Studio Thử Đồng Hồ Trên Cổ Tay 3D (Nam/Nữ) và công cụ Fit Advisor cho phép người dùng chọn hoặc nhập chu vi cổ tay để nhận gợi ý kích thước đồng hồ theo ngưỡng tỷ lệ 72\%--85\%.
+  \item Đầy đủ chuỗi tính năng thương mại: lọc đa tiêu chí, so sánh theo bộ 14 tiêu chí kỹ thuật (tự động ẩn tiêu chí trống), đánh giá sản phẩm (upsert), giỏ hàng AJAX, mã giảm giá, đặt hàng dùng SQL Transaction, tra cứu đơn hàng 4 bước, lịch sử mua hàng và khôi phục mật khẩu qua email SMTP bảo mật.
+  \item Phân hệ quản trị trực quan với 6 trang chức năng hoàn chỉnh, biểu đồ thống kê doanh thu tương tác và khả năng xuất báo cáo CSV chuẩn UTF-8 BOM.
   \item Triển khai thực tế thành công lên Microsoft Azure App Service với quy trình CI/CD tự động qua GitHub Actions.
 \end{itemize}
 
 \section{Một số hạn chế tồn tại}
-Qua quá trình kiểm thử trực tiếp trên môi trường triển khai thực tế, hệ thống vẫn còn một số điểm nhỏ cần tiếp tục hoàn thiện:
-\begin{itemize}[leftmargin=0.8cm]
-  \item Tệp \texttt{Web.config} hiện vẫn đang giữ cấu hình \texttt{customErrors="Off"} (từ bước gỡ lỗi trên Azure), cần chuyển về \texttt{"RemoteOnly"} hoặc trang lỗi 404/500 tùy chỉnh để không lộ thông tin phiên bản .NET khi gặp đường dẫn sai.
-  \item Một số lỗi giao diện nhỏ: thẻ \texttt{<title>} trên vài trang (\texttt{ProductDetail}, \texttt{Recovery}, \texttt{MyOrders}, \texttt{NewsDetail}) bị lặp hậu tố ``- KevLouis''; mục menu ``Thương hiệu'' chưa mở dropdown khi nhấn và mục ``LIÊN HỆ'' bị xuống dòng ở độ rộng màn hình 1280px; mẫu Rolex Datejust 36mm hiện nhãn đường kính 40mm trong 3D Wrist Studio.
-  \item Phân hệ Admin hiện chưa có giao diện riêng để quản lý bài viết Tin tức (\texttt{ItemType = 2}) và kiểm duyệt/xóa Đánh giá sản phẩm (\texttt{WatchReviews}).
-  \item Trang \texttt{Login.aspx} đang hiển thị sẵn thông tin tài khoản demo (\texttt{admin/member}) để phục vụ kiểm thử và chấm điểm; cần ẩn đi khi đưa vào vận hành thương mại thực tế.
+Qua quá trình kiểm thử trực tiếp trên môi trường triển khai thực tế, hệ thống vẫn còn một số hạn chế cần tiếp tục khắc phục:
+\begin{itemize}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item Tệp \code{Web.config} hiện vẫn đang giữ cấu hình \code{customErrors="Off"} (từ bước gỡ lỗi trên Azure), cần chuyển về \code{"RemoteOnly"} hoặc trang lỗi 404/500 tùy chỉnh để không lộ thông tin phiên bản .NET khi gặp đường dẫn sai.
+  \item Thao tác {\small\texttt{Reset Pass}} trong trang Quản lý Tài khoản (\code{Admin/ManageAccounts.aspx}) hiện đang đặt lại mọi tài khoản về cùng một mật khẩu mặc định cố định (\code{123456}), tiềm ẩn rủi ro bảo mật nếu quản trị viên hoặc người dùng không đổi lại ngay sau khi đặt lại.
+  \item Một số lỗi giao diện và hiển thị dữ liệu đã ghi nhận: thẻ \code{<title>} trên vài trang (\code{ProductDetail}, \code{Recovery}, \code{MyOrders}, \code{NewsDetail}) bị lặp hậu tố ``- KevLouis''; mục menu ``Thương hiệu'' chưa mở dropdown khi nhấn và mục ``LIÊN HỆ'' bị xuống dòng ở độ rộng màn hình 1280 px; mẫu Rolex Datejust 36 mm đang hiển thị sai nhãn đường kính 40 mm trong 3D Wrist Studio (ca kiểm thử 5b chưa đạt).
+  \item Phân hệ Admin hiện chưa có giao diện riêng để quản lý bài viết Tin tức ({\small\texttt{ItemType = 2}}) và kiểm duyệt/xóa Đánh giá sản phẩm (\code{WatchReviews}); đồng thời cần thực hiện bổ sung ca kiểm thử phân quyền trên từng trang \code{/Admin/*.aspx} đối với phiên Khách vãng lai và Thành viên trên môi trường Azure live (ca kiểm thử 11b).
+  \item Trang \code{Login.aspx} đang hiển thị sẵn thông tin tài khoản demo (\code{admin/member}) để phục vụ kiểm thử và chấm điểm; cần ẩn đi khi đưa vào vận hành thương mại thực tế.
 \end{itemize}
 
 \section{Hướng phát triển trong tương lai}
-\begin{enumerate}[leftmargin=0.8cm]
+\begin{enumerate}[leftmargin=0.8cm, itemsep=2pt, topsep=3pt]
+  \item \textbf{Nâng cấp bảo mật đặt lại mật khẩu và phân quyền:} Thay thế cơ chế {\small\texttt{Reset Pass}} về mật khẩu mặc định cố định bằng luồng gửi liên kết đặt lại mật khẩu dùng một lần có thời hạn qua email (tái sử dụng cơ chế token 256-bit của \code{Recovery.aspx}), đồng thời hoàn thiện bộ kiểm thử phân quyền RBAC trên từng trang quản trị ở môi trường live.
   \item \textbf{Thanh toán trực tuyến:} Tích hợp cổng thanh toán trực tuyến thực tế (VNPay, MoMo, ZaloPay) có callback xác nhận tự động trạng thái đơn hàng.
   \item \textbf{Mở rộng phân hệ Quản trị:} Bổ sung trang Quản lý Tin tức, Quản lý Mã giảm giá (Voucher động trong CSDL) và Quản lý/Duyệt Đánh giá sản phẩm trong phân hệ Admin.
   \item \textbf{Thử đồng hồ AR qua Camera:} Tích hợp thử đồng hồ trực tiếp qua Camera (WebRTC / AR Hand Tracking) để nâng cấp trải nghiệm 3D Wrist Studio lên thực tế tăng cường.
-  \item \textbf{Tối ưu giao diện \& Bảo mật vận hành:} Khắc phục hoàn toàn các lỗi UI/Responsive đã ghi nhận, bật trang lỗi tùy chỉnh (404/500) và tối ưu hóa tốc độ tải trang (CDN, nén ảnh WebP).
+  \item \textbf{Tối ưu giao diện \& Bảo mật vận hành:} Khắc phục lỗi nhãn đường kính 36 mm/40 mm trong 3D Wrist Studio cùng các lỗi UI/Responsive đã ghi nhận, bật trang lỗi tùy chỉnh (404/500) và tối ưu hóa tốc độ tải trang (CDN, nén ảnh WebP).
 \end{enumerate}
 
 \end{document}
