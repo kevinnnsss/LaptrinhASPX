@@ -101,6 +101,58 @@ namespace BCBTL.Admin
                         db.SubmitChanges();
                         ShowMsg("Đã đặt lại mật khẩu của '" + Server.HtmlEncode(user) + "' về '123456' thành công!", false);
                     }
+                    else if (e.CommandName == "DeleteAccount")
+                    {
+                        if (user.Equals("admin", StringComparison.OrdinalIgnoreCase) ||
+                            user.Equals(Session["Username"]?.ToString(), StringComparison.OrdinalIgnoreCase) ||
+                            user.Equals(Session["AdminUser"]?.ToString(), StringComparison.OrdinalIgnoreCase))
+                        {
+                            ShowMsg("Không thể xóa tài khoản quản trị hệ thống hoặc tài khoản đang đăng nhập!", true);
+                            return;
+                        }
+
+                        string accEmail = (acc.Email ?? "").Trim();
+
+                        // 1. Delete related orders & order details (by Username or matching Email)
+                        var relatedOrders = db.Orders
+                            .Where(o => o.Username == user || (!string.IsNullOrEmpty(accEmail) && o.CustomerEmail == accEmail))
+                            .ToList();
+
+                        int deletedOrders = relatedOrders.Count;
+                        if (deletedOrders > 0)
+                        {
+                            var orderIds = relatedOrders.Select(o => o.OrderID).ToList();
+                            var details = db.OrderDetails.Where(d => orderIds.Contains(d.OrderID)).ToList();
+                            if (details.Count > 0)
+                            {
+                                db.OrderDetails.DeleteAllOnSubmit(details);
+                            }
+                            db.Orders.DeleteAllOnSubmit(relatedOrders);
+                        }
+
+                        // 2. Reassign any Menus created by this user to avoid FK conflict
+                        var createdMenus = db.Menus.Where(m => m.UserAdd == user).ToList();
+                        foreach (var m in createdMenus)
+                        {
+                            m.UserAdd = "admin";
+                        }
+
+                        // 3. Delete account record
+                        db.Acounts.DeleteOnSubmit(acc);
+                        db.SubmitChanges();
+
+                        // 4. Clean up auxiliary tables (WatchReviews, WatchRecovery) if present
+                        try
+                        {
+                            db.ExecuteCommand(
+                                "IF OBJECT_ID('dbo.WatchReviews','U') IS NOT NULL DELETE FROM dbo.WatchReviews WHERE Username = {0}; " +
+                                "IF OBJECT_ID('dbo.WatchRecovery','U') IS NOT NULL DELETE FROM dbo.WatchRecovery WHERE Username = {0};",
+                                user);
+                        }
+                        catch { }
+
+                        ShowMsg(string.Format("Đã xóa vĩnh viễn tài khoản '{0}' cùng {1} đơn hàng và dữ liệu liên quan!", Server.HtmlEncode(user), deletedOrders), false);
+                    }
                 }
             }
 

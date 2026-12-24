@@ -91,6 +91,12 @@
                                         CssClass="btn btn-secondary btn-sm" OnClientClick="return confirm('Đặt lại mật khẩu tài khoản này về 123456?');">
                                         Reset Pass
                                     </asp:LinkButton>
+                                    <asp:LinkButton ID="btnDeleteAccount" runat="server" CommandName="DeleteAccount" CommandArgument='<%# Eval("Username") %>'
+                                        Visible='<%# !string.Equals(Convert.ToString(Eval("Username")), "admin", StringComparison.OrdinalIgnoreCase) %>'
+                                        CssClass="btn btn-danger btn-sm"
+                                        OnClientClick="return confirm('CẢNH BÁO: Xóa vĩnh viễn tài khoản này cùng toàn bộ đơn hàng và dữ liệu liên quan?');">
+                                        Xóa
+                                    </asp:LinkButton>
                                 </ItemTemplate>
                             </asp:TemplateField>
                         </Columns>
