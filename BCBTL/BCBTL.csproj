@@ -45,6 +45,7 @@
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Transactions" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
@@ -235,6 +236,7 @@
     <Compile Include="App_Code\SecurityHelper.cs" />
     <Compile Include="App_Code\CartItem.cs" />
     <Compile Include="Helpers\WatchSpecHelper.cs" />
+    <Compile Include="Helpers\ExcelReportBuilder.cs" />
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Web.Script.Serialization;
 using System.Web.UI;
+using BCBTL.Helpers;
 
 namespace BCBTL.Admin
 {
@@ -74,27 +74,23 @@ namespace BCBTL.Admin
             }
         }
 
+        private string GetPeriodSummaryText(DateTime? fromDate, DateTime? toDate)
+        {
+            if (fromDate.HasValue && toDate.HasValue)
+                return string.Format("Từ {0:dd/MM/yyyy} đến {1:dd/MM/yyyy}", fromDate.Value, toDate.Value);
+            if (fromDate.HasValue)
+                return string.Format("Từ ngày {0:dd/MM/yyyy} đến nay", fromDate.Value);
+            if (toDate.HasValue)
+                return string.Format("Tính đến ngày {0:dd/MM/yyyy}", toDate.Value);
+            return "Toàn bộ dữ liệu hệ thống";
+        }
+
         private void LoadAllStatistics()
         {
             GetDateRange(out DateTime? fromDate, out DateTime? toDate);
 
             litGeneratedAt.Text = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
-            if (fromDate.HasValue && toDate.HasValue)
-            {
-                litPeriodSummary.Text = string.Format("Từ {0:dd/MM/yyyy} đến {1:dd/MM/yyyy}", fromDate.Value, toDate.Value);
-            }
-            else if (fromDate.HasValue)
-            {
-                litPeriodSummary.Text = string.Format("Từ ngày {0:dd/MM/yyyy} đến nay", fromDate.Value);
-            }
-            else if (toDate.HasValue)
-            {
-                litPeriodSummary.Text = string.Format("Tính đến ngày {0:dd/MM/yyyy}", toDate.Value);
-            }
-            else
-            {
-                litPeriodSummary.Text = "Toàn bộ dữ liệu hệ thống";
-            }
+            litPeriodSummary.Text = GetPeriodSummaryText(fromDate, toDate);
 
             using (var db = DbContextHelper.GetContext())
             {
@@ -330,33 +326,184 @@ namespace BCBTL.Admin
 
             using (var db = DbContextHelper.GetContext())
             {
-                var query = db.Orders.AsQueryable();
-                if (fromDate.HasValue) query = query.Where(o => o.OrderDate >= fromDate.Value);
-                if (toDate.HasValue) query = query.Where(o => o.OrderDate <= toDate.Value);
+                var ordersQuery = db.Orders.AsQueryable();
+                if (fromDate.HasValue) ordersQuery = ordersQuery.Where(o => o.OrderDate >= fromDate.Value);
+                if (toDate.HasValue) ordersQuery = ordersQuery.Where(o => o.OrderDate <= toDate.Value);
 
-                var rows = query.OrderByDescending(o => o.OrderDate).ToList();
+                var orders = ordersQuery.OrderByDescending(o => o.OrderDate).ToList();
+                var validOrders = orders.Where(o => o.Status != "Đã hủy").ToList();
+                var completedOrders = orders.Where(o => o.Status == "Đã hoàn tất").ToList();
+                var pendingOrders = orders.Where(o => o.Status == "Chờ xử lý").ToList();
+                var cancelledOrders = orders.Where(o => o.Status == "Đã hủy").ToList();
 
-                var sb = new StringBuilder();
-                sb.AppendLine("MaDon,KhachHang,SoDienThoai,Email,NgayDat,TongTienVND,TrangThai");
-                foreach (var o in rows)
+                int totalOrders = orders.Count;
+                int validOrderCount = validOrders.Count;
+                decimal validRevenue = validOrders.Sum(o => o.TotalAmount);
+                decimal completedRevenue = completedOrders.Sum(o => o.TotalAmount);
+                decimal avgOrderVal = validOrderCount > 0 ? validRevenue / validOrderCount : 0;
+                int completionPct = totalOrders > 0 ? (int)Math.Round(completedOrders.Count * 100.0 / totalOrders) : 0;
+                int cancelPct = totalOrders > 0 ? (int)Math.Round(cancelledOrders.Count * 100.0 / totalOrders) : 0;
+
+                var allOrderIds = orders.Select(o => o.OrderID).ToList();
+                var allOrderDetails = db.OrderDetails.Where(d => allOrderIds.Contains(d.OrderID)).ToList();
+                var validOrderIdSet = new HashSet<int>(validOrders.Select(o => o.OrderID));
+                var validOrderDetails = allOrderDetails.Where(d => validOrderIdSet.Contains(d.OrderID)).ToList();
+
+                var itemCountByOrder = allOrderDetails
+                    .GroupBy(d => d.OrderID)
+                    .ToDictionary(g => g.Key, g => g.Sum(x => x.Quantity));
+
+                int totalWatchesSold = validOrderDetails.Sum(d => d.Quantity);
+                int uniqueCustomers = validOrders
+                    .Select(o => (o.CustomerPhone ?? o.CustomerName ?? string.Empty).Trim().ToLowerInvariant())
+                    .Where(k => !string.IsNullOrEmpty(k))
+                    .Distinct()
+                    .Count();
+
+                var products = (from p in db.PageItems
+                                join pr in db.ProductPrices on p.ID_P equals pr.ID_P
+                                join m in db.Menus on p.ID_MN equals m.ID_MN
+                                where p.ItemType == 1 && p.Hide == false
+                                select new
+                                {
+                                    p.ID_P,
+                                    p.Title,
+                                    BrandName = m.Lable,
+                                    pr.Price,
+                                    pr.StockQuantity
+                                }).ToList();
+
+                var soldByProduct = validOrderDetails
+                    .GroupBy(d => d.ID_P)
+                    .ToDictionary(
+                        g => g.Key,
+                        g => new { Qty = g.Sum(x => x.Quantity), Rev = g.Sum(x => x.Quantity * x.UnitPrice) }
+                    );
+
+                string[] statusList = { "Đã hoàn tất", "Đang giao", "Đã xác nhận", "Chờ xử lý", "Đã hủy" };
+                var statusRows = statusList.Select(st =>
                 {
-                    sb.AppendFormat("{0},\"{1}\",\"{2}\",\"{3}\",{4:dd/MM/yyyy HH:mm},{5},\"{6}\"\r\n",
-                        o.OrderID,
-                        (o.CustomerName ?? "").Replace("\"", "\"\""),
-                        (o.CustomerPhone ?? "").Replace("\"", "\"\""),
-                        (o.CustomerEmail ?? "").Replace("\"", "\"\""),
-                        o.OrderDate,
-                        o.TotalAmount,
-                        (o.Status ?? "").Replace("\"", "\"\""));
-                }
+                    var matched = orders.Where(o => o.Status == st).ToList();
+                    return new StatusSummaryRow
+                    {
+                        Status = st,
+                        Count = matched.Count,
+                        Ratio = totalOrders > 0 ? (double)matched.Count / totalOrders : 0.0,
+                        Revenue = matched.Sum(o => o.TotalAmount)
+                    };
+                }).ToList();
+
+                var topProducts = validOrderDetails
+                    .GroupBy(d => d.ID_P)
+                    .Select(g =>
+                    {
+                        var prod = products.FirstOrDefault(p => p.ID_P == g.Key);
+                        return new TopProductRow
+                        {
+                            Title = prod != null ? prod.Title : ("Sản phẩm #" + g.Key),
+                            BrandName = prod != null ? prod.BrandName : "KevLouis",
+                            StockQuantity = prod != null ? prod.StockQuantity : 0,
+                            TotalSold = g.Sum(x => x.Quantity),
+                            Revenue = g.Sum(x => x.Quantity * x.UnitPrice)
+                        };
+                    })
+                    .OrderByDescending(x => x.TotalSold)
+                    .ThenByDescending(x => x.Revenue)
+                    .Take(10)
+                    .ToList();
+
+                var topCustomers = validOrders
+                    .GroupBy(o => new { Name = o.CustomerName ?? "Khách lẻ", Phone = o.CustomerPhone ?? "" })
+                    .Select(g => new TopCustomerRow
+                    {
+                        CustomerName = g.Key.Name,
+                        CustomerPhone = g.Key.Phone,
+                        OrderCount = g.Count(),
+                        TotalSpent = g.Sum(x => x.TotalAmount)
+                    })
+                    .OrderByDescending(x => x.TotalSpent)
+                    .Take(10)
+                    .ToList();
+
+                var brandRows = products
+                    .GroupBy(p => p.BrandName)
+                    .Select(g => new BrandExportRow
+                    {
+                        BrandName = g.Key,
+                        ProductCount = g.Count(),
+                        TotalStock = g.Sum(x => x.StockQuantity),
+                        InventoryValue = g.Sum(x => x.Price * x.StockQuantity),
+                        SoldQty = g.Sum(x => soldByProduct.ContainsKey(x.ID_P) ? soldByProduct[x.ID_P].Qty : 0),
+                        SoldRevenue = g.Sum(x => soldByProduct.ContainsKey(x.ID_P) ? soldByProduct[x.ID_P].Rev : 0m)
+                    })
+                    .OrderByDescending(x => x.InventoryValue)
+                    .ToList();
+
+                var lowStockRows = products
+                    .Where(p => p.StockQuantity <= 5)
+                    .OrderBy(p => p.StockQuantity)
+                    .ThenBy(p => p.Title)
+                    .Select(p => new LowStockExportRow
+                    {
+                        ProductID = p.ID_P,
+                        Title = p.Title,
+                        BrandName = p.BrandName,
+                        Price = p.Price,
+                        StockQuantity = p.StockQuantity
+                    })
+                    .ToList();
+
+                var orderRows = orders.Select(o => new OrderExportRow
+                {
+                    OrderID = o.OrderID,
+                    CustomerName = o.CustomerName,
+                    CustomerPhone = o.CustomerPhone,
+                    CustomerEmail = o.CustomerEmail,
+                    OrderDate = o.OrderDate,
+                    TotalItems = itemCountByOrder.ContainsKey(o.OrderID) ? itemCountByOrder[o.OrderID] : 0,
+                    TotalAmount = o.TotalAmount,
+                    Status = o.Status,
+                    DeliveryAddress = o.DeliveryAddress
+                }).ToList();
+
+                var reportData = new StatisticsExcelReportData
+                {
+                    PeriodSummary = GetPeriodSummaryText(fromDate, toDate),
+                    GeneratedAt = DateTime.Now,
+                    ValidRevenue = validRevenue,
+                    CompletedRevenue = completedRevenue,
+                    CompletionRatePct = completionPct,
+                    TotalOrders = totalOrders,
+                    ValidOrderCount = validOrderCount,
+                    CompletedOrderCount = completedOrders.Count,
+                    PendingOrderCount = pendingOrders.Count,
+                    CancelledOrderCount = cancelledOrders.Count,
+                    AvgOrderValue = avgOrderVal,
+                    TotalWatchesSold = totalWatchesSold,
+                    UniqueCustomers = uniqueCustomers,
+                    TotalInventoryValue = products.Sum(p => p.Price * p.StockQuantity),
+                    TotalStockUnits = products.Sum(p => p.StockQuantity),
+                    TotalModels = products.Count,
+                    LowStockCount = lowStockRows.Count,
+                    CancelRatePct = cancelPct,
+                    StatusBreakdown = statusRows,
+                    TopProducts = topProducts,
+                    TopCustomers = topCustomers,
+                    Orders = orderRows,
+                    Brands = brandRows,
+                    LowStockProducts = lowStockRows
+                };
+
+                byte[] xlsxBytes = ExcelReportBuilder.BuildStatisticsWorkbook(reportData);
+                string fileName = "BaoCao_KevLouis_" + DateTime.Now.ToString("yyyyMMdd_HHmm") + ".xlsx";
 
                 Response.Clear();
                 Response.Buffer = true;
-                Response.ContentType = "text/csv";
-                Response.ContentEncoding = Encoding.UTF8;
-                Response.AddHeader("Content-Disposition", "attachment;filename=BaoCao_KevLouis_" + DateTime.Now.ToString("yyyyMMdd_HHmm") + ".csv");
-                Response.BinaryWrite(Encoding.UTF8.GetPreamble());
-                Response.Write(sb.ToString());
+                Response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+                Response.AddHeader("Content-Disposition", "attachment;filename=" + fileName);
+                Response.AddHeader("Content-Length", xlsxBytes.Length.ToString());
+                Response.BinaryWrite(xlsxBytes);
+                Response.Flush();
                 Response.End();
             }
         }

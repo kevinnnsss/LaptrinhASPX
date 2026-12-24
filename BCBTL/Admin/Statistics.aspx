@@ -158,7 +158,7 @@
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <asp:Button ID="btnExportCsv" runat="server" Text="⬇ Xuất Excel (CSV)" CssClass="btn btn-glass" OnClick="btnExportCsv_Click" />
+            <asp:Button ID="btnExportCsv" runat="server" Text="⬇ Xuất Báo Cáo Excel (.xlsx)" CssClass="btn btn-glass" OnClick="btnExportCsv_Click" />
             <button type="button" class="btn btn-glass" onclick="window.print()">🖨 In / Xuất PDF</button>
         </div>
     </div>
